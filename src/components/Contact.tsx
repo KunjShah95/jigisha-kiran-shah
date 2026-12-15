@@ -302,9 +302,24 @@ const Contact = () => {
                   <Mail size={17} aria-hidden="true" /> Send by email instead
                 </a>
                 {sent && (
-                  <p role="status" className="text-sm text-gold-dark font-semibold">
-                    WhatsApp is open with your details — press send there to reach Jigisha. Prefer to talk? Call +91 98240 25435.
-                  </p>
+                  <div role="status" className="rounded-xl bg-gold/10 border border-gold/20 px-4 py-3">
+                    <p className="text-sm text-gold-dark font-semibold">
+                      WhatsApp is open with your details — press send there to reach Jigisha. Prefer to talk? Call +91 98240 25435.
+                    </p>
+                    <p className="text-sm text-gray-600 mt-1.5">
+                      Know a family member who should hear this too?{' '}
+                      <a
+                        href={`https://wa.me/?text=${encodeURIComponent('This LIC advisor in Ahmedabad explains plans in plain words and the first consultation is free: https://www.jigishakiranshah.in/contact')}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cta="contact-sent-share"
+                        className="font-semibold text-gold-dark underline underline-offset-2 hover:text-gold"
+                      >
+                        Forward her contact page to them
+                      </a>
+                      .
+                    </p>
+                  </div>
                 )}
                 <div className="pt-2 border-t border-border">
                   <NextSteps />

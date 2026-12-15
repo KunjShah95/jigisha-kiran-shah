@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { MessageCircle, Phone, Video, MapPin, Check, ShieldCheck } from 'lucide-react';
+import { MessageCircle, Mail, Phone, Video, MapPin, Check, ShieldCheck } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { Field, SelectField, INTEREST_OPTIONS, inputClass, optionLabel, leadMessage, ConsentNote, TIME_OPTIONS } from '../components/lead-fields';
-import { whatsappUrl } from '../lib/contact';
+import { whatsappUrl, emailUrl } from '../lib/contact';
 import { trackEvent } from '../lib/analytics';
 import ConsultationTerms from '../components/ConsultationTerms';
 import TrustStrip from '../components/TrustStrip';
@@ -50,22 +50,24 @@ function WhatsAppBookingForm({ objective, from }: { objective: string; from: str
     setD({ ...d, [e.target.name]: e.target.value });
   };
 
+  const mode = MODES.find((m) => m.value === d.mode)?.label ?? d.mode;
+  const day = optionLabel(DAY_OPTIONS, d.day);
+  const time = optionLabel(TIME_OPTIONS, d.time);
+  const details = [
+    ['Name', d.name],
+    ['Topic', d.topic ? optionLabel(INTEREST_OPTIONS, d.topic) : ''],
+    ['Preferred', [day, time].filter(Boolean).join(', ')],
+    ['Meeting', mode],
+    ['Came from', from],
+  ] as Array<[string, string]>;
+  const message = leadMessage('Hi Jigisha ben, I’d like to book a free consultation.', details);
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (sent) return;
-    const mode = MODES.find((m) => m.value === d.mode)?.label ?? d.mode;
-    const day = optionLabel(DAY_OPTIONS, d.day);
-    const time = optionLabel(TIME_OPTIONS, d.time);
     trackEvent('booking_request_submit', { objective: d.topic || 'none', mode: d.mode });
     trackEvent('booking_completed', { via: 'whatsapp', objective: d.topic || 'none' });
     trackEvent('contact_whatsapp', { cta: 'book-form' });
-    const message = leadMessage('Hi Jigisha ben, I’d like to book a free consultation.', [
-      ['Name', d.name],
-      ['Topic', d.topic ? optionLabel(INTEREST_OPTIONS, d.topic) : ''],
-      ['Preferred', [day, time].filter(Boolean).join(', ')],
-      ['Meeting', mode],
-      ['Came from', from],
-    ]);
     const url = whatsappUrl(message);
     // Popup blockers (some in-app browsers) return null: navigate instead.
     if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
@@ -78,9 +80,22 @@ function WhatsAppBookingForm({ objective, from }: { objective: string; from: str
         <div className="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-4">
           <Check className="w-7 h-7 text-gold-dark" aria-hidden="true" />
         </div>
-        <h3 className="text-xl font-display font-bold text-midnight mb-2">Your message is ready in WhatsApp</h3>
+        <h3 className="text-center text-xl font-display font-bold text-midnight mb-2">Your message is ready in WhatsApp</h3>
         <p className="text-sm text-gray-600 max-w-sm mx-auto mb-5">
           Press <strong>send</strong> in WhatsApp and Jigisha will confirm the exact time with you (Mon–Sat, 9 AM–6 PM).
+        </p>
+        <p className="text-sm text-gray-600 max-w-sm mx-auto mb-4">
+          Spouse, parent or partner joining the call?{' '}
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(`I booked a free LIC consultation with Jigisha Kiran Shah, LIC advisor in Ahmedabad. You can book here too: https://www.jigishakiranshah.in/book`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="book-sent-share"
+            className="font-semibold text-gold-dark underline underline-offset-2 hover:text-gold"
+          >
+            Forward the booking link to them
+          </a>
+          .
         </p>
         <button type="button" onClick={() => setSent(false)} className="text-sm font-semibold text-gold-dark underline underline-offset-2 min-h-11">
           WhatsApp didn’t open? Try again
@@ -126,12 +141,25 @@ function WhatsAppBookingForm({ objective, from }: { objective: string; from: str
       </fieldset>
       <button
         type="submit"
-        className="w-full py-4 bg-whatsapp text-white font-bold rounded-xl shadow-lg hover:bg-whatsapp-dark active:scale-[0.98] transition-all flex items-center justify-center gap-2 min-h-12"
+        className="w-full py-4 bg-whatsapp text-white font-bold rounded-xl shadow-lg hover:bg-whatsapp-dark active:scale-[0.98] transition-ui flex items-center justify-center gap-2 min-h-12"
       >
         <MessageCircle className="w-5 h-5 fill-current" aria-hidden="true" /> Send on WhatsApp
       </button>
+      <a
+        href={emailUrl(
+          'Consultation booking request',
+          leadMessage('Hi Jigisha ben, I’d like to book a free consultation.', [
+            ...details,
+            ['My phone number', ''],
+          ]),
+        )}
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white py-3.5 font-bold text-midnight transition-colors hover:border-gold hover:text-gold-dark min-h-11"
+      >
+        <Mail className="w-5 h-5" aria-hidden="true" /> Send by email instead
+      </a>
       <p className="text-xs text-gray-500 leading-relaxed">
-        Opens WhatsApp with your details filled in. Press send there, and Jigisha confirms the exact time with you.
+        WhatsApp opens with your details filled in — press send there and Jigisha confirms the exact time. The
+        email option opens a draft: add your phone number and send it.
       </p>
       <ConsentNote />
     </form>

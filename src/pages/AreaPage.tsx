@@ -7,6 +7,7 @@ import { SITE_URL, PHONE_DISPLAY, ADDRESS, REVIEW_URL } from '../lib/seo';
 import { AREAS, getArea } from '../data/areas';
 import { whatsappUrl } from '../lib/contact';
 import CallbackCard from '../components/CallbackCard';
+import ShareButtons from '../components/ShareButtons';
 
 const SERVICES = [
   'Term Life Insurance (Tech Term, Jeevan Amar)',
@@ -76,9 +77,9 @@ export default function AreaPage() {
     return (
       <main className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream">
         <div className="container relative z-10 max-w-xl mx-auto text-center">
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Area not found</h1>
+          <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Area not found</h1>
           <p className="text-base text-gray-600 font-light mb-8">That service area does not exist.</p>
-          <Link to="/areas" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-all min-h-11">See all areas served</Link>
+          <Link to="/areas" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">See all areas served</Link>
         </div>
       </main>
     );
@@ -100,7 +101,7 @@ export default function AreaPage() {
           <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
             LIC Advisor in {area.name}, Ahmedabad
           </h1>
-          <p className="text-base lg:text-lg text-gray-600 leading-relaxed font-light max-w-3xl">
+          <p className="prose-justify text-base lg:text-lg text-gray-600 leading-relaxed font-light">
             {area.intro}
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
@@ -128,6 +129,10 @@ export default function AreaPage() {
               <Star className="w-5 h-5 text-gold-dark" aria-hidden="true" /> 5.0★ Google Reviews
             </a>
           </div>
+          <ShareButtons
+            url={`${SITE_URL}/areas/${area.slug}`}
+            text={`LIC advisor in ${area.name}, Ahmedabad — Jigisha Kiran Shah:`}
+          />
         </div>
       </section>
 
@@ -153,9 +158,9 @@ export default function AreaPage() {
             </ul>
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 mt-6 text-sm font-bold text-gold-dark hover:gap-3 transition-all"
+              className="group/link inline-flex items-center gap-2 mt-6 text-sm font-bold text-gold-dark"
             >
-              Compare all LIC plans <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              Compare all LIC plans <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
             </Link>
             <h2 className="text-2xl font-display font-bold text-midnight mt-10 mb-4">
               {area.name}: nearby landmarks & reach
@@ -167,7 +172,7 @@ export default function AreaPage() {
                 </li>
               ))}
             </ul>
-            <p className="text-gray-600 leading-relaxed font-light">{area.commute}</p>
+            <p className="prose-justify text-gray-600 leading-relaxed font-light">{area.commute}</p>
           </div>
           <div>
             <h2 className="text-2xl font-display font-bold text-midnight mb-4">
@@ -213,7 +218,7 @@ export default function AreaPage() {
             {area.faqs.map((f) => (
               <div key={f.q} className="bg-white rounded-2xl border border-border p-5">
                 <h3 className="font-bold text-midnight mb-2">{f.q}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{f.a}</p>
+                <p className="prose-justify text-sm text-gray-600 leading-relaxed">{f.a}</p>
               </div>
             ))}
           </div>

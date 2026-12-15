@@ -4,7 +4,9 @@ import { trackEvent } from '../lib/analytics';
 import { Phone, MessageCircle, ArrowRight, CheckCircle2, Star, ExternalLink, FileText } from 'lucide-react';
 import { pageWhatsAppText, whatsappUrl } from '../lib/contact';
 import { NextSteps } from '../components/lead-fields';
+import ScrollProgress from '../components/ScrollProgress';
 import CallbackCard from '../components/CallbackCard';
+import ShareButtons from '../components/ShareButtons';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useSEO } from '../hooks/useSEO';
 import { SITE_URL, PHONE_DISPLAY, REVIEW_URL } from '../lib/seo';
@@ -111,6 +113,7 @@ export default function ServicePage() {
 
   return (
     <>
+      <ScrollProgress />
       <section className="pt-20 lg:pt-24 pb-10 lg:pb-14 bg-cream relative overflow-hidden">
         <div className="container relative z-10">
           <nav aria-label="Breadcrumb" className="text-xs text-gray-500 mb-4">
@@ -132,13 +135,13 @@ export default function ServicePage() {
             {meta.h1}
           </h1>
           {meta.answer && (
-            <div className="max-w-3xl mb-6 rounded-2xl border-l-4 border-gold bg-white px-5 py-4">
+            <div className="mb-6 rounded-2xl border-l-4 border-gold bg-white px-5 py-4">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-dark mb-1">Short answer</p>
-              <p className="text-base lg:text-lg text-midnight leading-relaxed">{meta.answer}</p>
+              <p className="prose-justify text-base lg:text-lg text-midnight leading-relaxed">{meta.answer}</p>
             </div>
           )}
           {meta.intro.map((p, i) => (
-            <p key={i} className="text-base lg:text-lg text-gray-600 leading-relaxed font-light max-w-3xl mb-4">
+            <p key={i} className="prose-justify text-base lg:text-lg text-gray-600 leading-relaxed font-light mb-4">
               {p}
             </p>
           ))}
@@ -168,6 +171,10 @@ export default function ServicePage() {
               <Star className="w-5 h-5 text-gold-dark" aria-hidden="true" /> 5.0★ Google Reviews
             </a>
           </div>
+          <ShareButtons
+            url={`${SITE_URL}/services/${meta.slug}`}
+            text={`${meta.h1} — Jigisha Kiran Shah, LIC advisor in Ahmedabad:`}
+          />
         </div>
       </section>
 
@@ -236,7 +243,7 @@ export default function ServicePage() {
               <div key={sec.heading}>
                 <h2 className="text-2xl font-display font-bold text-midnight mb-3">{sec.heading}</h2>
                 {sec.intro && (
-                  <p className="text-base text-gray-600 leading-relaxed mb-4">{sec.intro}</p>
+                  <p className="prose-justify text-base text-gray-600 leading-relaxed mb-4">{sec.intro}</p>
                 )}
                 {sec.items && (
                   <ul className="space-y-3">
@@ -284,7 +291,7 @@ export default function ServicePage() {
             {meta.faqs.map((f) => (
               <div key={f.q} className="bg-white rounded-2xl border border-border p-5">
                 <h3 className="font-bold text-midnight mb-2">{f.q}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{f.a}</p>
+                <p className="prose-justify text-sm text-gray-600 leading-relaxed">{f.a}</p>
               </div>
             ))}
           </div>
