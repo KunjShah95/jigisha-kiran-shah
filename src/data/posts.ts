@@ -195,7 +195,7 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: 'jevan-labh-or-the-alarm-clock',
+    slug: 'jeevan-labh-or-the-alarm-clock',
     title: 'Jeevan Labh and the alarm clock: why your child’s education plan must fail to tempt you',
     seoTitle: 'LIC Jeevan Labh for Child Education in Ahmedabad',
     metaDescription:

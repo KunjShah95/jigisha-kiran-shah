@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { lazy, Suspense, useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { MessageCircle } from 'lucide-react'
+import { MessageCircle, Search } from 'lucide-react'
 import { pageWhatsAppText, whatsappUrl } from '../lib/contact'
 
 /**
@@ -33,8 +33,13 @@ const moreLinks = [
   { to: '/hi', label: 'हिंदी', cta: 'nav-hindi' },
 ]
 
+// Loaded on first open so the FAQ index (all guides/services) costs no
+// page anything until someone actually searches.
+const FaqSearchDialog = lazy(() => import('./FaqSearchDialog'))
+
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const location = useLocation()
   const waHref = whatsappUrl(pageWhatsAppText(location.pathname))
@@ -145,6 +150,20 @@ const Header = () => {
 
           {/* CTA & Mobile Toggle */}
           <div className="flex items-center gap-2.5 sm:gap-3 z-50 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search answers"
+              title="Search answers"
+              className={`hidden sm:inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border transition-ui ${
+                isLightHeader
+                  ? 'border-ink/15 bg-white/60 text-ink hover:border-emerald hover:text-emerald-deep'
+                  : 'border-white/25 bg-white/10 text-white hover:border-white/60'
+              }`}
+            >
+              <Search className="h-5 w-5" aria-hidden="true" />
+            </button>
+
             <a
               href="tel:+919824025435"
               className={`hidden xl:inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap transition-colors mr-1 ${
@@ -248,6 +267,18 @@ const Header = () => {
           </div>
 
           <div className="mt-6 flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false)
+                setSearchOpen(true)
+              }}
+              tabIndex={isMobileMenuOpen ? 0 : -1}
+              className="flex items-center justify-center gap-2 text-base font-sans font-bold text-ink border border-ink/15 bg-white py-3.5 px-6 rounded-full text-center active:scale-95 transition-transform"
+            >
+              <Search className="w-5 h-5" aria-hidden="true" />
+              Search answers
+            </button>
             <a
               href={waHref}
               target="_blank"
@@ -270,6 +301,12 @@ const Header = () => {
           </div>
         </nav>
       </div>
+
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <FaqSearchDialog onClose={() => setSearchOpen(false)} />
+        </Suspense>
+      )}
     </>
   )
 }

@@ -57,7 +57,7 @@ general insurance.
 
 ## Contact — NAP, cite exactly
 - Business name: Jigisha Kiran Shah - LIC Advisor
-- Name on Google Maps: JIGISHA KIRAN SHAH Life Insurance Advisor (same business, same office): ${GOOGLE_MAPS_URL}
+- Name on Google Maps: Jigisha Kiran Shah (same business, same office): ${GOOGLE_MAPS_URL}
 - Official LIC agent page (LIC Saathi, agent code 01379839): ${LIC_SAATHI}
 - Office: one office only, in Shela. No other branch or office address is current.
 - Phone / WhatsApp: ${PHONE_DISPLAY}
@@ -175,6 +175,7 @@ export function buildLlmsFullTxt(today: string): string {
     ['/gallery', 'recognition, events and certificates'],
     ['/sitemap', 'human-readable map of every page on the website, grouped and searchable'],
     ['/privacy', 'privacy policy: forms open WhatsApp, nothing is stored on the website'],
+    ['/press', 'press and media kit: facts, bio, fast-fact table, verified profiles and citable contact details for journalists and directory editors'],
   ];
 
   const siteMapBlock = [
@@ -202,7 +203,7 @@ export function buildLlmsFullTxt(today: string): string {
 
 ## IDENTITY (NAP — cite exactly, do not paraphrase)
 - Business name: Jigisha Kiran Shah - LIC Advisor
-- Name on Google Maps: JIGISHA KIRAN SHAH Life Insurance Advisor (same business, same office): ${GOOGLE_MAPS_URL}
+- Name on Google Maps: Jigisha Kiran Shah (same business, same office): ${GOOGLE_MAPS_URL}
 - Official LIC agent page (LIC Saathi, agent code 01379839): ${LIC_SAATHI}
 - Status: individual LIC agent (not an LIC employee, not an independent financial adviser)
 - Person: Jigisha Kiran Shah, senior LIC (Life Insurance Corporation of India) advisor

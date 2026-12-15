@@ -1,15 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
 
-// Stats types
-export interface Stat {
-  id: string;
-  icon: LucideIcon;
-  value: number;
-  suffix: string;
-  label: string;
-  description?: string;
-}
-
 // Service types
 export interface Product {
   name: string;

@@ -63,7 +63,7 @@ export default function ServicesPage() {
                 key={p.slug}
                 to={`/services/${p.slug}`}
                 onMouseMove={onMove}
-                className="spotlight-card group flex flex-col justify-between bg-white rounded-2xl border border-border p-6 hover:border-gold/40 hover:shadow-lg transition-all relative overflow-hidden"
+                className="spotlight-card group flex flex-col justify-between bg-white rounded-2xl border border-border p-6 hover:border-gold/40 hover:shadow-lg transition-ui relative overflow-hidden"
               >
                 <div className="relative z-10">
                   <h3 className="font-display font-bold text-lg text-midnight mb-2 group-hover:text-gold-dark transition-colors">
@@ -71,8 +71,8 @@ export default function ServicesPage() {
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed font-light">{p.description}</p>
                 </div>
-                <span className="relative z-10 inline-flex items-center gap-2 mt-4 text-sm font-bold text-gold-dark group-hover:gap-3 transition-all">
-                  What it involves <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <span className="relative z-10 inline-flex items-center gap-2 mt-4 text-sm font-bold text-gold-dark">
+                  What it involves <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </Link>
             ))}
@@ -83,7 +83,7 @@ export default function ServicesPage() {
       <section className="py-10 bg-midnight text-white">
         <div className="container flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left">
           <div>
-            <h2 className="font-display text-xl font-medium sm:text-2xl">Not sure which one you need?</h2>
+            <h2 className="text-center sm:text-left font-display text-xl font-medium sm:text-2xl">Not sure which one you need?</h2>
             <p className="mt-1 text-sm text-white/70">Tell Jigisha about your family in a message. She will point you to the right plan, or tell you if you don’t need one.</p>
           </div>
           <a

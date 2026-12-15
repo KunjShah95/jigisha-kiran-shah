@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useState } from 'react';
 import { Phone, MessageCircle, Calendar, Clock, CheckCircle2, Linkedin, Facebook, Twitter, Link2, Share2, Check, ArrowRight } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import ScrollProgress from '../components/ScrollProgress';
 import { useSEO } from '../hooks/useSEO';
 import { SITE_URL, OG_IMAGE, PHONE_DISPLAY, REVIEW_URL, faqJsonLd } from '../lib/seo';
 import { getPost, POSTS } from '../data/posts';
@@ -57,9 +58,9 @@ export default function BlogPostPage() {
     return (
       <main className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream">
         <div className="container relative z-10 max-w-xl mx-auto text-center">
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Story not found</h1>
+          <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Story not found</h1>
           <p className="text-base text-gray-600 font-light mb-8">That story does not exist or was moved.</p>
-          <Link to="/blog" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-all min-h-11">All stories &amp; guides</Link>
+          <Link to="/blog" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">All stories &amp; guides</Link>
         </div>
       </main>
     );
@@ -86,6 +87,7 @@ export default function BlogPostPage() {
 
   return (
     <article className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
+      <ScrollProgress />
       <div className="container relative z-10 max-w-3xl">
         <nav aria-label="Breadcrumb" className="text-xs text-gray-500 mb-6">
           <Link to="/" className="hover:text-gold-dark">Home</Link>
@@ -119,23 +121,23 @@ export default function BlogPostPage() {
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase tracking-widest mr-1">
               <Share2 className="w-4 h-4" aria-hidden="true" /> Share
             </span>
-            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-[#0A66C2] text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-all min-h-11">
+            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-[#0A66C2] text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <Linkedin className="w-4 h-4" aria-hidden="true" /> LinkedIn
             </a>
-            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-whatsapp text-white hover:bg-whatsapp-dark hover:-translate-y-0.5 active:scale-95 transition-all min-h-11">
+            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-whatsapp text-white hover:bg-whatsapp-dark hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
             </a>
-            <a href={xUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-midnight text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-all min-h-11">
+            <a href={xUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-midnight text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <Twitter className="w-4 h-4" aria-hidden="true" /> Post
             </a>
-            <a href={fbUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-[#1877F2] text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-all min-h-11">
+            <a href={fbUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-[#1877F2] text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <Facebook className="w-4 h-4" aria-hidden="true" /> Facebook
             </a>
-            <button type="button" onClick={copyLink} aria-label="Copy link" title="Copy link" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-white border border-border text-midnight hover:border-gold/50 hover:-translate-y-0.5 active:scale-95 transition-all min-h-11">
+            <button type="button" onClick={copyLink} aria-label="Copy link" title="Copy link" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-white border border-border text-midnight hover:border-gold/50 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               {copied ? <Check className="w-4 h-4 text-green-600" aria-hidden="true" /> : <Link2 className="w-4 h-4" aria-hidden="true" />}
               {copied ? 'Copied!' : 'Copy link'}
             </button>
-            <a href="https://www.linkedin.com/in/jigisha-kiran-shah-4b48851b2" target="_blank" rel="noopener noreferrer" aria-label="Follow on LinkedIn" title="Follow Jigisha on LinkedIn" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-white border border-border text-[#0A66C2] hover:border-[#0A66C2]/50 hover:-translate-y-0.5 active:scale-95 transition-all min-h-11">
+            <a href="https://www.linkedin.com/in/jigisha-kiran-shah-4b48851b2" target="_blank" rel="noopener noreferrer" aria-label="Follow on LinkedIn" title="Follow Jigisha on LinkedIn" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-white border border-border text-[#0A66C2] hover:border-[#0A66C2]/50 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <Linkedin className="w-4 h-4" aria-hidden="true" /> Follow
             </a>
           </div>
@@ -144,7 +146,7 @@ export default function BlogPostPage() {
         {post.answerSummary && (
           <aside aria-label="Story takeaway" className="rounded-2xl border border-gold/25 bg-white px-5 py-4 mb-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-dark mb-2">At a glance</p>
-            <p className="text-sm lg:text-base leading-relaxed text-gray-700">{post.answerSummary}</p>
+            <p className="prose-justify text-sm lg:text-base leading-relaxed text-gray-700">{post.answerSummary}</p>
           </aside>
         )}
 
@@ -154,7 +156,7 @@ export default function BlogPostPage() {
               <h2 className="text-2xl font-display font-bold text-midnight mb-4 mt-2">{sec.heading}</h2>
             )}
             {sec.paras.map((p, j) => (
-              <p key={j} className="text-[15px] lg:text-base text-gray-700 leading-relaxed font-light mb-5">
+              <p key={j} className="prose-justify text-[15px] lg:text-base text-gray-700 leading-relaxed font-light mb-5">
                 {p}
               </p>
             ))}
@@ -223,7 +225,7 @@ export default function BlogPostPage() {
               {post.faqs.map((f) => (
                 <div key={f.q} className="bg-white border border-border rounded-2xl p-6">
                   <h3 className="font-bold text-midnight text-base mb-2">{f.q}</h3>
-                  <p className="text-[15px] text-gray-700 leading-relaxed font-light">{f.a}</p>
+                  <p className="prose-justify text-[15px] text-gray-700 leading-relaxed font-light">{f.a}</p>
                 </div>
               ))}
             </div>

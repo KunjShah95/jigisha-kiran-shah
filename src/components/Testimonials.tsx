@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Quote, Star, ArrowRight } from 'lucide-react';
+import { Quote, Star, ArrowRight, Play } from 'lucide-react';
 import { InfiniteMovingCards } from './aceternity/InfiniteMovingCards';
 import { testimonials } from '../data/testimonials';
+import { REVIEW_URL } from '../lib/seo';
 import type { JourneyType } from '../types';
 
 const JOURNEY_LABEL: Record<JourneyType, string> = {
@@ -23,6 +24,13 @@ function initialsOf(name: string) {
     .map((w) => w[0]?.toUpperCase() ?? '')
     .join('');
 }
+
+/** Same two client videos as /reviews — proof in the client's own voice,
+ *  lazy-loaded so the homepage stays light until scrolled to. */
+const VIDEOS = [
+  { title: 'Customer feedback: retirement and pension planning', videoId: 'j6BGV7fM_Ik' },
+  { title: 'Customer feedback: working with an LIC advisor', videoId: 'rczBfhhEo4M' },
+];
 
 const Testimonials = () => {
   const cards = testimonials.map((t) => (
@@ -56,7 +64,7 @@ const Testimonials = () => {
         </div>
         <div className="min-w-0">
           <h4 className="truncate font-display text-base font-bold text-white">{t.clientName}</h4>
-          <p className="truncate text-[11px] uppercase tracking-wider text-white/45">
+          <p className="truncate text-[11px] uppercase tracking-wider text-white/60">
             {t.location}
             <span aria-hidden="true"> · </span>
             {t.year}
@@ -85,14 +93,24 @@ const Testimonials = () => {
             </p>
           </div>
 
-          <Link
-            to="/reviews"
-            data-cta="home-all-reviews"
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-bold text-sage transition-all hover:gap-3 hover:text-white"
-          >
-            Read all 70+ reviews
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1">
+            <Link
+              to="/reviews"
+              data-cta="home-all-reviews"
+              className="group/link inline-flex min-h-11 items-center gap-2 text-sm font-bold text-sage transition-colors hover:text-white"
+            >
+              Read all 70+ reviews
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
+            </Link>
+            <a
+              href={REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center text-sm font-bold text-white/70 transition-colors hover:text-white"
+            >
+              See them on Google
+            </a>
+          </div>
         </div>
       </div>
 
@@ -104,6 +122,33 @@ const Testimonials = () => {
           durationSec={78}
           itemClassName="gap-4 pr-4"
         />
+      </div>
+
+      <div className="container relative z-10 mt-12 lg:mt-16">
+        <div className="border-t border-white/10 pt-10">
+          <h3 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">Hear it from clients themselves</h3>
+          <p className="mt-1.5 text-sm text-white/60">Two short videos from the same families who write the reviews above.</p>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {VIDEOS.map((video) => (
+              <div key={video.videoId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+                <div className="relative w-full pt-[56.25%]">
+                  <iframe
+                    className="absolute inset-0 h-full w-full"
+                    src={`https://www.youtube.com/embed/${video.videoId}?rel=0&modestbranding=1`}
+                    title={video.title}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+                <p className="flex items-center gap-2 px-4 py-3 text-xs font-semibold text-white/70">
+                  <Play className="h-3.5 w-3.5 text-emerald-bright" aria-hidden="true" />
+                  {video.title}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

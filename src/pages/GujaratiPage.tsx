@@ -71,7 +71,7 @@ export default function GujaratiPage() {
 
         <section className="mb-16" aria-labelledby="gu-services-heading">
           <h2 id="gu-services-heading" className="text-2xl md:text-3xl font-display font-semibold text-midnight mb-6">કયા વિષયમાં માર્ગદર્શન જોઈએ?</h2>
-          <div className="grid sm:grid-cols-2 gap-4">{links.map((item) => <Link key={item.href} to={item.href} className="rounded-2xl bg-white border border-border p-5 hover:border-gold/50 hover:shadow-md transition-all"><h3 className="font-semibold text-midnight mb-2">{item.title}</h3><p className="text-sm text-gray-600 leading-relaxed">{item.text}</p><span className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-gold-dark">વિગતો જુઓ <ArrowRight size={15} aria-hidden="true" /></span></Link>)}</div>
+          <div className="grid sm:grid-cols-2 gap-4">{links.map((item) => <Link key={item.href} to={item.href} className="rounded-2xl bg-white border border-border p-5 hover:border-gold/50 hover:shadow-md transition-ui"><h3 className="font-semibold text-midnight mb-2">{item.title}</h3><p className="text-sm text-gray-600 leading-relaxed">{item.text}</p><span className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-gold-dark">વિગતો જુઓ <ArrowRight size={15} aria-hidden="true" /></span></Link>)}</div>
         </section>
 
         <section className="mb-16" aria-labelledby="gu-faq-heading">

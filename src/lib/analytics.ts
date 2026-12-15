@@ -33,7 +33,9 @@ export type ConversionEvent =
   | 'service_page_view'
   | 'policy_card_printed'
   | 'policy_card_shared'
-  | 'policy_card_review_request';
+  | 'policy_card_review_request'
+  | 'faq_search_open'
+  | 'faq_search_whatsapp';
 
 declare global {
   interface Window {

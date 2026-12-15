@@ -43,7 +43,7 @@ export default function Layout() {
       <WhatsAppButton href={waHref} />
       {/* Global mobile sticky CTA — every page gets thumb-reach call/WhatsApp,
           with safe-area padding and a spacer so content is never covered */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-border shadow-2xl px-4 pt-3 flex gap-3" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
+      <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-border shadow-card px-4 pt-3 flex gap-3" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
         <a
           href={waHref}
           data-cta="sticky-whatsapp"

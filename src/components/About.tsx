@@ -2,6 +2,7 @@ import { Award, Star, Users, ArrowRight, CheckCircle, ChevronLeft, ChevronRight,
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import aboutImage from '../assets/images/about.webp';
+import { LIC_AGENT_CODE, LIC_SAATHI_URL, REVIEW_URL } from '../lib/seo';
 
 // ─── Gallery: one real photo + one branded office card ──────────────────────
 // NOTE: only one photo asset exists in the repo, so the second slide is an
@@ -29,7 +30,7 @@ const gallerySlides: GallerySlide[] = [
 const highlights = [
   'MDRT top-advisor award, 2023 and 2024',
   '22+ Years in LIC Insurance Advisory',
-  '70+ Five-Star Google Reviews',
+  'LIC agent code 01379839',
   'Office at Orchid Legacy, Shela, Ahmedabad',
 ];
 
@@ -110,8 +111,6 @@ const About = () => {
       {/* ── Main Section ──────────────────────────────────────────────────────── */}
       <section className="pt-28 lg:pt-32 pb-16 lg:pb-24 bg-[#faf6f0] relative overflow-hidden">
         {/* Background accents */}
-        <div aria-hidden="true" className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#f0e8da] to-transparent pointer-events-none rounded-full blur-3xl" />
-        <div aria-hidden="true" className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gold/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="container relative z-10 w-full">
 
@@ -140,7 +139,7 @@ const About = () => {
                       alt={activeSlide.caption}
                       loading={activeImg === 0 ? 'eager' : 'lazy'}
                       decoding="async"
-                      className="w-full h-full object-cover object-top transition-all duration-500"
+                      className="w-full h-full object-cover object-top"
                       style={{ animation: 'fadeIn 0.4s ease' }}
                     />
                   ) : (
@@ -215,7 +214,7 @@ const About = () => {
                     role="tab"
                     aria-selected={activeImg === i}
                     onClick={() => setActiveImg(i)}
-                    className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all duration-300 shadow-md hover:scale-105 focus-visible:ring-2 focus-visible:ring-gold ${activeImg === i
+                    className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-ui shadow-md hover:scale-105 focus-visible:ring-2 focus-visible:ring-gold ${activeImg === i
                         ? 'border-gold ring-2 ring-gold/40 scale-105'
                         : 'border-white/50 opacity-60 hover:opacity-90'
                       }`}
@@ -251,11 +250,11 @@ const About = () => {
                 <span className="text-xs text-gray-400 uppercase tracking-widest font-semibold">Jigisha Kiran Shah</span>
               </div>
 
-              <p className="text-base lg:text-lg text-gray-600 mb-5 leading-relaxed font-light">
+              <p className="prose-justify text-base lg:text-lg text-gray-600 mb-5 leading-relaxed font-light">
                 For over two decades, I've been building futures — not just selling policies. Since 2004, I've served families across Gujarat from my office at <strong className="text-midnight font-medium">Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad</strong> — helping them navigate life's biggest financial decisions with confidence.
               </p>
 
-              <p className="text-base lg:text-lg text-gray-600 mb-8 leading-relaxed font-light">
+              <p className="prose-justify text-base lg:text-lg text-gray-600 mb-8 leading-relaxed font-light">
                 As a <strong className="text-midnight font-semibold">2-time MDRT achiever (2023 &amp; 2024)</strong>, I help families protect their income, plan for retirement and look after their children’s future, from pension plans to everyday life insurance. I explain every option plainly and recommend only what fits your situation.
               </p>
 
@@ -273,7 +272,7 @@ const About = () => {
               <div className="grid grid-cols-3 gap-4 mb-10 p-5 bg-white rounded-2xl border border-border shadow-sm">
                 {stats.map((stat, i) => (
                   <div key={i} className="text-center group">
-                    <div className="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center mx-auto mb-2 group-hover:bg-gold transition-all duration-300">
+                    <div className="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center mx-auto mb-2 group-hover:bg-gold transition-ui">
                       <stat.icon className="w-5 h-5 text-gold-dark group-hover:text-white transition-colors" aria-hidden="true" />
                     </div>
                     <div className="text-xl font-extrabold text-midnight font-display leading-none mb-1">{stat.value}</div>
@@ -288,8 +287,7 @@ const About = () => {
                 <ul className="space-y-2 text-sm text-gray-700">
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> MDRT (Million Dollar Round Table) qualifier — 2023 &amp; 2024</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> LIC Club member (Life Insurance Corporation of India)</li>
-                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> Licensed LIC agent since 2004 (22+ years of continuous practice)</li>
-                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> 5.0★ Google rating · 70+ reviews · 2,700+ families served</li>
+                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> Licensed LIC agent since 2004 (22+ years of continuous practice) — <a href={LIC_SAATHI_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold-dark">agent code {LIC_AGENT_CODE}</a></li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> 1,000+ LIC claims supported to settlement</li>
                 </ul>
                 <p className="text-[11px] text-gray-400 mt-3 font-light">Certificate copies available on request. Claims are decided by LIC; figures are from Jigisha's practice records.</p>
@@ -297,10 +295,10 @@ const About = () => {
 
               {/* Google trust badge */}
               <a
-                href="https://share.google/VQAFgVhdk114U2ozd"
+                href={REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-5 py-3 mb-8 bg-white border border-gray-200 rounded-xl hover:shadow-lg hover:border-gold/40 transition-all duration-300 group"
+                className="inline-flex items-center gap-3 px-5 py-3 mb-8 bg-white border border-gray-200 rounded-xl hover:shadow-lg hover:border-gold/40 transition-ui group"
               >
                 <svg className="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -313,10 +311,8 @@ const About = () => {
                     View Google Business Reviews
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
-                  <div className="flex items-center gap-1 text-xs text-gray-500 mt-0.5">
-                    <span className="text-gold text-xs">★★★★★</span>
-                    <span className="font-bold text-midnight">5.0</span>
-                    <span>• 70+ reviews</span>
+                  <div className="text-xs text-gray-500 mt-0.5">
+                    Read the rating and every review on Google
                   </div>
                 </div>
               </a>
@@ -325,14 +321,14 @@ const About = () => {
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-midnight text-white font-semibold rounded-xl hover:bg-gold transition-all duration-300 shadow-lg hover:shadow-gold/30 hover:-translate-y-1 group min-h-11 w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-midnight text-white font-semibold rounded-xl hover:bg-gold transition-ui shadow-lg hover:shadow-gold/30 hover:-translate-y-1 group min-h-11 w-full sm:w-auto"
                 >
                   <span>Book Free Consultation</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </Link>
                 <a
                   href="tel:+919824025435"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-midnight/20 text-midnight font-semibold rounded-xl hover:border-gold hover:text-gold-dark transition-all duration-300 min-h-11 w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-midnight/20 text-midnight font-semibold rounded-xl hover:border-gold hover:text-gold-dark transition-ui min-h-11 w-full sm:w-auto"
                 >
                   +91 98240 25435
                 </a>
@@ -344,6 +340,64 @@ const About = () => {
       </section>
 
       {/* ── Google Business Sample Photos Strip ──────────────────────────────── */}
+      {/* ── Buying alone vs with an advisor ─────────────────────────────── */}
+      <section aria-labelledby="alone-vs-advisor-heading" className="py-14 lg:py-20 bg-paper border-t border-border">
+        <div className="container w-full max-w-4xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-dark mb-3">The difference is in the years after</p>
+          <h2 id="alone-vs-advisor-heading" className="font-display text-2xl font-bold text-midnight sm:text-3xl tracking-tight mb-8">
+            Buying alone, or with an advisor who stays?
+          </h2>
+
+          <div className="hidden md:grid grid-cols-[1fr_1fr_1.15fr] gap-px overflow-hidden rounded-2xl border border-border bg-border text-sm">
+            <div className="bg-white p-4" aria-hidden="true" />
+            <div className="bg-sage/50 p-4 font-bold text-midnight">On your own</div>
+            <div className="bg-emerald p-4 font-bold text-white">With Jigisha, since 2004</div>
+
+            <div className="bg-white p-4 font-bold text-midnight">Choosing a plan</div>
+            <div className="bg-white p-4 text-gray-600">Hundreds of plans to compare yourself — the lowest premium usually wins the argument.</div>
+            <div className="bg-white p-4 text-gray-700">Two or three options explained in plain words, sized to dependants, loans and goals first.</div>
+
+            <div className="bg-white p-4 font-bold text-midnight">Buying it</div>
+            <div className="bg-white p-4 text-gray-600">Forms, medical tests and disclosures are your own homework, done once and rarely rechecked.</div>
+            <div className="bg-white p-4 text-gray-700">Application filled carefully with you — declarations checked before LIC sees them, because a wrong answer today becomes a claim problem tomorrow.</div>
+
+            <div className="bg-white p-4 font-bold text-midnight">For the years after</div>
+            <div className="bg-white p-4 text-gray-600">Servicing means branch queues or a helpline that does not know your file.</div>
+            <div className="bg-white p-4 text-gray-700">One person who knows your policies: nominee updates, revival, maturity tracking and claim paperwork — 1,000+ claims supported to settlement.</div>
+          </div>
+
+          <div className="space-y-3 md:hidden">
+            {[
+              {
+                aspect: 'Choosing a plan',
+                alone: 'Hundreds of plans to compare yourself — the lowest premium usually wins the argument.',
+                with: 'Two or three options explained in plain words, sized to dependants, loans and goals first.',
+              },
+              {
+                aspect: 'Buying it',
+                alone: 'Forms, medical tests and disclosures are your own homework, done once and rarely rechecked.',
+                with: 'Application filled carefully with you — declarations checked before LIC sees them, because a wrong answer today becomes a claim problem tomorrow.',
+              },
+              {
+                aspect: 'For the years after',
+                alone: 'Servicing means branch queues or a helpline that does not know your file.',
+                with: 'One person who knows your policies: nominee updates, revival, maturity tracking and claim paperwork — 1,000+ claims supported to settlement.',
+              },
+            ].map((row) => (
+              <div key={row.aspect} className="rounded-2xl border border-border bg-white p-4">
+                <p className="font-bold text-midnight mb-2">{row.aspect}</p>
+                <p className="text-sm leading-relaxed text-gray-600"><span className="font-bold text-gold-dark">On your own: </span>{row.alone}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-gray-700"><span className="font-bold text-emerald-deep">With Jigisha: </span>{row.with}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-5 text-xs leading-relaxed text-gray-500">
+            Either way the policy is LIC&rsquo;s and every claim is LIC&rsquo;s decision. This is a service difference, not a product one — and Jigisha&rsquo;s agent code {LIC_AGENT_CODE} can be verified on LIC Saathi before you decide anything.
+          </p>
+        </div>
+      </section>
+
       <section className="py-12 bg-white border-t border-gray-100">
         <div className="container w-full">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">

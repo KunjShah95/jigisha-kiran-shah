@@ -4,6 +4,7 @@ import Hero from '../components/Hero'
 import ScrollProgress from '../components/ScrollProgress'
 import AdvisorProcess from '../components/AdvisorProcess'
 import WhyUs from '../components/WhyUs'
+import VerifyAdvisor from '../components/VerifyAdvisor'
 import Calculator from '../components/Calculator'
 import Testimonials from '../components/Testimonials'
 import FAQ from '../components/FAQ'
@@ -11,7 +12,7 @@ import ObjectivePicker from '../components/ObjectivePicker'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useSpotlight } from '../hooks/useSpotlight'
 import { useSEO } from '../hooks/useSEO'
-import { faqJsonLd, localBusinessJsonLd, websiteJsonLd, personJsonLd } from '../lib/seo'
+import { faqJsonLd, localBusinessJsonLd, websiteJsonLd, personJsonLd, REVIEW_URL } from '../lib/seo'
 import { whatsappUrl } from '../lib/contact'
 import { POSTS } from '../data/posts'
 
@@ -41,6 +42,7 @@ export default function HomePage() {
       <ObjectivePicker />
       <AdvisorProcess />
       <WhyUs />
+      <VerifyAdvisor />
 
       {/* Discovery bento — four asymmetric cells, each a different surface,
           linking home visitors deeper into the site */}
@@ -50,7 +52,7 @@ export default function HomePage() {
             <Link
               to="/services"
               onMouseMove={onMove}
-              className="spotlight-card group relative overflow-hidden rounded-2xl bg-sage/70 border border-emerald/15 p-6 lg:p-8 flex flex-col justify-between gap-6 sm:col-span-2 lg:col-span-5 lg:row-span-2 transition-all hover:-translate-y-0.5 hover:border-emerald/40"
+              className="spotlight-card group relative overflow-hidden rounded-2xl bg-sage/70 border border-emerald/15 p-6 lg:p-8 flex flex-col justify-between gap-6 sm:col-span-2 lg:col-span-5 lg:row-span-2 transition-ui hover:-translate-y-0.5 hover:border-emerald/40"
             >
               <span className="relative z-10 w-12 h-12 rounded-xl bg-emerald flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6 text-white" aria-hidden="true" />
@@ -58,8 +60,8 @@ export default function HomePage() {
               <span className="relative z-10">
                 <span className="block font-display text-2xl lg:text-3xl font-extrabold tracking-tight text-ink">Explore LIC plans</span>
                 <span className="block mt-2 text-sm text-ink/60 max-w-xs">Family cover, pension, child education and savings — explained in plain words.</span>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-emerald-deep group-hover:gap-3 transition-all">
-                  See all plans <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-emerald-deep">
+                  See all plans <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </span>
             </Link>
@@ -67,7 +69,7 @@ export default function HomePage() {
             <Link
               to="/calculators"
               onMouseMove={onMove}
-              className="spotlight-card group relative overflow-hidden rounded-2xl bg-paper border border-border p-6 flex flex-col justify-between gap-4 lg:col-span-4 transition-all hover:-translate-y-0.5 hover:border-emerald/40"
+              className="spotlight-card group relative overflow-hidden rounded-2xl bg-paper border border-border p-6 flex flex-col justify-between gap-4 lg:col-span-4 transition-ui hover:-translate-y-0.5 hover:border-emerald/40"
             >
               <span className="relative z-10 w-10 h-10 rounded-xl bg-white border border-border flex items-center justify-center group-hover:bg-emerald group-hover:border-emerald transition-colors">
                 <CalcIcon className="w-5 h-5 text-emerald-deep group-hover:text-white transition-colors" aria-hidden="true" />
@@ -78,10 +80,12 @@ export default function HomePage() {
               </span>
             </Link>
 
-            <Link
-              to="/reviews"
+            <a
+              href={REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onMouseMove={onMove}
-              className="spotlight-card spotlight-dark group relative overflow-hidden rounded-2xl bg-emerald p-6 flex flex-col justify-between gap-4 lg:col-span-3 transition-all hover:-translate-y-0.5 hover:bg-emerald-deep"
+              className="spotlight-card spotlight-dark group relative overflow-hidden rounded-2xl bg-emerald p-6 flex flex-col justify-between gap-4 lg:col-span-3 transition-ui hover:-translate-y-0.5 hover:bg-emerald-deep"
             >
               <span className="relative z-10 flex gap-0.5" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -90,15 +94,15 @@ export default function HomePage() {
               </span>
               <span className="relative z-10">
                 <span className="block font-display text-lg font-extrabold tracking-tight text-white">5.0 on Google</span>
-                <span className="block mt-1 text-sm text-white/75">70+ reviews · 2,700+ families</span>
+                <span className="block mt-1 text-sm text-white/75">70+ Google reviews</span>
               </span>
-            </Link>
+            </a>
 
             <Link
               to="/guides/jeevan-utsav-vs-jeevan-umang"
               data-cta="home-featured-guide"
               onMouseMove={onMove}
-              className="spotlight-card spotlight-dark group relative overflow-hidden rounded-2xl bg-ink p-6 lg:p-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:col-span-2 lg:col-span-7 transition-all hover:-translate-y-0.5"
+              className="spotlight-card spotlight-dark group relative overflow-hidden rounded-2xl bg-ink p-6 lg:p-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:col-span-2 lg:col-span-7 transition-ui hover:-translate-y-0.5"
             >
               <span className="relative z-10 w-10 h-10 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
                 <GitCompareArrows className="w-5 h-5 text-emerald-bright" aria-hidden="true" />
@@ -125,10 +129,10 @@ export default function HomePage() {
             </h2>
             <Link
               to="/blog"
-              className="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-emerald-deep hover:gap-3 transition-all shrink-0"
+              className="group/link hidden sm:inline-flex items-center gap-2 text-sm font-bold text-emerald-deep shrink-0"
             >
               All stories
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>
           <div className="grid sm:grid-cols-2 gap-x-10 border-t border-border">
@@ -155,7 +159,7 @@ export default function HomePage() {
                     {post.readMinutes} min read
                   </span>
                 </span>
-                <ArrowRight className="w-4 h-4 text-emerald-deep shrink-0 mt-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-emerald-deep shrink-0 mt-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-ui" aria-hidden="true" />
               </Link>
             ))}
           </div>

@@ -47,6 +47,7 @@ not recorded anywhere. Details in `docs/LEAD-CAPTURE.md`.
 |---|---|
 | `docs/LEAD-CAPTURE.md` | How enquiries reach Jigisha now, and the trade-off of storing none |
 | `docs/SEO-GEO-AEO-AUDIT.md` | Technical audit, sitemap inventory, AEO/GEO standard, competitor snapshot |
+| `docs/TREG-SEO-REPORT-2026-12-15.md` | treg live-data run: India keyword volumes, backlinks, local pack, AI Overview/AI Mode citations |
 | `docs/KEYWORD-MAP.md` | Keyword → URL mapping, gap list, build order |
 | `docs/CITATIONS.md` | NAP block, GBP checklist, directory submissions |
 | `docs/COMPETITOR-BENCHMARK.md` | Feature-by-feature comparison with six peer sites |

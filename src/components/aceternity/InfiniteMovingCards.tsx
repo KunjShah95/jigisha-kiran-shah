@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 
@@ -35,6 +36,12 @@ export function InfiniteMovingCards({
   className,
   itemClassName,
 }: InfiniteMovingCardsProps) {
+  // The second group exists only to make the loop seamless. Rendering it after
+  // hydration keeps the prerendered HTML (what search and AI crawlers read) to
+  // one copy of each quote, while the live page still gets the infinite scroll.
+  const [showDuplicate, setShowDuplicate] = useState(false)
+  useEffect(() => setShowDuplicate(true), [])
+
   const style = { '--marquee-duration': `${durationSec}s` } as CSSProperties
 
   const group = (hidden: boolean) => (
@@ -75,7 +82,7 @@ export function InfiniteMovingCards({
         style={style}
       >
         {group(false)}
-        {group(true)}
+        {showDuplicate ? group(true) : null}
       </div>
     </div>
   )

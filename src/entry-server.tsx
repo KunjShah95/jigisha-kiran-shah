@@ -47,6 +47,7 @@ export const ROUTES: RouteInfo[] = [
   { path: '/glossary', updated: '2026-11-22', priority: 0.7 },
   { path: '/gallery', priority: 0.5 },
   { path: '/sitemap', priority: 0.6 },
+  { path: '/press', priority: 0.6 },
   { path: '/privacy', updated: '2026-11-09', priority: 0.3 },
   ...SERVICE_PAGES.map((s) => ({ path: `/services/${s.slug}`, updated: s.updated, priority: 0.9 })),
   ...AREAS.map((a) => ({ path: `/areas/${a.slug}`, priority: 0.8 })),

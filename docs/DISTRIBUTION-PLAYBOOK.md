@@ -1,7 +1,7 @@
 # Distribution playbook — 12 weeks
 
 **Why this exists.** Search Console (23 Oct 2026) shows Google has *discovered* `/about`, `/areas/shela`,
-`/areas/sg-highway`, `/reviews`, `/blog` and `/blog/jevan-labh-or-the-alarm-clock` but never crawled them. The site
+`/areas/sg-highway`, `/reviews`, `/blog` and `/blog/jeevan-labh-or-the-alarm-clock` but never crawled them. The site
 is technically fine (every page has 7+ internal links, clean sitemap, prerendered HTML). Google simply spends little
 crawl effort on a site the rest of the web rarely points to. The fix is distribution: real people and real pages
 linking to specific URLs, every week.
@@ -67,7 +67,7 @@ What each channel does — honestly:
 - **LinkedIn:** aimed at professionals and business owners along SG Highway: term cover sized to income plus loans,
   and partnership protection. → SG Highway page.
 
-### W07 — `/blog/jevan-labh-or-the-alarm-clock` (never crawled)
+### W07 — `/blog/jeevan-labh-or-the-alarm-clock` (never crawled)
 - **LinkedIn / Facebook:** the story's opening paragraph as the post, "read the full story" + link.
 
 ### W08 — `/services/family-financial-protection` (new)

@@ -61,7 +61,7 @@ export default function BlogIndexPage() {
           <div className="bg-white rounded-2xl border border-border p-10 text-center">
             <p className="text-lg font-display font-bold text-midnight mb-2">No stories yet</p>
             <p className="text-sm text-gray-600 font-light mb-6">New guides are on the way. Meanwhile, explore LIC plans or book a free consultation.</p>
-            <Link to="/contact" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-all min-h-11">Book free consultation</Link>
+            <Link to="/contact" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">Book free consultation</Link>
           </div>
         ) : (
         <div className="grid md:grid-cols-3 gap-4 lg:gap-6">
@@ -70,7 +70,7 @@ export default function BlogIndexPage() {
               key={post.slug}
               to={`/blog/${post.slug}`}
               onMouseMove={onMove}
-              className="spotlight-card group relative overflow-hidden flex flex-col bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg hover:border-gold/40 transition-all p-6 lg:p-7"
+              className="spotlight-card group relative overflow-hidden flex flex-col bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg hover:border-gold/40 transition-ui p-6 lg:p-7"
             >
               <div className="relative z-10 flex flex-col flex-1">
                 <div className="flex items-center gap-4 text-xs text-gray-500 mb-4">
@@ -87,8 +87,8 @@ export default function BlogIndexPage() {
                 <p className="text-sm text-gray-600 leading-relaxed font-light flex-1">
                   {post.metaDescription}
                 </p>
-                <span className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-gold-dark group-hover:gap-3 transition-all">
-                  Read the story <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-gold-dark">
+                  Read the story <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>
             </Link>

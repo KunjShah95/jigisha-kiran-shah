@@ -41,7 +41,7 @@ export default function ObjectivePicker() {
               <li
                 key={value}
                 onMouseMove={onMove}
-                className="spotlight-card group relative flex flex-col rounded-2xl border border-border bg-paper/60 overflow-hidden transition-all duration-300 hover:border-emerald/40 hover:-translate-y-0.5"
+                className="spotlight-card group relative flex flex-col rounded-2xl border border-border bg-paper/60 overflow-hidden transition-ui hover:border-emerald/40 hover:-translate-y-0.5"
               >
                 <Link
                   to={to}

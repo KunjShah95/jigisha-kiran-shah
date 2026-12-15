@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useState } from 'react';
 import { Phone, MessageCircle, Calendar, Clock, Linkedin, Link2, Share2, Check, Plus } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import ScrollProgress from '../components/ScrollProgress';
 import { useSpotlight } from '../hooks/useSpotlight';
 import { useSEO } from '../hooks/useSEO';
 import { SITE_URL, OG_IMAGE, PHONE_DISPLAY, REVIEW_URL } from '../lib/seo';
@@ -90,9 +91,9 @@ export default function GuidePage() {
     return (
       <main className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream">
         <div className="container relative z-10 max-w-xl mx-auto text-center">
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Guide not found</h1>
+          <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Guide not found</h1>
           <p className="text-base text-gray-600 font-light mb-8">That guide does not exist or was moved.</p>
-          <Link to="/guides" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-all min-h-11">All comparisons & guides</Link>
+          <Link to="/guides" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">All comparisons & guides</Link>
         </div>
       </main>
     );
@@ -102,6 +103,7 @@ export default function GuidePage() {
 
   return (
     <article className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
+      <ScrollProgress />
       <div className="container relative z-10 max-w-3xl">
         <nav aria-label="Breadcrumb" className="text-xs text-gray-500 mb-6">
           <Link to="/" className="hover:text-gold-dark">Home</Link>
@@ -138,13 +140,13 @@ export default function GuidePage() {
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase tracking-widest mr-1">
               <Share2 className="w-4 h-4" aria-hidden="true" /> Share
             </span>
-            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-[#0A66C2] text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-all min-h-11">
+            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-[#0A66C2] text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <Linkedin className="w-4 h-4" aria-hidden="true" /> LinkedIn
             </a>
-            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-whatsapp text-white hover:bg-whatsapp-dark hover:-translate-y-0.5 active:scale-95 transition-all min-h-11">
+            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-whatsapp text-white hover:bg-whatsapp-dark hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
             </a>
-            <button type="button" onClick={copyLink} aria-label="Copy link" title="Copy link" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-white border border-border text-midnight hover:border-gold/50 hover:-translate-y-0.5 active:scale-95 transition-all min-h-11">
+            <button type="button" onClick={copyLink} aria-label="Copy link" title="Copy link" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-white border border-border text-midnight hover:border-gold/50 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               {copied ? <Check className="w-4 h-4 text-green-600" aria-hidden="true" /> : <Link2 className="w-4 h-4" aria-hidden="true" />}
               {copied ? 'Copied!' : 'Copy link'}
             </button>
@@ -152,7 +154,7 @@ export default function GuidePage() {
         </header>
 
         {guide.intro.map((p, i) => (
-          <p key={i} className="text-base lg:text-lg text-gray-700 leading-relaxed font-light mb-5">
+          <p key={i} className="prose-justify text-base lg:text-lg text-gray-700 leading-relaxed font-light mb-5">
             {p}
           </p>
         ))}
@@ -184,7 +186,7 @@ export default function GuidePage() {
           <div className="hidden sm:block overflow-x-auto rounded-2xl border border-border bg-white mb-10">
             <table className="w-full min-w-[660px] border-collapse text-left text-sm">
               <caption className="sr-only">Side-by-side comparison of {guide.comparison.columns[1]} and {guide.comparison.columns[2]}</caption>
-              <thead className="bg-[#f7f1e8] text-midnight">
+              <thead className="bg-sage/60 text-midnight">
                 <tr>
                   {guide.comparison.columns.map((column) => (
                     <th key={column} scope="col" className="px-4 py-3 font-bold">{column}</th>
@@ -193,7 +195,7 @@ export default function GuidePage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {guide.comparison.rows.map((row) => (
-                  <tr key={row.label}>
+                  <tr key={row.label} className="transition-colors hover:bg-sage/30">
                     <th scope="row" className="px-4 py-3 align-top font-semibold text-midnight">{row.label}</th>
                     <td className="px-4 py-3 align-top leading-relaxed text-gray-700">{row.first}</td>
                     <td className="px-4 py-3 align-top leading-relaxed text-gray-700">{row.second}</td>
@@ -208,7 +210,7 @@ export default function GuidePage() {
           <section key={i} className="mb-10">
             <h2 className="text-2xl font-display font-bold text-midnight mb-4 mt-2">{sec.heading}</h2>
             {sec.paras.map((p, j) => (
-              <p key={j} className="text-[15px] lg:text-base text-gray-700 leading-relaxed font-light mb-5">
+              <p key={j} className="prose-justify text-[15px] lg:text-base text-gray-700 leading-relaxed font-light mb-5">
                 {p}
               </p>
             ))}
@@ -235,7 +237,7 @@ export default function GuidePage() {
               return (
                 <div
                   key={i}
-                  className={`border rounded-2xl transition-all duration-300 ${
+                  className={`border rounded-2xl transition-ui ${
                     isOpen ? 'border-emerald/40 bg-sage/30' : 'border-gray-200 bg-white hover:border-emerald/30'
                   }`}
                 >
@@ -248,7 +250,7 @@ export default function GuidePage() {
                     <h3 className="font-bold text-midnight text-[15px] lg:text-base wrap-anywhere">{f.q}</h3>
                     <span
                       aria-hidden="true"
-                      className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-all ${
+                      className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-ui ${
                         isOpen ? 'bg-gold text-white rotate-45' : 'bg-gray-100 text-gray-500'
                       }`}
                     >
@@ -256,7 +258,7 @@ export default function GuidePage() {
                     </span>
                   </button>
                   <div id={`guide-faq-panel-${i}`} hidden={!isOpen} className="px-5 pb-5">
-                    <p className="text-sm lg:text-base text-gray-600 leading-relaxed font-light">{f.a}</p>
+                    <p className="prose-justify text-sm lg:text-base text-gray-600 leading-relaxed font-light">{f.a}</p>
                   </div>
                 </div>
               );
@@ -270,13 +272,13 @@ export default function GuidePage() {
             Every consultation is a sheet of paper and honest arithmetic. Serving Shela, South Bopal, Bopal, Satellite, SG Highway &amp; all Ahmedabad.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="tel:+919824025435" className="inline-flex items-center gap-2 bg-gold text-midnight font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-gold-light active:scale-[0.98] transition-all min-h-11">
+            <a href="tel:+919824025435" className="inline-flex items-center gap-2 bg-gold text-midnight font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-gold-light active:scale-[0.98] transition-ui min-h-11">
               <Phone className="w-4 h-4" aria-hidden="true" /> {PHONE_DISPLAY}
             </a>
-            <a href={whatsappUrl(`Hi Jigisha ben, I read your guide "${guide.title}" and have a question.`)} data-cta="guide-whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-all min-h-11">
+            <a href={whatsappUrl(`Hi Jigisha ben, I read your guide "${guide.title}" and have a question.`)} data-cta="guide-whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-ui min-h-11">
               <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
             </a>
-            <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-white/10 text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-white/20 active:scale-[0.98] transition-all min-h-11">
+            <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-white/10 text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-white/20 active:scale-[0.98] transition-ui min-h-11">
               5.0★ Google Reviews
             </a>
           </div>
@@ -311,7 +313,7 @@ export default function GuidePage() {
                   key={r.to}
                   to={r.to}
                   onMouseMove={onMove}
-                  className="spotlight-card group flex items-center justify-between gap-4 p-4 bg-white rounded-xl border border-border hover:border-gold/40 hover:-translate-y-0.5 active:scale-[0.99] transition-all relative overflow-hidden"
+                  className="spotlight-card group flex items-center justify-between gap-4 p-4 bg-white rounded-xl border border-border hover:border-gold/40 hover:-translate-y-0.5 active:scale-[0.99] transition-ui relative overflow-hidden"
                 >
                   <span className="relative z-10 font-bold text-midnight text-sm group-hover:text-gold-dark transition-colors">{r.label}</span>
                   <span className="relative z-10 text-gold-dark font-bold" aria-hidden="true">→</span>

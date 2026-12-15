@@ -466,7 +466,7 @@ export const GUIDES: Guide[] = [
     ],
     related: [
       { label: 'Term insurance story: the missing nominee', to: '/blog/the-policy-he-bought-after-the-funeral' },
-      { label: 'Child education with Jeevan Labh', to: '/blog/jevan-labh-or-the-alarm-clock' },
+      { label: 'Child education with Jeevan Labh', to: '/blog/jeevan-labh-or-the-alarm-clock' },
       { label: 'All LIC services', to: '/services' },
       { label: 'Book a free consultation', to: '/contact' },
     ],
@@ -591,7 +591,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
-      { label: 'Education story: the alarm clock plan', to: '/blog/jevan-labh-or-the-alarm-clock' },
+      { label: 'Education story: the alarm clock plan', to: '/blog/jeevan-labh-or-the-alarm-clock' },
       { label: 'LIC advisor in South Bopal', to: '/areas/south-bopal' },
       { label: 'All LIC services', to: '/services' },
       { label: 'Book a free consultation', to: '/contact' },

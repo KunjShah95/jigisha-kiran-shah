@@ -1,23 +1,23 @@
 # Lead capture — how enquiries reach Jigisha
 
 **Status: no server-side storage.** The `/api/lead` endpoint and the Google Sheet
-webhook were both removed by decision. The site is fully static, and **WhatsApp and
-the phone are the only channels an enquiry travels on.**
+webhook were both removed by decision. The site is fully static, and **WhatsApp, the
+phone and a pre-filled email draft are the only channels an enquiry travels on.**
 
 ## How each form behaves
 
 | Form | Where | What happens on submit |
 |---|---|---|
-| Contact form | `/contact` | Composes the details and opens WhatsApp; shows a confirmation |
+| Contact form | `/contact` | Composes the details and opens WhatsApp; shows a confirmation. A second button opens the same details as an email draft |
 | Assessment form | homepage | Opens WhatsApp with name, phone, goal, age, income |
-| Booking request | `/book` | Opens WhatsApp with the preferred day, time and mode |
-| Call back | service / area / guide pages | Opens WhatsApp with name and phone, then shows "one tap to finish" |
+| Booking request | `/book` | Opens WhatsApp with the preferred day, time and mode. An email-draft button carries the same details (the visitor adds a phone number there) |
+| Call back | service / area / guide pages | Opens WhatsApp with name and phone, then shows "one tap to finish". An email-draft button and a direct call link sit beside it |
 | Protection Check | `/protection-check` | The calculator runs in the browser; the visitor chooses Book or WhatsApp, and the figures are included in the message |
 
 Nothing is written to a database, a sheet, or a function log. If a visitor enters
 their details and then closes the WhatsApp tab without pressing send, **the enquiry
-does not reach anyone**. That is the accepted trade-off of running without
-server-side capture.
+does not reach anyone** unless they use the email option and send the draft. That is
+the accepted trade-off of running without server-side capture.
 
 ## Why this is a real trade-off
 

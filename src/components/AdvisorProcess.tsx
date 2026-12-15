@@ -32,10 +32,18 @@ export default function AdvisorProcess() {
           </p>
         </div>
 
-        <ol className="grid gap-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
+        <div className="relative">
+          {/* Connector through the step numbers; the light segment travels
+              it endlessly (desktop only — the mobile stack has no line). */}
+          <svg aria-hidden="true" viewBox="0 0 1200 24" preserveAspectRatio="none" className="absolute left-0 top-4 hidden h-6 w-full sm:block">
+            <path d="M0 12 H1200" fill="none" stroke="var(--color-border)" strokeWidth="1" />
+            <path d="M0 12 H1150" fill="none" stroke="var(--color-emerald)" strokeWidth="1.5" strokeLinecap="round" pathLength={1} className="beam-light" />
+            <circle cx="1192" cy="12" r="4" fill="var(--color-emerald)" />
+          </svg>
+        <ol className="relative grid gap-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
           {STEPS.map(({ title, description }, index) => (
-            <li key={title} className="sm:px-8 sm:first:pl-0 sm:last:pr-0">
-              <span className="font-display text-4xl font-extrabold tracking-tight text-emerald/25 sm:text-5xl" aria-hidden="true">
+            <li key={title} className="reveal sm:px-8 sm:first:pl-0 sm:last:pr-0" style={{ transitionDelay: `${index * 90}ms` }}>
+              <span className="relative inline-block bg-paper pr-2 font-display text-4xl font-extrabold tracking-tight text-emerald/25 sm:text-5xl" aria-hidden="true">
                 0{index + 1}
               </span>
               <h3 className="mt-3 font-display text-lg font-bold tracking-tight text-ink sm:text-xl">{title}</h3>
@@ -43,6 +51,7 @@ export default function AdvisorProcess() {
             </li>
           ))}
         </ol>
+        </div>
 
         <a
           href={whatsappUrl('Hi Jigisha ben, I found you on your website. I have a question about LIC insurance.')}

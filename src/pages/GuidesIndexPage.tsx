@@ -48,7 +48,7 @@ export default function GuidesIndexPage() {
       key={guide.slug}
       to={`/guides/${guide.slug}`}
       onMouseMove={onMove}
-      className="spotlight-card group relative overflow-hidden flex flex-col bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg hover:border-gold/40 hover:-translate-y-0.5 active:scale-[0.99] transition-all p-6 lg:p-7"
+      className="spotlight-card group relative overflow-hidden flex flex-col bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg hover:border-gold/40 hover:-translate-y-0.5 active:scale-[0.99] transition-ui p-6 lg:p-7"
     >
       <div className="relative z-10 flex flex-col flex-1">
         <div className="flex items-center gap-4 text-xs text-gray-500 mb-4">
@@ -65,8 +65,8 @@ export default function GuidesIndexPage() {
         <p className="text-sm text-gray-600 leading-relaxed font-light flex-1">
           {guide.metaDescription}
         </p>
-        <span className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-gold-dark group-hover:gap-3 transition-all">
-          Read the guide <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-gold-dark">
+          Read the guide <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
       </div>
     </Link>

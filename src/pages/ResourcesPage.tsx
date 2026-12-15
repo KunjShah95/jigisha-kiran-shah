@@ -7,8 +7,8 @@ import { faqJsonLd } from '../lib/seo';
 
 const IMPORTANT_LINKS: { label: string; href: string; note: string }[] = [
   { label: 'LIC of India — official website', href: 'https://licindia.in/', note: 'Plan brochures, premium payment, branch locator' },
-  { label: 'LIC Premium Pay Direct', href: 'https://licindia.in/Premium-Payment', note: 'Pay your LIC premium online' },
-  { label: 'LIC Forms', href: 'https://licindia.in/Forms', note: 'Nomination, address change, revival, claim forms' },
+  { label: 'LIC Premium Pay Direct', href: 'https://licindia.in/premium-payment', note: 'Pay your LIC premium online' },
+  { label: 'LIC Forms', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'Nomination, address change, revival, claim forms' },
   { label: 'LIC NRI Center', href: 'https://licindia.in/NRI', note: 'NRI policy servicing and remittance' },
   { label: 'IRDAI (regulator)', href: 'https://irdai.gov.in/', note: 'Regulator, product rules, grievance redressal' },
   { label: 'Bima Bharosa (grievances)', href: 'https://bimabharosa.irdai.gov.in/', note: 'Lodge an insurance grievance' },
@@ -17,10 +17,10 @@ const IMPORTANT_LINKS: { label: string; href: string; note: string }[] = [
 ];
 
 const FORMS: { label: string; href: string; note: string }[] = [
-  { label: 'LIC claim forms (death / maturity / survival)', href: 'https://licindia.in/Forms', note: 'Official LIC forms — fill with your branch' },
-  { label: 'Nomination change form', href: 'https://licindia.in/Forms', note: 'Register or update a nominee — free, one form' },
-  { label: 'Address / name correction', href: 'https://licindia.in/Forms', note: 'Keep policy records current' },
-  { label: 'Policy revival (lapsed policy)', href: 'https://licindia.in/Forms', note: 'Revive a lapsed policy with arrears + interest' },
+  { label: 'LIC claim forms (death / maturity / survival)', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'Form 3783 death · 3825 maturity · 5180 survival benefit' },
+  { label: 'Nomination change form', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'Form 3750 — register or update a nominee, free' },
+  { label: 'Address / name correction', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'Keep policy records current' },
+  { label: 'Policy revival (lapsed policy)', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'Forms 680 / 700 / 720 — revive with arrears + interest' },
   { label: 'Jigisha\'s contact card (vCard)', href: '/jigisha-kiran-shah.vcf', note: 'Save her number to your phone' },
 ];
 
@@ -28,13 +28,13 @@ const FORMS: { label: string; href: string; note: string }[] = [
 // status check", "lic nominee change", "lic claim status"), each with the
 // official link and the page that explains it in plain language.
 const TASKS: { label: string; href: string; note: string; to: string }[] = [
-  { label: 'Pay or renew a LIC premium', href: 'https://licindia.in/Premium-Payment', note: 'Pay before the grace period ends and the policy stays in force.', to: '/services/lic-policy-revival' },
+  { label: 'Pay or renew a LIC premium', href: 'https://licindia.in/premium-payment', note: 'Pay before the grace period ends and the policy stays in force.', to: '/services/lic-policy-revival' },
   { label: 'Check LIC policy status', href: 'https://licindia.in/', note: 'In force, lapsed, paid-up, surrendered or matured.', to: '/guides/lic-revival-vs-surrender-vs-paid-up' },
-  { label: 'Change the nominee', href: 'https://licindia.in/Forms', note: 'One form, registered at the servicing branch.', to: '/services/nominee-change' },
+  { label: 'Change the nominee', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'One form, registered at the servicing branch.', to: '/services/nominee-change' },
   { label: 'Check a claim status', href: 'https://licindia.in/', note: 'Portal, branch reference number, or an advisor.', to: '/services/policy-review-claims' },
-  { label: 'File a maturity claim', href: 'https://licindia.in/Forms', note: 'Form 3825 plus NEFT details.', to: '/guides/lic-maturity-claim-process' },
+  { label: 'File a maturity claim', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'Form 3825 plus NEFT details.', to: '/guides/lic-maturity-claim-process' },
   { label: 'Trace a lost policy', href: 'https://licindia.in/', note: 'Start with PAN and date of birth.', to: '/services/lic-policy-tracing' },
-  { label: 'Surrender a policy', href: 'https://licindia.in/Forms', note: 'Compare surrender, paid-up and revival first.', to: '/services/lic-surrender' },
+  { label: 'Surrender a policy', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'Compare surrender, paid-up and revival first.', to: '/services/lic-surrender' },
 ];
 
 const FAQS: { q: string; a: string }[] = [
@@ -55,7 +55,7 @@ const FAQS: { q: string; a: string }[] = [
 export default function ResourcesPage() {
   const onMove = useSpotlight();
   useSEO({
-    title: 'LIC Renewal, Status & Claim Forms | LIC Advisor Ahmedabad',
+    title: 'LIC Policy Status Check, Renewal & Claim Forms | Ahmedabad',
     description:
       'LIC premium payment, policy status, nominee change, revival and claim forms in one place, with help from Jigisha Kiran Shah, LIC advisor in Ahmedabad.',
     path: '/resources',

@@ -11,6 +11,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/blog/jevan-labh-or-the-alarm-clock",
+      "destination": "/blog/jeevan-labh-or-the-alarm-clock",
+      "permanent": true
+    },
+    {
       "source": "/:path+/",
       "has": [
         {
@@ -145,6 +150,10 @@
     {
       "source": "/(.*)",
       "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
         {
           "key": "X-Content-Type-Options",
           "value": "nosniff"

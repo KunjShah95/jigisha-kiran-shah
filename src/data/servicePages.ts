@@ -272,7 +272,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         a: 'With premium-waiver benefit, all future premiums are waived and every scheduled payout still arrives on time, plus the life cover is paid immediately. This is why waiver-backed plans beat plain savings for education goals.',
       },
     ],
-    relatedPost: { label: 'Jeevan Labh for education savings', to: '/blog/jevan-labh-or-the-alarm-clock' },
+    relatedPost: { label: 'Jeevan Labh for education savings', to: '/blog/jeevan-labh-or-the-alarm-clock' },
   },
   {
     slug: 'wealth-creation',
@@ -303,7 +303,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         a: 'Buy term first for protection (cheapest cover per rupee), then endowment for savings goals. Most Ahmedabad families need both: term sized to income-plus-loans, endowment sized to a dated milestone. A consultation maps the split to your budget.',
       },
     ],
-    relatedPost: { label: 'The alarm-clock savings method', to: '/blog/jevan-labh-or-the-alarm-clock' },
+    relatedPost: { label: 'The alarm-clock savings method', to: '/blog/jeevan-labh-or-the-alarm-clock' },
   },
   {
     slug: 'health-insurance',
@@ -611,15 +611,15 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
     tagline: 'Business protection',
     title: 'Employer-Employee Insurance in Ahmedabad | Staff Life Cover',
     description:
-      'Employer-employee insurance in Ahmedabad: life cover for staff, paid by the business. How the LIC scheme works, eligibility and how it is taxed. Free discussion: +91 98240 25435.',
+      'Employer-employee insurance in Ahmedabad: life cover for staff, paid by the business, to protect families and retain your best people. How the LIC scheme works, eligibility and tax. Free discussion: +91 98240 25435.',
     keywords:
       'employer employee insurance Ahmedabad, employer employee insurance scheme LIC, EE policy tax, staff life insurance paid by company, employee benefit insurance Gujarat',
     targetQuery: 'employer employee insurance Ahmedabad',
     h1: 'Employer-Employee Insurance in Ahmedabad',
     answer:
-      'Employer-employee insurance is life cover on an employee’s life with the premium paid by the business, protecting the employee’s family and helping the business keep skilled staff. The employer chooses whom to cover.',
+      'Employer-employee insurance is life cover on an employee’s life with the premium paid by the business, built to retain skilled staff: it protects the employee’s family, so the benefit is valued here more than a small pay difference elsewhere. The employer chooses whom to cover and can set cover by grade, role and tenure.',
     intro: [
-      'Skilled staff are hard to find and expensive to replace. Employer-employee insurance lets a business give chosen employees real life cover, with the premium paid by the business, as a benefit that keeps people and protects their families.',
+      'Skilled staff are hard to find and expensive to replace — and an employee whose family is financially secure thinks twice before leaving. Employer-employee insurance lets a business give chosen employees real life cover, with the premium paid by the business, as a retention benefit: protection for their families today, cover that can grow with tenure and seniority, and a reason to stay rather than resign for a marginal gain elsewhere.',
       'It suits small and mid-sized businesses as much as large companies. A unit can cover a handful of key staff, not necessarily everyone.',
     ],
     updated: '2026-11-09',

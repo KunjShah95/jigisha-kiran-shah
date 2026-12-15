@@ -77,7 +77,7 @@ export default function FAQ({ compact = false, searchable = false }: { compact?:
                     <h3 className={`font-bold text-[15px] lg:text-base wrap-anywhere transition-colors ${isOpen ? 'text-emerald-deep' : 'text-ink group-hover:text-emerald-deep'}`}>{f.q}</h3>
                     <span
                       aria-hidden="true"
-                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-ui ${
                         isOpen ? 'bg-emerald text-white rotate-45' : 'bg-sage text-emerald-deep'
                       }`}
                     >
@@ -85,7 +85,7 @@ export default function FAQ({ compact = false, searchable = false }: { compact?:
                     </span>
                   </button>
                   <div id={`faq-panel-${i}`} hidden={!isOpen} className="pb-5 pr-12">
-                    <p className="text-sm lg:text-base text-ink/65 leading-relaxed">{f.a}</p>
+                    <p className="prose-justify text-sm lg:text-base text-ink/65 leading-relaxed">{f.a}</p>
                   </div>
                 </div>
               );

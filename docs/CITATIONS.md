@@ -15,25 +15,28 @@ listing tells Google there are two businesses, and the map pack splits its trust
 
 | # | Where | What it shows | Status | Fix |
 |---|---|---|---|---|
-| 1 | **Google Maps / Business Profile** — "JIGISHA KIRAN SHAH Life Insurance Advisor" | Orchid Legacy, D3-1303, Applewoods Twp Main Rd, 380058 · locality labelled **Sarkhej** · 5.0★ from **73 reviews** (8 Nov 2026; an older third-party snapshot showed 29) · website → **LIC Saathi page**, not this site | 🔴 | In the GBP dashboard: set **Website** to `https://www.jigishakiranshah.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp`; check the pin sits on Orchid Legacy and the area reads Shela; keep asking for reviews |
+| 1 | **Google Maps / Business Profile** — "Jigisha Kiran Shah" | Orchid Legacy, D3-1303, Applewoods Twp Main Rd, Shela · **PIN now shows 380057 (wrong — confirmed 380058, 15 Dec 2026)** · locality labelled **Sarkhej** · hours now show **Mon–Sat 9–9 + Sun 9–2 (wrong — confirmed Mon–Sat 9–6, closed Sun)** · 5.0★ from **77 reviews** (verified live 15 Dec 2026 via treg Maps; was 73 on 8 Nov) · website → **this site** ✅ (fixed since November; was the LIC Saathi page) | 🔴 hours/PIN only | Owner (manages the profile, confirmed 15 Dec): in the GBP dashboard set **hours Mon–Sat 9:00 AM–6:00 PM, Sunday closed** and **PIN 380058**; check the pin sits on Orchid Legacy and the area reads Shela. Field-by-field packet: `docs/GBP-FIX-PACKET-2026-12-15.md` |
 | 2 | **LocalEye** (localeye.in) | E Block, Kalgi Apartments, Daxini Society, **Maninagar** 380008 · 9824025435 | 🔴 old address | Edit to the Shela NAP, or ask them to update it: contact@localeye.in / WhatsApp 9137002424 (the number on their site) |
 | 3 | **IDBF** (ahmedabad.idbf.in) | Same old **Maninagar** address | 🔴 old address | Claim and edit to the Shela NAP, or request removal |
 | 4 | **LIC Saathi** (official LIC agent page, code 01379839) | Her LIC agent microsite | ✅ | Ask the development officer whether the Saathi page can show the website link. Now in the site's `sameAs` |
 | 5 | **LinkedIn** profile + posts | Name, phone, "Ahmedabad", recent posts link www.jigishakiranshah.in | ✅ | Add the website to the profile's Contact info and Featured section; add the Shela location |
 | 6 | **YouTube** @jigishakiranshah4636 | Channel | ⚪ unchecked | Put the website and NAP in About |
-| 7 | **Justdial** | Reports quote 5.0 with 63–83 ratings; one points to Justdial's **Khokhara–Mehmadabad** (East Ahmedabad) LIC-agent category, which suggests the listing still carries the old Maninagar-area address | 🔴 likely old address | Search Justdial for 9824025435, claim the listing, change the address to Shela and the name to the Google Maps name |
+| 7 | **Justdial** | **Confirmed 15 Dec 2026:** listing at "Near Jayhind High School, Maninagar, Daxini Society" (old address), **83 reviews**, hours shown 9:00 AM–9:00 PM (wrong — confirmed Mon–Sat 9–6, closed Sun) | 🔴 old address + wrong hours | Claim/edit the existing listing (do **not** create a duplicate — the 83 reviews are the asset): address → Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad 380058; hours → Mon–Sat 9:00 AM–6:00 PM, Sunday closed; name → the Google Maps name "Jigisha Kiran Shah". Steps in `docs/GBP-FIX-PACKET-2026-12-15.md` |
 | 8 | Sulekha, AskLaila | Both list Ahmedabad LIC agents; **she is not listed** | ⬜ missing | Create listings with the NAP block below |
 | 9 | Policylane "Top 10+ LIC Advisors in Ahmedabad" (Dec 2025) | Ranks for "best LIC advisor Ahmedabad"; **she is not included** | ⬜ outreach | Email the editor with MDRT 2023/2024 and the website; ask to be added. This is an earned mention, not a paid link |
 | 10 | Bing Places | — | ⬜ missing | Import from Google once row 1 is fixed |
 
-**Review count — resolved (8 Nov 2026).** The Google listing shows 5.0★ from 73 reviews, so the site's "70+ Google
-reviews" is accurate. Update the site wording if the count passes 100. (A September third-party snapshot had shown
-29; it was stale.)
+**Review count — resolved (8 Nov 2026), re-verified 15 Dec 2026.** The Google listing shows 5.0★ from
+**77 reviews** (verified live via treg Maps place lookup, place `ChIJRUiWe8SbXjkRm2ZbzN8ohAI`, CID
+181314826673022619 — matches the schema), so the site's "70+ Google reviews" is accurate. Update the site
+wording if the count passes 100. (A September third-party snapshot had shown 29; it was stale.)
 
-**Name.** Google uses "JIGISHA KIRAN SHAH Life Insurance Advisor"; this document (below) uses
-"Jigisha Kiran Shah - LIC Advisor". Renaming an established profile can trigger re-verification, so keep the
-Google name as it is and use it **exactly** on every new listing. The website already lists it as its first
-`alternateName`.
+**Name — updated 15 Dec 2026.** Google now displays the listing as simply **"Jigisha Kiran Shah"** (it was
+"JIGISHA KIRAN SHAH Life Insurance Advisor" at the November audit; someone simplified it since, and the
+website field was also pointed at this site in the same edit — but hours and PIN were broken in the process,
+see row 1). Keep the Google name as it is — plain, no keywords stuffed in — and use it **exactly** on every
+new listing. The website's first `alternateName` now matches it; the old all-caps form stays as a variant so
+older citations still resolve.
 
 ---
 
@@ -68,7 +71,7 @@ Google for her name. Recheck that monthly (§7).
 ## 1. The NAP block — copy this exactly, never retype it
 
 ```
-JIGISHA KIRAN SHAH Life Insurance Advisor
+Jigisha Kiran Shah
 Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058
 +91 98240 25435
 jkshahlic@gmail.com
@@ -78,8 +81,9 @@ Mon–Sat 9:00 AM–6:00 PM
 
 Rules:
 
-- **Name:** `JIGISHA KIRAN SHAH Life Insurance Advisor` everywhere (the Google Maps name, Nov 2026). Do not alternate between "Jigisha Shah", "JKS LIC",
-  "Jigisha Kiran Shah Insurance" and "Shah Insurance". Pick one and never vary it.
+- **Name:** `Jigisha Kiran Shah` everywhere (the live Google Maps name, verified 15 Dec 2026; it was the
+  all-caps "…Life Insurance Advisor" form at the Nov 2026 audit). Do not alternate between "Jigisha Shah",
+  "JKS LIC", "Jigisha Kiran Shah Insurance" and "Shah Insurance". Pick one and never vary it.
 - **Phone:** one number. `+91 98240 25435` is the only number on the site, the GBP, and every listing.
 - **Address:** the full string above. If a platform only accepts a locality, use `Shela, Ahmedabad, Gujarat 380058`
   — never a different address.

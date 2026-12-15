@@ -2,9 +2,30 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calculator as CalcIcon, ArrowRight, PiggyBank, GraduationCap } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
 import { useSEO } from '../hooks/useSEO';
+import { faqJsonLd } from '../lib/seo';
 
 type Tab = 'retirement' | 'education';
+
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: 'How much corpus do I need for a monthly pension?',
+    a: 'At an annuity rate of about 6%, every ₹1,000 of monthly pension needs roughly ₹2 lakh of corpus, so ₹30,000 a month needs about ₹60 lakh. The retirement calculator above adds inflation and the years the money must last; LIC then gives an exact Jeevan Akshay VII quote for your age and options.',
+  },
+  {
+    q: 'How much should I save for my child’s education?',
+    a: 'Enter the course cost today, the years left and an education inflation of 8–10%. The calculator shows the future cost and the monthly saving needed to close the gap. A LIC Jeevan Tarun or Children’s Money Back plan can fund a defined share of it, with term cover on the earning parent kept separate.',
+  },
+  {
+    q: 'Is this a term insurance calculator?',
+    a: 'No. This page calculates retirement and education goals. For term cover, use the free Protection Check, which compares your existing cover with income, loans and dependants and shows the gap.',
+  },
+  {
+    q: 'Are these LIC’s official calculators?',
+    a: 'No. They are illustrative planning tools, not LIC’s official illustrations. Actual premiums, bonuses and annuity rates come from LIC and depend on the plan, age, term and options you choose.',
+  },
+];
 
 const fmt = (n: number) =>
   '₹' + Math.round(n).toLocaleString('en-IN');
@@ -52,11 +73,11 @@ const RetirementCalc = () => {
         <Field label="Existing retirement corpus (₹)" value={existingCorpus} onChange={setExistingCorpus} />
       </div>
       <div className="bg-midnight text-white rounded-2xl p-6 space-y-4">
-        <Result label="Monthly need at retirement (inflated)" value={fmt(futureMonthly)} />
-        <Result label="Total corpus needed" value={fmt(corpusNeeded)} highlight />
-        <Result label="Existing corpus grown to retirement" value={fmt(grownExisting)} />
-        <Result label="Shortfall to fill" value={fmt(gap)} />
-        <Result label="Monthly SIP needed now" value={fmt(monthlySip)} highlight />
+        <Result label="Monthly need at retirement (inflated)" value={futureMonthly} />
+        <Result label="Total corpus needed" value={corpusNeeded} highlight />
+        <Result label="Existing corpus grown to retirement" value={grownExisting} />
+        <Result label="Shortfall to fill" value={gap} />
+        <Result label="Monthly SIP needed now" value={monthlySip} highlight />
         <p className="text-[11px] text-white/60 font-light pt-2 border-t border-white/10">
           Illustrative only. Assumes constant inflation and returns, no taxes, no other income (EPF pension, rent). A real plan needs a personalised review.
         </p>
@@ -97,10 +118,10 @@ const EducationCalc = () => {
         <Field label="Existing savings for this goal (₹)" value={existingCorpus} onChange={setExistingCorpus} />
       </div>
       <div className="bg-midnight text-white rounded-2xl p-6 space-y-4">
-        <Result label="Future cost of the course" value={fmt(futureCost)} highlight />
-        <Result label="Existing savings grown" value={fmt(grownExisting)} />
-        <Result label="Shortfall to fill" value={fmt(gap)} />
-        <Result label="Monthly SIP needed now" value={fmt(monthlySip)} highlight />
+        <Result label="Future cost of the course" value={futureCost} highlight />
+        <Result label="Existing savings grown" value={grownExisting} />
+        <Result label="Shortfall to fill" value={gap} />
+        <Result label="Monthly SIP needed now" value={monthlySip} highlight />
         <p className="text-[11px] text-white/60 font-light pt-2 border-t border-white/10">
           Illustrative only. Match the plan's maturity year to the milestone year; consider a
           premium-waiver rider so the goal survives the parent. Jigisha can size a Jeevan
@@ -124,28 +145,33 @@ const Field = ({ label, value, onChange }: { label: string; value: string; onCha
   </label>
 );
 
-const Result = ({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) => (
-  <div className={`flex items-center justify-between gap-4 ${highlight ? 'py-2' : ''}`}>
-    <span className={`text-sm ${highlight ? 'font-bold text-white' : 'text-white/70'}`}>{label}</span>
-    <span className={`font-display font-bold ${highlight ? 'text-gold text-xl' : 'text-white text-base'}`}>{value}</span>
-  </div>
-);
+const Result = ({ label, value, highlight }: { label: string; value: number; highlight?: boolean }) => {
+  const animated = useAnimatedNumber(value);
+  return (
+    <div className={`flex items-center justify-between gap-4 ${highlight ? 'py-2' : ''}`}>
+      <span className={`text-sm ${highlight ? 'font-bold text-white' : 'text-white/70'}`}>{label}</span>
+      <span className={`font-display font-bold tabular-nums ${highlight ? 'text-gold text-xl' : 'text-white text-base'}`}>{fmt(animated)}</span>
+    </div>
+  );
+};
 
 export default function CalculatorsPage() {
   const [tab, setTab] = useState<Tab>('retirement');
   useSEO({
-    title: 'Retirement & Child Education Calculators | LIC Advisor Ahmedabad',
+    title: 'LIC Pension Plan Calculator & Child Education | Ahmedabad',
     description:
-      'Free retirement corpus and child-education corpus calculators from Jigisha Kiran Shah, LIC advisor in Ahmedabad. Illustrative numbers — book a free review to size a LIC plan to your goal.',
+      'Free LIC pension plan calculator and child-education calculator from Jigisha Kiran Shah, LIC advisor in Ahmedabad. Estimate your corpus and monthly saving, then book a free review.',
     path: '/calculators',
     keywords:
-      'retirement corpus calculator India, child education corpus calculator, SIP calculator retirement, LIC retirement planning Ahmedabad',
+      'LIC pension calculator, child education plan calculator LIC, retirement corpus calculator India, SIP calculator retirement, term insurance calculator Ahmedabad, LIC retirement planning Ahmedabad',
     breadcrumbLabel: 'Calculators',
+    jsonLd: [faqJsonLd(FAQS)],
   });
   useScrollReveal();
 
   return (
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
+      <div aria-hidden="true" className="dot-grid" />
       <div className="container relative z-10">
         <div className="inline-block px-3 py-1 bg-white border border-gold/20 text-gold-dark text-[11px] font-bold tracking-[0.2em] uppercase rounded-full mb-4">Calculators</div>
         <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
@@ -162,7 +188,7 @@ export default function CalculatorsPage() {
             role="tab"
             aria-selected={tab === 'retirement'}
             onClick={() => setTab('retirement')}
-            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all min-h-11 ${tab === 'retirement' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
+            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-ui min-h-11 ${tab === 'retirement' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
           >
             <PiggyBank className="w-4 h-4" aria-hidden="true" /> Retirement corpus
           </button>
@@ -170,26 +196,42 @@ export default function CalculatorsPage() {
             role="tab"
             aria-selected={tab === 'education'}
             onClick={() => setTab('education')}
-            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all min-h-11 ${tab === 'education' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
+            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-ui min-h-11 ${tab === 'education' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
           >
             <GraduationCap className="w-4 h-4" aria-hidden="true" /> Child education corpus
           </button>
         </div>
 
-        {tab === 'retirement' ? <RetirementCalc /> : <EducationCalc />}
+        <div key={tab} className="step-enter">
+          {tab === 'retirement' ? <RetirementCalc /> : <EducationCalc />}
+        </div>
 
         <div className="mt-10 p-6 bg-white rounded-2xl border border-border">
           <p className="text-sm text-gray-600 font-light leading-relaxed">
             Want a number that also accounts for your dependants, loans, existing policies and
             goals?{' '}
             <Link to="/protection-check" className="font-semibold text-gold-dark underline underline-offset-2 hover:text-gold">
-              Run the free Protection Check
+              Run the free Protection Check (term insurance calculator)
             </Link>{' '}
             or{' '}
             <Link to="/contact" className="font-semibold text-gold-dark underline underline-offset-2 hover:text-gold">
               book a free consultation
             </Link>.
           </p>
+        </div>
+
+        <div className="mt-12 max-w-3xl">
+          <h2 className="text-2xl font-display font-bold text-midnight mb-6">
+            Calculator questions
+          </h2>
+          <div className="space-y-4">
+            {FAQS.map((f) => (
+              <div key={f.q} className="bg-white rounded-2xl border border-border p-5">
+                <h3 className="font-bold text-midnight mb-2">{f.q}</h3>
+                <p className="prose-justify text-sm text-gray-600 leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

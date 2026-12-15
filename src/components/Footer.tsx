@@ -91,6 +91,7 @@ const Footer = () => {
       { label: 'Plain-English Glossary', to: '/glossary' },
       { label: 'Family Policy Card', to: '/policy-card' },
       { label: 'Browse All Pages', to: '/sitemap' },
+      { label: 'Press & Media Kit', to: '/press' },
       { label: 'IRDAI (Regulator)', href: 'https://irdai.gov.in/' },
       { label: 'Bima Bharosa Grievances', href: 'https://bimabharosa.irdai.gov.in/' }
     ]

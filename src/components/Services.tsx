@@ -60,13 +60,11 @@ const Services = () => {
   return (
     <section className="pt-28 lg:pt-32 pb-16 lg:pb-24 bg-[#f6efe6] relative overflow-hidden">
       {/* Background decoration */}
-      <div aria-hidden="true" className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#f1e4d5]/60 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-      <div aria-hidden="true" className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gold/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
       
       <div className="container relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-12 reveal">
           <div className="inline-block px-3 py-1 bg-gold/10 text-gold-dark text-[11px] font-bold tracking-[0.2em] uppercase rounded-full mb-4 lg:mb-6">Our Expertise</div>
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4 lg:mb-6">
+          <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4 lg:mb-6">
             LIC Insurance <span className="text-gold italic">Plans in Ahmedabad</span>
           </h1>
           <p className="text-base lg:text-lg text-gray-600 leading-relaxed font-light">
@@ -83,7 +81,7 @@ const Services = () => {
               onMouseMove={onMove}
               tabIndex={0}
               aria-label={`${service.title} — ${service.description}`}
-              className="spotlight-card group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-2xl hover:shadow-gold/10 focus-visible:shadow-2xl focus-visible:border-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-all duration-500 relative overflow-hidden flex flex-col h-full"
+              className="spotlight-card group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-2xl hover:shadow-gold/10 focus-visible:shadow-2xl focus-visible:border-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-ui relative overflow-hidden flex flex-col h-full"
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               {/* Card gradient effect */}
@@ -91,7 +89,7 @@ const Services = () => {
               <div className="absolute top-0 left-0 w-full h-1 bg-gold transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left z-10" />
               
               <div className="relative z-10">
-                <div className="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-midnight group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+                <div className="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-midnight group-hover:scale-110 group-hover:rotate-3 transition-ui">
                   <service.icon size={28} className="text-gold-dark group-hover:text-gold transition-colors duration-500" aria-hidden="true" />
                 </div>
                 
@@ -113,10 +111,10 @@ const Services = () => {
 
                 <Link
                   to={service.href}
-                  className="relative z-10 inline-flex items-center gap-2 mt-5 text-sm font-bold text-gold-dark hover:gap-3 transition-all"
+                  className="group/link relative z-10 inline-flex items-center gap-2 mt-5 text-sm font-bold text-gold-dark"
                   aria-label={`Learn more about ${service.title} in Ahmedabad`}
                 >
-                  Learn more <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  Learn more <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
                 </Link>
                 
                 {/* Decorative circle */}

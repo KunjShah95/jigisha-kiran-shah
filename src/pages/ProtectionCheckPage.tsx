@@ -19,6 +19,7 @@ import {
 import { whatsappUrl } from '../lib/contact';
 import { trackEvent } from '../lib/analytics';
 import { inputClass } from '../components/lead-fields';
+import CountUp from '../components/CountUp';
 
 const LAKH = 100_000;
 const LANG_KEY = 'jks_check_lang';
@@ -115,7 +116,7 @@ function NumberInput({
       <label htmlFor={id} className="block text-sm font-semibold text-midnight">
         {label}
       </label>
-      <div className="flex items-center rounded-xl border border-border bg-gray-50 focus-within:bg-white focus-within:border-gold focus-within:ring-2 focus-within:ring-gold/40 transition-all">
+      <div className="flex items-center rounded-xl border border-border bg-gray-50 focus-within:bg-white focus-within:border-gold focus-within:ring-2 focus-within:ring-gold/40 transition-ui">
         {prefix ? <span className="pl-4 text-sm text-gray-400" aria-hidden="true">{prefix}</span> : null}
         <input
           id={id}
@@ -172,7 +173,7 @@ function Row({ label, value, strong, negative }: { label: string; value: string;
 
 export default function ProtectionCheckPage() {
   useSEO({
-    title: 'Free Life Insurance Needs Calculator — Protection Check',
+    title: 'Free Term Insurance Calculator — Protection Check',
     description:
       'How much life cover does your family need? Free needs-based check for term cover, child education and retirement, with every assumption shown. English & Gujarati. By Jigisha Kiran Shah, LIC advisor, Ahmedabad.',
     path: '/protection-check',
@@ -312,7 +313,7 @@ export default function ProtectionCheckPage() {
           to={`/book?objective=${OBJECTIVE[goal]}&from=check`}
           data-cta={`check-book-${place}`}
           onClick={() => trackEvent('protection_check_handoff', { goal, via: 'book', place })}
-          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold text-midnight font-bold text-sm hover:bg-gold-light active:scale-[0.98] transition-all min-h-11"
+          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold text-midnight font-bold text-sm hover:bg-gold-light active:scale-[0.98] transition-ui min-h-11"
         >
           <Calendar className="w-4 h-4" aria-hidden="true" /> {t.ctaBook}
         </Link>
@@ -322,7 +323,7 @@ export default function ProtectionCheckPage() {
           rel="noopener noreferrer"
           data-cta={`check-whatsapp-${place}`}
           onClick={() => trackEvent('protection_check_handoff', { goal, via: 'whatsapp', place })}
-          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-whatsapp text-white font-bold text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-all min-h-11"
+          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-whatsapp text-white font-bold text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-ui min-h-11"
         >
           <MessageCircle className="w-4 h-4 fill-current" aria-hidden="true" /> {t.ctaWhatsApp}
         </a>
@@ -367,13 +368,13 @@ export default function ProtectionCheckPage() {
               {goal ? <span>{t.goals[goal].title}</span> : null}
             </div>
             <div className="h-1.5 rounded-full bg-border overflow-hidden" aria-hidden="true">
-              <div className="h-full bg-gold transition-all duration-500" style={{ width: `${((step + 1) / totalSteps) * 100}%` }} />
+              <div className="h-full bg-gold transition-[width] duration-300 ease-out" style={{ width: `${((step + 1) / totalSteps) * 100}%` }} />
             </div>
           </div>
         ) : null}
 
         {step === 0 ? (
-          <div>
+          <div className="step-enter">
             <h2 className="text-lg font-bold text-midnight mb-4">{t.goalQ}</h2>
             <ul className="grid sm:grid-cols-2 gap-3 md:gap-4">
               {GOALS.map(({ value, icon: Icon }) => (
@@ -381,7 +382,7 @@ export default function ProtectionCheckPage() {
                   <button
                     type="button"
                     onClick={() => pickGoal(value)}
-                    className="group w-full h-full text-left flex items-start gap-4 p-5 bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg hover:border-gold/40 active:scale-[0.99] transition-all min-h-11"
+                    className="group w-full h-full text-left flex items-start gap-4 p-5 bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg hover:border-gold/40 active:scale-[0.99] transition-ui min-h-11"
                   >
                     <span className="w-11 h-11 rounded-xl bg-gold/10 flex items-center justify-center shrink-0 group-hover:bg-gold transition-colors">
                       <Icon className="w-5 h-5 text-gold-dark group-hover:text-white transition-colors" aria-hidden="true" />
@@ -399,7 +400,7 @@ export default function ProtectionCheckPage() {
         ) : null}
 
         {step === 1 ? (
-          <div className={card}>
+          <div className={`${card} step-enter`}>
             <h2 className="text-xl font-display font-bold text-midnight mb-6">{t.aboutQ}</h2>
             <div className="grid md:grid-cols-2 gap-5">
               <NumberInput id="pc-age" label={t.age} value={f.age} onChange={set('age')} prefix="" min={18} max={75} />
@@ -418,7 +419,7 @@ export default function ProtectionCheckPage() {
         ) : null}
 
         {step === 2 ? (
-          <div className={card}>
+          <div className={`${card} step-enter`}>
             <h2 className="text-xl font-display font-bold text-midnight mb-6">{t.haveQ}</h2>
             <div className="grid gap-5">
               <NumberInput id="pc-loans" label={t.loans} value={f.loans} onChange={set('loans')} unit={t.lakh} />
@@ -429,7 +430,7 @@ export default function ProtectionCheckPage() {
         ) : null}
 
         {step === 3 && goal ? (
-          <div className={card}>
+          <div className={`${card} step-enter`}>
             <h2 className="text-xl font-display font-bold text-midnight mb-6">{goal === 'review' ? t.reviewQ : t.goalStepQ}</h2>
             {goal === 'review' ? (
               <ul className="space-y-2">
@@ -475,14 +476,14 @@ export default function ProtectionCheckPage() {
             <button type="button" onClick={() => go(step - 1)} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border bg-white text-midnight font-semibold text-sm hover:border-gold/60 min-h-11">
               <ArrowLeft className="w-4 h-4" aria-hidden="true" /> {t.back}
             </button>
-            <button type="button" onClick={() => go(step + 1)} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-midnight text-white font-bold text-sm hover:bg-gold active:scale-[0.98] transition-all min-h-11">
+            <button type="button" onClick={() => go(step + 1)} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-midnight text-white font-bold text-sm hover:bg-gold active:scale-[0.98] transition-ui min-h-11">
               {step === 3 ? t.seeReport : t.next} <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         ) : null}
 
         {step === 4 && goal && report && inputs ? (
-          <div className="space-y-6">
+          <div className="step-enter space-y-6">
             <p className="text-base text-gray-600 font-light">{t.reportIntro}</p>
 
             {report.missing.length ? (
@@ -503,7 +504,7 @@ export default function ProtectionCheckPage() {
                 <div className="rounded-2xl bg-midnight p-5 mb-5">
                   <div className="text-[11px] uppercase tracking-widest text-white/60">{t.gapLabel}</div>
                   <div className="text-3xl md:text-4xl font-display font-bold text-gold tabular-nums" aria-live="polite">
-                    {formatINR(report.family.gap)}
+                    <CountUp end={report.family.gap} format={formatINR} duration={1100} />
                   </div>
                   {report.family.gap === 0 && report.family.need > 0 ? <p className="text-sm text-white/80 mt-2">{t.noGap}</p> : null}
                 </div>
@@ -531,7 +532,7 @@ export default function ProtectionCheckPage() {
                 <div className="rounded-2xl bg-midnight p-5 mb-5">
                   <div className="text-[11px] uppercase tracking-widest text-white/60">{t.retShortfall}</div>
                   <div className="text-3xl md:text-4xl font-display font-bold text-gold tabular-nums" aria-live="polite">
-                    {formatINR(report.ret.shortfall)}
+                    <CountUp end={report.ret.shortfall} format={formatINR} duration={1100} />
                   </div>
                 </div>
                 <h3 className="text-sm font-bold text-midnight uppercase tracking-wider mb-1">{t.retTitle}</h3>

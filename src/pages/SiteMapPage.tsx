@@ -36,6 +36,7 @@ const START_HERE: PageLink[] = [
   { label: 'ગુજરાતી માર્ગદર્શન', to: '/gu', note: 'LIC guidance in Gujarati for Ahmedabad and Gujarat families.' },
   { label: 'हिंदी में सलाह', to: '/hi', note: 'LIC term insurance advice in Hindi — cover size, Tech Term, Jeevan Amar, nominee.' },
   { label: 'Privacy policy', to: '/privacy', note: 'What this website does and does not store. Forms open WhatsApp; nothing is saved here.' },
+  { label: 'Press & media kit', to: '/press', note: 'Facts, bio, contact details and verified profiles for journalists, society editors and directory owners.' },
 ];
 
 const GROUPS: Array<{ heading: string; intro: string; links: PageLink[] }> = [

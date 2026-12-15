@@ -115,7 +115,32 @@
 
   --radius-4xl: 2rem;
 
-  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+  /* Shadow-as-border system (Manu Arora craft pass, Dec 2026): layered,
+     evenly spread, ink-tinted. The lg/xl/2xl overrides soften every legacy
+     heavy shadow site-wide in one place instead of editing each call site;
+     prefer `shadow-card` for new small cards — never a raw heavy shadow. */
+  --shadow-card:
+    0 0 0 1px rgb(13 21 18 / 0.06),
+    0 1px 1px -0.5px rgb(13 21 18 / 0.06),
+    0 3px 3px -1.5px rgb(13 21 18 / 0.06),
+    0 6px 6px -3px rgb(13 21 18 / 0.04);
+  --shadow-lg:
+    0 0 0 1px rgb(13 21 18 / 0.06),
+    0 2px 3px -1px rgb(13 21 18 / 0.07),
+    0 8px 12px -4px rgb(13 21 18 / 0.07),
+    0 16px 20px -8px rgb(13 21 18 / 0.05);
+  --shadow-xl:
+    0 0 0 1px rgb(13 21 18 / 0.07),
+    0 4px 6px -2px rgb(13 21 18 / 0.08),
+    0 16px 24px -8px rgb(13 21 18 / 0.08),
+    0 28px 36px -12px rgb(13 21 18 / 0.06);
+  --shadow-2xl:
+    0 0 0 1px rgb(13 21 18 / 0.07),
+    0 8px 12px -4px rgb(13 21 18 / 0.08),
+    0 28px 44px -12px rgb(13 21 18 / 0.10),
+    0 44px 64px -16px rgb(13 21 18 / 0.08);
+
+  --animate-fade-in-up: fadeInUp 0.6s ease-out forwards;
 
   @keyframes shimmer {
     100% {
@@ -151,6 +176,45 @@
     background-color: #f4f5f1;
     line-height: 1.65;
     text-rendering: optimizeLegibility;
+  }
+  /* Sitewide notebook-style justification (owner request, Dec 2026):
+     every paragraph and prose list item in the reading area and footer
+     fills its full line width — both edges straight — instead of stopping
+     short with a ragged right edge. Scoped to p/li (not spans/links), so
+     short card subtitles and link microcopy inside interactive cards keep
+     normal left alignment instead of stretched word gaps; list items
+     that directly contain a link/button (nav, chips, picker cards) are
+     excluded for the same reason, while prose lists (icon + text) are
+     covered through inheritance to their text span. Blocks inside a
+     `text-center` container keep centering (inherit wins there), and
+     Tailwind text-* utilities override this base rule wherever used.
+     Headings are pinned left: justified headlines stretch huge gaps
+     between words. Hyphenation keeps word spacing even in narrow
+     columns. Gujarati/Hindi pages opt back out: those scripts don't
+     hyphenate, so justification only opens gaps. */
+  main p,
+  footer p,
+  main li:not(:has(> a, > button)),
+  footer li:not(:has(> a, > button)) {
+    text-align: justify;
+    hyphens: auto;
+  }
+  main .text-center p,
+  footer .text-center p,
+  main .text-center li,
+  footer .text-center li {
+    text-align: inherit;
+  }
+  main h1, main h2, main h3, main h4, main h5, main h6,
+  footer h1, footer h2, footer h3, footer h4, footer h5, footer h6 {
+    text-align: left;
+  }
+  html[lang^="gu"] main p, html[lang^="hi"] main p,
+  html[lang^="gu"] main li, html[lang^="hi"] main li,
+  html[lang^="gu"] footer p, html[lang^="hi"] footer p,
+  html[lang^="gu"] footer li, html[lang^="hi"] footer li {
+    text-align: left;
+    hyphens: none;
   }
   main {
     /* offset for fixed header */
@@ -221,6 +285,23 @@
     overflow-wrap: anywhere;
     word-break: break-word;
   }
+
+  /* Explicit per-element justification for wide reading columns
+     (article/service/area body text, FAQ answers). The sitewide rule
+     in @layer base (main/footer inherit justify) covers every other
+     paragraph; this class is kept where the emphasis is intentional.
+     Gujarati/Hindi keep left alignment: those scripts don't hyphenate
+     the same way and justification only opens up uneven gaps. */
+  .prose-justify {
+    text-align: justify;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  :lang(gu) .prose-justify,
+  :lang(hi) .prose-justify {
+    text-align: left;
+    hyphens: none;
+  }
 }
 
 @layer utilities {
@@ -257,15 +338,109 @@
   }
 
   .glass-card {
-    @apply bg-white/90 backdrop-blur-lg border border-border shadow-xl;
+    @apply bg-white/90 backdrop-blur-lg border border-border shadow-card;
+  }
+
+  /* UI transition contract: only the properties interactive elements
+     actually animate, 200ms ease-out. Replaces blanket `transition-all`
+     (which also animates layout properties) on CTAs and cards. */
+  .transition-ui {
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease-out,
+      border-color 0.2s ease-out,
+      box-shadow 0.25s ease-out,
+      color 0.2s ease-out,
+      opacity 0.2s ease-out;
+  }
+
+  /* Depth for the one hero CTA: inset top highlight + soft drop,
+     from shadow alone (Manu glow-button recipe, brand-tinted). */
+  .cta-depth {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 1px 2px rgb(13 21 18 / 0.18);
+  }
+
+  /* One icon weight sitewide: 1.5px strokes (lucide's 2px default
+     everywhere is an AI-made tell). CSS beats the SVG presentation
+     attribute lucide sets. */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+
+  /* Hero headline signature: word-by-word blur-in, once, 60ms stagger.
+     Pure CSS so the words ship in the prerendered HTML (crawlers and
+     screen readers get the real H1 text); the reduced-motion rule
+     above collapses the duration to ~0 for motion-sensitive users. */
+  .hero-word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+    animation: hero-word-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+
+  @keyframes hero-word-in {
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+  }
+
+  /* Light travelling along a connector line (Manu BeamPath): draw the base
+     path faint, then this overlay with pathLength={1} — a 12% lit segment
+     loops along it. Explains flow/direction instead of decorating. */
+  .beam-light {
+    stroke-dasharray: 0.12 0.88;
+    animation: beam-travel 2.8s linear infinite;
+  }
+
+  @keyframes beam-travel {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -1;
+    }
+  }
+
+  /* Step/tab swap: freshly mounted content settles in (opacity + rise +
+     slight blur) instead of snapping. Key the node by step/tab so it runs
+     once per change; reduced-motion collapses it via the global rule. */
+  .step-enter {
+    animation: step-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Diagonal hatch strip (Manu "scales" framing), ends faded. */
+  .scales-strip {
+    background-image: repeating-linear-gradient(315deg, var(--color-border) 0 1px, transparent 0 50%);
+    background-size: 10px 10px;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
   }
 
   /* Reveal animations — visible by default, hidden only when JS opts in.
       useScrollReveal should add `js-reveal` to <html> on mount. */
   .js-reveal .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(18px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .reveal.active {
     opacity: 1;
@@ -274,8 +449,8 @@
 
   .js-reveal .reveal-left {
     opacity: 0;
-    transform: translateX(-30px);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(-18px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .reveal-left.active {
     opacity: 1;
@@ -284,8 +459,8 @@
 
   .js-reveal .reveal-right {
     opacity: 0;
-    transform: translateX(30px);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(18px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .reveal-right.active {
     opacity: 1;
@@ -295,7 +470,7 @@
   .js-reveal .reveal-scale {
     opacity: 0;
     transform: scale(0.95);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .reveal-scale.active {
     opacity: 1;
@@ -448,6 +623,9 @@
 /* Motion-off fallbacks. Declared last so they beat the global
    `animation-duration: 0.01ms` rule earlier in the file. */
 @media (prefers-reduced-motion: reduce) {
+  .beam-light {
+    animation: none !important;
+  }
   .marquee-track {
     animation: none !important;
     width: 100%;

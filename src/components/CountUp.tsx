@@ -8,6 +8,8 @@ type CountUpProps = {
   prefix?: string
   /** ms */
   duration?: number
+  /** Locale formatting (₹, Indian grouping); overrides decimals/suffix-free output. */
+  format?: (n: number) => string
   className?: string
 }
 
@@ -25,6 +27,7 @@ export default function CountUp({
   suffix = '',
   prefix = '',
   duration = 1600,
+  format,
   className,
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -73,7 +76,7 @@ export default function CountUp({
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {value.toFixed(decimals)}
+      {format ? format(value) : value.toFixed(decimals)}
       {suffix}
     </span>
   )

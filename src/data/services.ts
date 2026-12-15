@@ -206,12 +206,12 @@ export const services: Service[] = [
     products: [
       {
         name: 'Employer-Employee Insurance',
-        description: 'Group insurance cover for employees under a single master policy.',
+        description: 'Group insurance cover for employees under a single master policy — designed to protect their families and retain your best people.',
         benefits: [
-          'Group term insurance for all employees',
-          'Employee family coverage options',
-          'Tax benefits for employer',
-          'Customizable sum assured per employee'
+          'Family protection that builds loyalty and reduces attrition',
+          'Cover that can grow with tenure and seniority — rewards staying',
+          'Customizable sum assured per employee, by role and salary',
+          'Tax benefits for the employer'
         ],
         type: 'Group Insurance'
       },

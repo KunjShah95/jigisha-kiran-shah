@@ -141,9 +141,11 @@ export function localBusinessJsonLd() {
     '@type': ['LocalBusiness', 'ProfessionalService', 'FinancialService', 'InsuranceAgency'],
     '@id': `${SITE_URL}/#business`,
     name: 'Jigisha Kiran Shah - LIC Advisor',
-    // First entry is the exact Google Maps listing name, so search engines tie
-    // the website to that profile.
-    alternateName: ['JIGISHA KIRAN SHAH Life Insurance Advisor', 'Jigisha Kiran Shah LIC Agent', 'Jigisha Kiran Shah Life Insurance Agent Ahmedabad'],
+    // First entry is the live Google Maps listing name (verified 15 Dec 2026:
+    // "Jigisha Kiran Shah", 5.0★, 77 reviews). The all-caps "Life Insurance
+    // Advisor" form was the listing name until late 2026; keep it as a variant
+    // so older citations still resolve to this entity.
+    alternateName: ['Jigisha Kiran Shah', 'JIGISHA KIRAN SHAH Life Insurance Advisor', 'Jigisha Kiran Shah LIC Agent', 'Jigisha Kiran Shah Life Insurance Agent Ahmedabad'],
     image: OG_IMAGE,
     url: `${SITE_URL}/`,
     telephone: PHONE,

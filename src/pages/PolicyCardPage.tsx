@@ -401,7 +401,7 @@ export default function PolicyCardPage() {
             {FAQS.map((f) => (
               <div key={f.q} className="bg-white rounded-2xl border border-border p-5">
                 <h3 className="font-bold text-midnight mb-2">{f.q}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{f.a}</p>
+                <p className="prose-justify text-sm text-gray-600 leading-relaxed">{f.a}</p>
               </div>
             ))}
           </div>

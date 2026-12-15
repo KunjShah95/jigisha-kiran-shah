@@ -359,3 +359,12 @@ wordings go into the existing page's title, FAQ or headings.
 Also found and fixed: React 18.3's server renderer was inserting NUL bytes into pages with multi-byte text
 (`/gu`, `/services/life-insurance`, `/services/lic-policy-loan` were live with them). Stripped at render;
 `check-seo` now fails the build on NUL or U+FFFD.
+
+---
+
+## 13. December 2026 research
+
+See `KEYWORD-RESEARCH-2026-12.md` for the autocomplete evidence and the cluster→page map. It added no new
+URL: the servicing long tail (`lic policy renewal`, `lic policy status check`, `lic claim status`) is now
+covered by `/resources` plus the existing revival, surrender, nominee and claim pages. Backlink work is in
+`BACKLINK-PLAN-2026-12.md`.

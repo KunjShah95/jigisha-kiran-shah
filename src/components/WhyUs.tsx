@@ -60,7 +60,7 @@ const WhyUs = () => {
               <div
                 key={p.id}
                 onMouseMove={onMove}
-                className={`spotlight-card ${dark ? 'spotlight-dark' : ''} group relative overflow-hidden rounded-2xl border p-5 lg:p-7 flex flex-col justify-center transition-all duration-300 hover:-translate-y-0.5 ${p.span} ${
+                className={`spotlight-card ${dark ? 'spotlight-dark' : ''} group relative overflow-hidden rounded-2xl border p-5 lg:p-7 flex flex-col justify-center transition-ui hover:-translate-y-0.5 ${p.span} ${
                   dark ? 'border-ink bg-ink' : 'border-border hover:border-emerald/40'
                 } ${p.tint}`}
               >

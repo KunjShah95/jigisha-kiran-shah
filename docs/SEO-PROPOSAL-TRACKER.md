@@ -226,7 +226,7 @@ Most of it repeats the first proposal and is covered above. What was new:
 ## Crawling and distribution — 6 November 2026
 
 Search Console (23 Oct): 6 pages "Discovered – currently not indexed", never crawled: `/about`, `/areas/shela`,
-`/areas/sg-highway`, `/reviews`, `/blog`, `/blog/jevan-labh-or-the-alarm-clock`. Internal linking checked: every
+`/areas/sg-highway`, `/reviews`, `/blog`, `/blog/jeevan-labh-or-the-alarm-clock`. Internal linking checked: every
 sitemap URL has 7+ internal links, so this is crawl priority, not a site fault. The 4 "Page with redirect" URLs are
 `http://` / non-`www` variants redirecting correctly — no action.
 
@@ -237,3 +237,21 @@ sitemap URL has 7+ internal links, so this is crawl priority, not a site fault. 
 | 12-week distribution plan targeting the never-crawled pages | DONE | `DISTRIBUTION-PLAYBOOK.md` |
 | Submit `feed.xml` as a sitemap in Search Console | OFF-SITE | Search Console → Sitemaps → add `feed.xml` |
 | Request indexing for the 6 pages | OFF-SITE | URL Inspection, ~10/day |
+
+---
+
+## Code fixes — 11 December 2026
+
+| Fix | Where |
+|---|---|
+| Blog slug `jevan-labh…` → `jeevan-labh…`, with a 301 from the old URL | `src/data/posts.ts`, `vercel.json` |
+| Testimonial marquee no longer repeats every quote in the prerendered HTML (the duplicate group renders after hydration only) | `src/components/aceternity/InfiniteMovingCards.tsx` |
+| Dev Chhajed quoted once — removed the second, different review from the Google grid | `src/components/Reviews.tsx` |
+| Email fallback beside WhatsApp on `/contact`, `/book` and the call-back cards, plus a direct call link | `src/lib/contact.ts`, `Contact.tsx`, `BookPage.tsx`, `CallbackCard.tsx` |
+| Testimonials section links to the Google profile | `src/components/Testimonials.tsx` |
+| MDRT stat label cleaned up (stray leading space, duplicated "2") | `src/data/stats.ts` |
+
+Still open, and not fixable in this repository: `VITE_GA4_ID` in Vercel, Search Console / Bing
+submission, the Google Business Profile fields and website link, review requests, citations,
+consolidating area pages, expanding Gujarati/Hindi content, and confirming the 2,700+ families /
+1,000+ claims figures with Jigisha.

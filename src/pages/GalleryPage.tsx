@@ -173,9 +173,9 @@ export default function GalleryPage() {
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
                 <span>I confirm I have the subject's consent to publish this image and story (required).</span>
               </label>
-              <button type="button" onClick={handleAdd} disabled={!preview || !consent} className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-all min-h-11 disabled:opacity-40 disabled:cursor-not-allowed">Add to gallery</button>
+              <button type="button" onClick={handleAdd} disabled={!preview || !consent} className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11 disabled:opacity-40 disabled:cursor-not-allowed">Add to gallery</button>
               {cloudName() && uploadPreset() && (
-                <button type="button" onClick={openCloudinaryWidget} className="inline-flex items-center justify-center px-6 py-3 bg-gold text-midnight text-sm font-bold rounded-xl hover:bg-gold-dark active:scale-[0.98] transition-all min-h-11">
+                <button type="button" onClick={openCloudinaryWidget} className="inline-flex items-center justify-center px-6 py-3 bg-gold text-midnight text-sm font-bold rounded-xl hover:bg-gold-dark active:scale-[0.98] transition-ui min-h-11">
                   Upload to Cloudinary
                 </button>
               )}
@@ -192,7 +192,7 @@ export default function GalleryPage() {
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {items.map((item) => (
-              <article key={item.id} onMouseMove={onMove} className="spotlight-card group relative bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col">
+              <article key={item.id} onMouseMove={onMove} className="spotlight-card group relative bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg transition-ui overflow-hidden flex flex-col">
                 <div className="relative z-10 flex flex-col flex-1">
                   <div className="aspect-[4/3] overflow-hidden bg-gray-100">
                     <img src={resolveSrc(item)} srcSet={item.publicId && hasCloudinary() ? cldSrcSet(item.publicId) : undefined} sizes={item.publicId && hasCloudinary() ? '(max-width: 768px) 100vw, 33vw' : undefined} alt={item.alt} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
