@@ -4,7 +4,8 @@ import { MessageCircle } from 'lucide-react'
 import { pageWhatsAppText, whatsappUrl } from '../lib/contact'
 
 /**
- * Primary navigation — five links plus the WhatsApp CTA, single line at lg.
+ * Primary navigation — six links (incl. Book, previously linked from almost
+ * nowhere) plus the WhatsApp CTA, single line at lg.
  * Secondary destinations live in the drawer and footer.
  */
 const navLinks = [
@@ -12,6 +13,7 @@ const navLinks = [
   { to: '/guides', label: 'Guides' },
   { to: '/about', label: 'About' },
   { to: '/reviews', label: 'Reviews' },
+  { to: '/book', label: 'Book a call' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -22,7 +24,11 @@ const moreLinks = [
   { to: '/calculators', label: 'Calculators', cta: 'nav-calculators' },
   { to: '/protection-check', label: 'Protection check', cta: 'nav-protection-check' },
   { to: '/policy-card', label: 'Family policy card', cta: 'nav-policy-card' },
+  { to: '/resources', label: 'Resources & forms', cta: 'nav-resources' },
+  { to: '/glossary', label: 'Glossary', cta: 'nav-glossary' },
+  { to: '/gallery', label: 'Gallery', cta: 'nav-gallery' },
   { to: '/areas', label: 'Areas served', cta: 'nav-areas' },
+  { to: '/sitemap', label: 'Browse all pages', cta: 'nav-sitemap' },
   { to: '/gu', label: 'ગુજરાતી', cta: 'nav-gujarati' },
   { to: '/hi', label: 'हिंदी', cta: 'nav-hindi' },
 ]
@@ -79,7 +85,7 @@ const Header = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,padding] duration-200 ease-out ${
           isMobileMenuOpen
             ? 'bg-paper border-b border-border py-3'
             : isScrolled
@@ -129,7 +135,7 @@ const Header = () => {
               >
                 {link.label}
                 <span
-                  className={`absolute bottom-0 left-0 h-0.5 rounded-full bg-emerald transition-all duration-300 ${
+                  className={`absolute bottom-0 left-0 h-0.5 rounded-full bg-emerald transition-[width,opacity] duration-200 ease-out ${
                     isActive(link.to) ? 'w-full' : 'w-0 opacity-0'
                   }`}
                 />
@@ -153,7 +159,7 @@ const Header = () => {
               target="_blank"
               rel="noopener noreferrer"
               data-cta="header-whatsapp"
-              className="hidden lg:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all duration-300 bg-whatsapp text-white hover:bg-whatsapp-dark active:scale-[0.98]"
+              className="cta-depth hidden lg:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-ui bg-whatsapp text-white hover:bg-whatsapp-dark active:scale-[0.98]"
             >
               <MessageCircle className="w-4 h-4 fill-current" aria-hidden="true" />
               Chat on WhatsApp
@@ -181,9 +187,9 @@ const Header = () => {
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
             >
-              <span aria-hidden="true" className={`w-6 h-0.5 rounded-full transition-all duration-300 ${barColor} ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-              <span aria-hidden="true" className={`w-6 h-0.5 rounded-full transition-all duration-300 ${barColor} ${isMobileMenuOpen ? 'opacity-0' : ''}`} />
-              <span aria-hidden="true" className={`w-6 h-0.5 rounded-full transition-all duration-300 ${barColor} ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+              <span aria-hidden="true" className={`w-6 h-0.5 rounded-full transition-[transform,opacity,background-color] duration-200 ease-out ${barColor} ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+              <span aria-hidden="true" className={`w-6 h-0.5 rounded-full transition-[transform,opacity,background-color] duration-200 ease-out ${barColor} ${isMobileMenuOpen ? 'opacity-0' : ''}`} />
+              <span aria-hidden="true" className={`w-6 h-0.5 rounded-full transition-[transform,opacity,background-color] duration-200 ease-out ${barColor} ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
             </button>
           </div>
         </div>
@@ -196,7 +202,7 @@ const Header = () => {
         aria-modal="true"
         aria-label="Site navigation"
         aria-hidden={!isMobileMenuOpen}
-        className={`fixed inset-0 bg-paper z-[45] flex flex-col px-6 pb-8 overflow-y-auto transition-all duration-300 lg:hidden ${
+        className={`fixed inset-0 bg-paper z-[45] flex flex-col px-6 pb-8 overflow-y-auto transition-[transform,opacity,visibility] duration-200 ease-out lg:hidden ${
           isMobileMenuOpen ? 'translate-x-0 opacity-100 visible' : 'translate-x-full opacity-0 invisible'
         }`}
         style={{ paddingTop: 'max(5.5rem, env(safe-area-inset-top))' }}

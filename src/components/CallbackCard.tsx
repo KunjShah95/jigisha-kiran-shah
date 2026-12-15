@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, MessageCircle, Loader2 } from 'lucide-react';
+import { Phone, MessageCircle, Mail, Loader2 } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 import { CONSULTATION_TERMS_SHORT } from './ConsultationTerms';
 import { firstTouchSummary } from '../lib/attribution';
-import { whatsappUrl, objectiveWhatsAppText, objectiveShortLabel } from '../lib/contact';
+import { whatsappUrl, emailUrl, objectiveWhatsAppText, objectiveShortLabel } from '../lib/contact';
 import { PHONE_DISPLAY } from '../lib/seo';
 
 /**
@@ -51,6 +51,17 @@ export default function CallbackCard({
     ...(source ? [`How I found you: ${source}`] : []),
   ].join('\n');
 
+  // Same details, plain text, for visitors who cannot use WhatsApp.
+  const emailBody = [
+    waText,
+    form.name.trim() && `Name: ${form.name.trim()}`,
+    form.phone.trim() && `Phone: ${form.phone.trim()}`,
+    context && `Page: ${context}`,
+    source && `How I found you: ${source}`,
+  ]
+    .filter((line): line is string => Boolean(line))
+    .join('\n');
+
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const digits = form.phone.replace(/\D/g, '');
@@ -62,8 +73,10 @@ export default function CallbackCard({
       objective: objective || 'unspecified',
     });
 
-    // Opened synchronously inside the handler so popup blockers allow it.
-    window.open(whatsappUrl(message), '_blank');
+    // Opened synchronously inside the handler so popup blockers allow it;
+    // if one still blocks it (some in-app browsers), navigate instead.
+    const url = whatsappUrl(message);
+    if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
     setState('manual');
   };
 
@@ -75,15 +88,23 @@ export default function CallbackCard({
           WhatsApp is open with your enquiry ready. Press send and it reaches Jigisha
           immediately. Prefer to talk now? Call {PHONE_DISPLAY}.
         </p>
-        <a
-          href={whatsappUrl(message)}
-          data-cta="callback-whatsapp-fallback"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-xl text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
-        >
-          <MessageCircle className="w-5 h-5" aria-hidden="true" /> Send on WhatsApp
-        </a>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={whatsappUrl(message)}
+            data-cta="callback-whatsapp-fallback"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-xl text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
+          >
+            <MessageCircle className="w-5 h-5" aria-hidden="true" /> Send on WhatsApp
+          </a>
+          <a
+            href={emailUrl('Call-back request from your website', emailBody)}
+            className="inline-flex items-center gap-2 border border-border bg-white text-midnight font-bold py-3 px-6 rounded-xl text-sm hover:border-gold transition-colors min-h-11"
+          >
+            <Mail className="w-5 h-5" aria-hidden="true" /> Email instead
+          </a>
+        </div>
       </div>
     );
   }
@@ -162,6 +183,17 @@ export default function CallbackCard({
           className="text-gold underline underline-offset-2 hover:text-white"
         >
           WhatsApp instead
+        </a>
+        {' · '}No WhatsApp?{' '}
+        <a
+          href={emailUrl('Call-back request from your website', emailBody)}
+          className="text-gold underline underline-offset-2 hover:text-white"
+        >
+          Email your number
+        </a>{' '}
+        or{' '}
+        <a href="tel:+919824025435" className="text-gold underline underline-offset-2 hover:text-white">
+          call {PHONE_DISPLAY}
         </a>
         .
       </p>

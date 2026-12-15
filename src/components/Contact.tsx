@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { Phone, MessageCircle, Mail, MapPin, Send, ChevronDown, Download } from 'lucide-react';
 import { Field, SelectField, INCOME_OPTIONS, INTEREST_OPTIONS, inputClass, optionLabel, leadMessage, NextSteps, TIME_OPTIONS } from './lead-fields';
-import { whatsappUrl } from '../lib/contact';
+import { whatsappUrl, emailUrl } from '../lib/contact';
 import { trackEvent } from '../lib/analytics';
 import { useSpotlight } from '../hooks/useSpotlight';
 import TrustStrip from './TrustStrip';
@@ -41,11 +41,8 @@ const Contact = () => {
     })
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (isSubmitting) return;
-    setIsSubmitting(true);
-    const message = leadMessage('New Inquiry (website contact form)', [
+  const buildMessage = () =>
+    leadMessage('New Inquiry (website contact form)', [
       ['Name', formData.name],
       ['Phone', formData.phone],
       ['Needs help with', optionLabel(SUBJECT_OPTIONS, formData.subject)],
@@ -55,8 +52,15 @@ const Contact = () => {
       ['Income', optionLabel(INCOME_OPTIONS, formData.income)],
       ['Message', formData.message],
     ])
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (isSubmitting) return;
+    setIsSubmitting(true);
     trackEvent('consultation_form_submit', { form: 'contact', objective: formData.subject || 'none' })
-    window.open(whatsappUrl(message), '_blank')
+    const url = whatsappUrl(buildMessage());
+    // Popup blockers (some in-app browsers) return null: navigate instead.
+    if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
     setSent(true);
     setTimeout(() => setIsSubmitting(false), 1500);
   }
@@ -96,8 +100,6 @@ const Contact = () => {
     <section className="pt-28 lg:pt-32 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: 'url("/noise.svg")' }} />
       {/* Decorative Orbs */}
-      <div aria-hidden="true" className="absolute top-20 left-10 w-96 h-96 bg-gold/10 rounded-full blur-3xl mix-blend-multiply pointer-events-none" />
-      <div aria-hidden="true" className="absolute bottom-20 right-10 w-96 h-96 bg-gold-light/60 rounded-full blur-3xl mix-blend-multiply pointer-events-none" />
 
       <div className="container relative z-10 w-full">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
@@ -137,7 +139,7 @@ const Contact = () => {
                     target={method.link.startsWith('http') ? '_blank' : undefined}
                     rel={method.link.startsWith('http') ? 'noopener noreferrer' : undefined}
                     onMouseMove={onMove}
-                    className="spotlight-card relative overflow-hidden flex flex-col p-6 bg-white rounded-2xl shadow-sm border border-border hover:shadow-xl hover:shadow-gold/5 hover:border-gold/30 transition-all duration-300 group"
+                    className="spotlight-card relative overflow-hidden flex flex-col p-6 bg-white rounded-2xl shadow-sm border border-border hover:shadow-xl hover:shadow-gold/5 hover:border-gold/30 transition-ui group"
                 >
                   <div className="relative z-10 flex flex-col grow">
                     <div className="w-10 h-10 bg-gold/10 rounded-full flex items-center justify-center text-gold-dark mb-4 group-hover:bg-gold group-hover:text-white transition-colors duration-300">
@@ -145,8 +147,8 @@ const Contact = () => {
                     </div>
                     <h2 className="text-base font-bold text-midnight mb-1 group-hover:text-gold-dark transition-colors">{method.title}</h2>
                     <p className="text-sm text-gray-500 mb-4 leading-relaxed break-words">{method.value}</p>
-                    <span className="text-[11px] font-bold text-gold-dark uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all mt-auto">
-                      {method.cta} <span aria-hidden="true" className="text-lg leading-none">→</span>
+                    <span className="text-[11px] font-bold text-gold-dark uppercase tracking-wider flex items-center gap-2 mt-auto">
+                      {method.cta} <span aria-hidden="true" className="inline-block text-lg leading-none transition-transform duration-200 ease-out group-hover:translate-x-0.5">→</span>
                     </span>
                   </div>
                 </a>
@@ -156,12 +158,12 @@ const Contact = () => {
 
           <div className="reveal-right">
             <div className="bg-white rounded-3xl shadow-2xl shadow-gray-200/50 p-6 lg:p-8 border border-white/50 relative overflow-hidden backdrop-blur-sm">
-               <div className="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-full blur-2xl -mr-16 -mt-16 pointer-events-none" />
-
+ 
               <h2 className="text-2xl font-display font-bold text-midnight mb-2">Prefer to fill in a short form?</h2>
               <TrustStrip className="mb-3" />
               <p className="text-sm text-gray-500 mb-6">
-                Add your name and what you need. We open WhatsApp with your message ready to send.{' '}
+                Add your name and what you need. We open WhatsApp with your message ready to send — or email it
+                instead if you don’t use WhatsApp.{' '}
                 <Link to="/book" data-cta="contact-book" className="font-semibold text-gold-dark underline underline-offset-2 hover:text-gold">
                   Want to pick a day and time?
                 </Link>
@@ -284,7 +286,7 @@ const Contact = () => {
                   type="submit"
                   disabled={isSubmitting}
                   aria-busy={isSubmitting}
-                  className="w-full py-4 bg-midnight text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:bg-gold hover:text-white active:scale-[0.98] disabled:opacity-70 disabled:pointer-events-none transition-all duration-300 flex items-center justify-center gap-2 group overflow-hidden relative min-h-11"
+                  className="w-full py-4 bg-midnight text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:bg-gold hover:text-white active:scale-[0.98] disabled:opacity-70 disabled:pointer-events-none transition-ui flex items-center justify-center gap-2 group overflow-hidden relative min-h-11"
                 >
                     <span className="relative z-10 flex items-center gap-2">
                         {sent ? 'Opening WhatsApp…' : 'Send via WhatsApp'}
@@ -292,6 +294,13 @@ const Contact = () => {
                     </span>
                    <div aria-hidden="true" className="absolute inset-0 bg-gold/10 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
                 </button>
+                <a
+                  href={emailUrl('New enquiry from your website', buildMessage())}
+                  onClick={() => trackEvent('contact_email', { form: 'contact' })}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white py-3.5 font-bold text-midnight transition-colors hover:border-gold hover:text-gold-dark min-h-11"
+                >
+                  <Mail size={17} aria-hidden="true" /> Send by email instead
+                </a>
                 {sent && (
                   <p role="status" className="text-sm text-gold-dark font-semibold">
                     WhatsApp is open with your details — press send there to reach Jigisha. Prefer to talk? Call +91 98240 25435.

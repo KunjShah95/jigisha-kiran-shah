@@ -5,10 +5,21 @@
  */
 export const WHATSAPP_NUMBER = '919824025435';
 export const WHATSAPP_DISPLAY = '+91 98240 25435';
+export const EMAIL_ADDRESS = 'jkshahlic@gmail.com';
 
 export function whatsappUrl(text?: string) {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+}
+
+/**
+ * No-WhatsApp fallback: opens a pre-filled email draft to Jigisha.
+ * A visitor on a desktop without WhatsApp Web can still leave a name and number.
+ */
+export function emailUrl(subject: string, body?: string) {
+  const params = [`subject=${encodeURIComponent(subject)}`];
+  if (body) params.push(`body=${encodeURIComponent(body)}`);
+  return `mailto:${EMAIL_ADDRESS}?${params.join('&')}`;
 }
 
 /** Visitor objectives — shared by the objective picker, lead forms and WhatsApp prefill. */

@@ -3,6 +3,7 @@ import { FileText, ExternalLink, Download, ArrowRight } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useSEO } from '../hooks/useSEO';
 import { useSpotlight } from '../hooks/useSpotlight';
+import { faqJsonLd } from '../lib/seo';
 
 const IMPORTANT_LINKS: { label: string; href: string; note: string }[] = [
   { label: 'LIC of India — official website', href: 'https://licindia.in/', note: 'Plan brochures, premium payment, branch locator' },
@@ -23,16 +24,45 @@ const FORMS: { label: string; href: string; note: string }[] = [
   { label: 'Jigisha\'s contact card (vCard)', href: '/jigisha-kiran-shah.vcf', note: 'Save her number to your phone' },
 ];
 
+// The tasks people actually type into Google ("lic policy renewal", "lic policy
+// status check", "lic nominee change", "lic claim status"), each with the
+// official link and the page that explains it in plain language.
+const TASKS: { label: string; href: string; note: string; to: string }[] = [
+  { label: 'Pay or renew a LIC premium', href: 'https://licindia.in/Premium-Payment', note: 'Pay before the grace period ends and the policy stays in force.', to: '/services/lic-policy-revival' },
+  { label: 'Check LIC policy status', href: 'https://licindia.in/', note: 'In force, lapsed, paid-up, surrendered or matured.', to: '/guides/lic-revival-vs-surrender-vs-paid-up' },
+  { label: 'Change the nominee', href: 'https://licindia.in/Forms', note: 'One form, registered at the servicing branch.', to: '/services/nominee-change' },
+  { label: 'Check a claim status', href: 'https://licindia.in/', note: 'Portal, branch reference number, or an advisor.', to: '/services/policy-review-claims' },
+  { label: 'File a maturity claim', href: 'https://licindia.in/Forms', note: 'Form 3825 plus NEFT details.', to: '/guides/lic-maturity-claim-process' },
+  { label: 'Trace a lost policy', href: 'https://licindia.in/', note: 'Start with PAN and date of birth.', to: '/services/lic-policy-tracing' },
+  { label: 'Surrender a policy', href: 'https://licindia.in/Forms', note: 'Compare surrender, paid-up and revival first.', to: '/services/lic-surrender' },
+];
+
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: 'What is the difference between LIC policy renewal and revival?',
+    a: 'Renewal means paying the next premium by its due date, or within the grace period, so the policy stays in force. Revival is for a policy that has already lapsed: you pay the missed premiums with interest and usually complete a health declaration. The first unpaid premium date on your policy schedule decides which one applies.',
+  },
+  {
+    q: 'How do I check my LIC policy status online?',
+    a: 'Register on LIC’s customer portal at licindia.in, or use the LIC app, with your policy number. The status shows in force, lapsed, paid-up, surrendered or matured. A lapsed policy can often still be revived; a paid-up policy keeps a reduced cover with no further premiums.',
+  },
+  {
+    q: 'How do I check my LIC claim status?',
+    a: 'Keep the policy number and claim reference ready, then check the LIC portal, the servicing branch that holds the file, or ask your advisor to query the branch. If the claim has run past the expected turnaround, Bima Bharosa, IRDAI’s grievance portal, is the escalation route.',
+  },
+];
+
 export default function ResourcesPage() {
   const onMove = useSpotlight();
   useSEO({
-    title: 'Resources & Forms | LIC Advisor Ahmedabad',
+    title: 'LIC Renewal, Status & Claim Forms | LIC Advisor Ahmedabad',
     description:
-      'Useful links and forms for LIC policyholders: LIC premium pay direct, LIC forms, IRDAI, Bima Bharosa grievances, NRI center, nomination and claim forms. From Jigisha Kiran Shah, LIC advisor in Shela, Ahmedabad.',
+      'LIC premium payment, policy status, nominee change, revival and claim forms in one place, with help from Jigisha Kiran Shah, LIC advisor in Ahmedabad.',
     path: '/resources',
     keywords:
-      'LIC forms Ahmedabad, LIC premium pay direct, LIC claim forms, IRDAI grievance, Bima Bharosa, LIC NRI center, nomination change form LIC',
+      'LIC policy renewal, LIC policy status check, LIC claim status, LIC premium pay direct, LIC nominee change form, LIC forms Ahmedabad, LIC policy revival, Bima Bharosa',
     breadcrumbLabel: 'Resources',
+    jsonLd: [faqJsonLd(FAQS)],
   });
   useScrollReveal();
 
@@ -62,7 +92,7 @@ export default function ResourcesPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseMove={onMove}
-                  className="spotlight-card group flex items-start gap-4 p-4 bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg hover:border-gold/40 transition-all min-h-11 relative overflow-hidden"
+                  className="spotlight-card group flex items-start gap-4 p-4 bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg hover:border-gold/40 transition-ui min-h-11 relative overflow-hidden"
                 >
                   <span className="relative z-10 w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center shrink-0 group-hover:bg-gold transition-colors">
                     <ExternalLink className="w-4 h-4 text-gold-dark group-hover:text-white transition-colors" aria-hidden="true" />
@@ -92,7 +122,7 @@ export default function ResourcesPage() {
                     target={isDownload ? undefined : '_blank'}
                     rel={isDownload ? undefined : 'noopener noreferrer'}
                     onMouseMove={onMove}
-                    className="spotlight-card group flex items-start gap-4 p-4 bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg hover:border-gold/40 transition-all min-h-11 relative overflow-hidden"
+                    className="spotlight-card group flex items-start gap-4 p-4 bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg hover:border-gold/40 transition-ui min-h-11 relative overflow-hidden"
                   >
                     <span className="relative z-10 w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center shrink-0 group-hover:bg-gold transition-colors">
                       {isDownload ? (
@@ -131,6 +161,52 @@ export default function ResourcesPage() {
                 </Link>.
               </p>
             </div>
+          </div>
+        </div>
+
+        <div className="mt-12 lg:mt-16">
+          <h2 className="text-2xl font-display font-bold text-midnight mb-2">
+            Common LIC tasks, in one place
+          </h2>
+          <p className="mb-6 max-w-3xl text-sm font-light leading-relaxed text-gray-600">
+            These are the things policyholders ask about most: renewing a premium, checking a
+            policy or claim status, changing a nominee, tracing a lost policy. Start with the
+            official link, then read the plain-language page if the answer is not obvious.
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {TASKS.map((t) => (
+              <div key={t.label} className="flex flex-col rounded-2xl border border-border bg-white p-5">
+                <a
+                  href={t.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-midnight transition-colors hover:text-gold-dark"
+                >
+                  {t.label}
+                </a>
+                <p className="mt-1.5 text-xs font-light leading-relaxed text-gray-500">{t.note}</p>
+                <Link
+                  to={t.to}
+                  className="group/link mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-gold-dark"
+                >
+                  Read the guide <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-12 max-w-3xl">
+          <h2 className="text-2xl font-display font-bold text-midnight mb-6">
+            Renewal, status and claims
+          </h2>
+          <div className="space-y-4">
+            {FAQS.map((f) => (
+              <div key={f.q} className="rounded-2xl border border-border bg-white p-5">
+                <h3 className="mb-2 font-bold text-midnight">{f.q}</h3>
+                <p className="prose-justify text-sm leading-relaxed text-gray-600">{f.a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

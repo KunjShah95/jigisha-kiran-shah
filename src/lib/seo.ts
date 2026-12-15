@@ -12,6 +12,11 @@ export const REVIEW_URL = 'https://share.google/VQAFgVhdk114U2ozd';
 export const GOOGLE_MAPS_URL = 'https://maps.google.com/?cid=181314826673022619';
 export const FACEBOOK_URL = 'https://www.facebook.com/jigisha.kiran.shah';
 export const EMAIL = 'jkshahlic@gmail.com';
+/** Her official LIC agent page (LIC Saathi, agent code 01379839). */
+export const LIC_SAATHI_URL = 'https://saathi.licindia.co.in/s/jigisha-kiran-shah-life-insurace-advisor/01379839';
+/** IRDAI's public agent locator — the regulator's own lookup. */
+export const IRDAI_AGENT_LOCATOR = 'https://agencyportal.irdai.gov.in/PublicAccess/AgentLocator.aspx';
+export const LIC_AGENT_CODE = '01379839';
 export const ADDRESS = 'Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058';
 export const HOURS = 'Monday–Saturday, 9:00 AM–6:00 PM IST';
 
@@ -28,7 +33,7 @@ export const SAME_AS = [
   FACEBOOK_URL,
   // Her official LIC agent page (LIC Saathi, agent code 01379839). The Google
   // Maps listing currently links here.
-  'https://saathi.licindia.co.in/s/jigisha-kiran-shah-life-insurace-advisor/01379839',
+  LIC_SAATHI_URL,
 ];
 
 /** The LIC product families offered — reused in schema, llms.txt and the footer. */

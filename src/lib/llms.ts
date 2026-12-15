@@ -96,6 +96,7 @@ ${postLines}
 - [Resources and LIC forms](${abs('/resources')}): official links, forms, vCard
 - [Plain-English LIC glossary](${abs('/glossary')}): ${GLOSSARY_TERMS.length} terms defined in one sentence each — sum assured, nominee, maturity, lapse, revival, surrender value, MDRT — with DefinedTermSet and FAQPage schema
 - [Full site reference](${abs('/llms-full.txt')}): every fact, plan and FAQ in one file
+- [Browse all pages](${abs('/sitemap')}): human-readable, searchable map of every page
 - [Sitemap](${abs('/sitemap.xml')})
 
 ## Facts most often asked
@@ -172,6 +173,7 @@ export function buildLlmsFullTxt(today: string): string {
     ['/resources', 'official links, LIC forms, vCard'],
     ['/glossary', `${GLOSSARY_TERMS.length} LIC and life insurance terms in plain English, with a citable one-sentence answer for each`],
     ['/gallery', 'recognition, events and certificates'],
+    ['/sitemap', 'human-readable map of every page on the website, grouped and searchable'],
     ['/privacy', 'privacy policy: forms open WhatsApp, nothing is stored on the website'],
   ];
 

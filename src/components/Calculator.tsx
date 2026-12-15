@@ -35,7 +35,9 @@ const Calculator = () => {
       ['Annual Income', optionLabel(INCOME_OPTIONS, formData.income)],
     ])
     trackEvent('consultation_form_submit', { form: 'assessment', objective: formData.planType || 'none' })
-    window.open(whatsappUrl(message), '_blank')
+    const url = whatsappUrl(message);
+    // Popup blockers (some in-app browsers) return null: navigate instead.
+    if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
     setTimeout(() => setIsSubmitting(false), 1500);
   }
 
@@ -170,7 +172,7 @@ const Calculator = () => {
                   type="submit"
                   disabled={isSubmitting}
                   aria-busy={isSubmitting}
-                  className="w-full py-4 bg-ink text-white font-bold rounded-full hover:bg-emerald-deep active:scale-[0.98] disabled:opacity-70 disabled:pointer-events-none transition-all duration-300 flex items-center justify-center gap-2 group min-h-11"
+                  className="w-full py-4 bg-ink text-white font-bold rounded-full hover:bg-emerald-deep active:scale-[0.98] disabled:opacity-70 disabled:pointer-events-none transition-ui flex items-center justify-center gap-2 group min-h-11"
                 >
                   {isSubmitting ? 'Opening WhatsApp…' : 'Book Free Consultation'}
                   <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
