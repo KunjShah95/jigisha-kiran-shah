@@ -163,7 +163,7 @@ export const AREA_PLANS: Record<string, AreaPlan[]> = {
   gota: [
     {
       label: 'Term cover against a new flat’s loan',
-      to: '/services/protection-check',
+      to: '/protection-check',
       why: 'Cover the outstanding home loan plus 10–15× income — run the free Protection Check first, then get an exact Tech Term illustration.',
     },
     {
