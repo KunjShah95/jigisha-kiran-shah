@@ -11,6 +11,10 @@ type Tab = 'retirement' | 'education';
 
 const FAQS: { q: string; a: string }[] = [
   {
+    q: 'How does an LIC pension calculator work?',
+    a: 'It works backwards from the monthly pension you want. At an annuity rate of about 6%, every ₹1,000 a month needs roughly ₹2 lakh of corpus paid as a single premium — so ₹10,000 a month needs about ₹20 lakh, ₹25,000 needs about ₹50 lakh, and ₹50,000 needs about ₹1 crore. LIC then quotes the exact single premium for your age and the option you choose (single life, joint life, return of purchase price) on plans such as Jeevan Akshay VII.',
+  },
+  {
     q: 'How much corpus do I need for a monthly pension?',
     a: 'At an annuity rate of about 6%, every ₹1,000 of monthly pension needs roughly ₹2 lakh of corpus, so ₹30,000 a month needs about ₹60 lakh. The retirement calculator above adds inflation and the years the money must last; LIC then gives an exact Jeevan Akshay VII quote for your age and options.',
   },
@@ -205,6 +209,48 @@ export default function CalculatorsPage() {
 
         <div key={tab} className="step-enter">
           {tab === 'retirement' ? <RetirementCalc /> : <EducationCalc />}
+        </div>
+
+        <div className="mt-10 max-w-3xl">
+          <h2 className="text-2xl font-display font-bold text-midnight mb-3">
+            LIC pension calculator: corpus for a monthly pension
+          </h2>
+          <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
+            The short answer: at an annuity rate of about 6%, every ₹1,000 of monthly pension needs
+            roughly ₹2 lakh of corpus as a single premium. LIC&rsquo;s exact quote for a plan such as
+            Jeevan Akshay VII depends on your age and the option you choose, so treat this table as
+            the size of the goal, not a quote.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-border bg-white">
+            <table className="w-full text-sm min-w-[420px]">
+              <caption className="sr-only">Approximate single-premium corpus for a monthly LIC pension at about 6% annuity rate</caption>
+              <thead>
+                <tr className="border-b border-border text-left">
+                  <th scope="col" className="px-4 py-3 font-bold text-midnight">Monthly pension wanted</th>
+                  <th scope="col" className="px-4 py-3 font-bold text-midnight">Corpus needed (approx.)</th>
+                  <th scope="col" className="px-4 py-3 font-bold text-midnight">Per year</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['₹10,000', '₹20 lakh', '₹1.2 lakh'],
+                  ['₹25,000', '₹50 lakh', '₹3 lakh'],
+                  ['₹50,000', '₹1 crore', '₹6 lakh'],
+                ].map(([monthly, corpus, yearly]) => (
+                  <tr key={monthly} className="border-b border-border last:border-0">
+                    <td className="px-4 py-3 font-semibold text-midnight">{monthly}</td>
+                    <td className="px-4 py-3 text-gray-700">{corpus}</td>
+                    <td className="px-4 py-3 text-gray-700">{yearly}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-gray-500 font-light leading-relaxed mt-3">
+            Illustrative only, at ~6%. Joint-life options, return-of-purchase-price and deferred
+            annuities price differently — use the retirement calculator above for your years-to-retire
+            figure, then ask LIC (through your advisor) for the exact single premium.
+          </p>
         </div>
 
         <div className="mt-10 p-6 bg-white rounded-2xl border border-border">

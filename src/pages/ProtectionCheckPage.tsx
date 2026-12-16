@@ -20,6 +20,7 @@ import { whatsappUrl } from '../lib/contact';
 import { trackEvent } from '../lib/analytics';
 import { inputClass } from '../lib/lead-fields';
 import CountUp from '../components/CountUp';
+import ShareButtons from '../components/ShareButtons';
 
 const LAKH = 100_000;
 const LANG_KEY = 'jks_check_lang';
@@ -610,6 +611,10 @@ export default function ProtectionCheckPage() {
               <h3 className="text-2xl font-display font-bold mb-2">{t.ctaTitle}</h3>
               <p className="text-sm text-gray-300 font-light leading-relaxed mb-6">{t.ctaBody}</p>
               {handoff('bottom')}
+              <ShareButtons
+                url={`${SITE_URL}/protection-check`}
+                text="Free 3-minute term insurance cover check — is your family's cover actually enough?"
+              />
             </div>
 
             <div className="flex items-center justify-between gap-4">

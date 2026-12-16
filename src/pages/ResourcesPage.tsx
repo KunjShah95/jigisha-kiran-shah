@@ -173,7 +173,7 @@ export default function ResourcesPage() {
 
         <div className="mt-12 lg:mt-16">
           <h2 className="text-2xl font-display font-bold text-midnight mb-2">
-            Common LIC tasks, in one place
+            LIC policy status check, renewal, claim status &amp; nominee change
           </h2>
           <p className="mb-6 max-w-3xl text-sm font-light leading-relaxed text-gray-600">
             These are the things policyholders ask about most: renewing a premium, checking a
