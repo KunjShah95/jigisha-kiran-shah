@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useLocation } from 'react-router-dom';
 import { MessageCircle, Mail, Phone, Video, MapPin, Check, ShieldCheck } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -184,8 +184,13 @@ export default function BookPage() {
   });
   useScrollReveal();
   const [params] = useSearchParams();
-  const objective = INTEREST_OPTIONS.some((o) => o.value === params.get('objective')) ? params.get('objective')! : '';
-  const from = params.get('from') === 'check' ? 'Protection Check' : '';
+  const { state: navState } = useLocation();
+  // Callers pass objective/from via router state so /book stays a clean,
+  // self-canonical URL; shared ?objective=/?from= links still work.
+  const linkState = navState as { objective?: string; from?: string } | null;
+  const stateObjective = INTEREST_OPTIONS.some((o) => o.value === linkState?.objective) ? linkState?.objective : undefined;
+  const objective = stateObjective ?? (INTEREST_OPTIONS.some((o) => o.value === params.get('objective')) ? params.get('objective')! : '');
+  const from = linkState?.from === 'check' || params.get('from') === 'check' ? 'Protection Check' : '';
 
   return (
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">

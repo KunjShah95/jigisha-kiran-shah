@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useSearchParams, Link } from 'react-router-dom'
+import { useSearchParams, useLocation, Link } from 'react-router-dom'
 import { Phone, MessageCircle, Mail, MapPin, Send, ChevronDown, Download } from 'lucide-react';
 import { Field, SelectField, NextSteps } from './lead-fields';
 import { INCOME_OPTIONS, INTEREST_OPTIONS, inputClass, optionLabel, leadMessage, TIME_OPTIONS } from '../lib/lead-fields';
@@ -24,19 +24,22 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [searchParams] = useSearchParams();
+  const { state: navState } = useLocation();
+  const stateObjective = (navState as { objective?: string } | null)?.objective;
   const onMove = useSpotlight();
 
-  // Objective picker links here as /contact?objective=review — preselect it.
-  // Applied after hydration so the prerendered markup still matches (a
-  // render-time initializer would mismatch the prerendered select value
-  // on a cold load with ?objective= in the URL).
+  // Service pages pass the objective via router state, so the /contact URL
+  // stays clean and indexable (no crawlable ?objective= variants); a shared
+  // ?objective= link still works as fallback. Applied after hydration so the
+  // prerendered markup still matches (a render-time initializer would mismatch
+  // the prerendered select value on a cold load with ?objective= in the URL).
   useEffect(() => {
-    const objective = searchParams.get('objective');
+    const objective = stateObjective ?? searchParams.get('objective');
     if (objective && SUBJECT_OPTIONS.some((o) => o.value === objective)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration-safe URL preselect, see above
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration-safe preselect, see above
       setFormData((f) => ({ ...f, subject: objective }));
     }
-  }, [searchParams]);
+  }, [searchParams, stateObjective]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({

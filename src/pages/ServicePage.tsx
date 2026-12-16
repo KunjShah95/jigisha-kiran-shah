@@ -79,6 +79,7 @@ export default function ServicePage() {
             description: meta.description,
             url: `${SITE_URL}/services/${meta.slug}`,
             ...(meta.updated ? { dateModified: meta.updated } : {}),
+            author: { '@id': `${SITE_URL}/#person` },
             provider: { '@id': `${SITE_URL}/#business` },
             areaServed: { '@type': 'City', name: 'Ahmedabad' },
             offers: {
@@ -134,6 +135,10 @@ export default function ServicePage() {
           <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
             {meta.h1}
           </h1>
+          <p className="text-sm text-gray-500 mb-4">
+            By <Link rel="author" to="/about" className="font-semibold text-gold-dark underline underline-offset-2">Jigisha Kiran Shah</Link>, LIC advisor since 2004
+            {meta.updated && <> · Updated <time dateTime={meta.updated}>{meta.updated}</time></>}
+          </p>
           {meta.answer && (
             <div className="mb-6 rounded-2xl border-l-4 border-gold bg-white px-5 py-4">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-dark mb-1">Short answer</p>
@@ -315,7 +320,8 @@ export default function ServicePage() {
             <div className="bg-white rounded-2xl border border-border p-5">
               <NextSteps />
               <Link
-                to={`/contact?objective=${CONTACT_OBJECTIVE[meta.slug] ?? ''}`}
+                to="/contact"
+                state={{ objective: CONTACT_OBJECTIVE[meta.slug] ?? '' }}
                 data-cta="service-book"
                 className="mt-4 inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-5 rounded-xl text-sm hover:bg-gold transition-colors min-h-11"
               >

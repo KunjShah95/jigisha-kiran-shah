@@ -29,7 +29,7 @@ export default function GujaratiPage() {
     htmlLang: 'gu-IN',
     alternateLanguages: { 'en-IN': '/', 'gu-IN': '/gu', 'hi-IN': '/hi', 'x-default': '/' },
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE_URL}/gu#webpage`, url: `${SITE_URL}/gu`, name: 'ગુજરાતીમાં LIC સલાહ — અમદાવાદ', inLanguage: 'gu-IN', about: { '@id': `${SITE_URL}/#person` }, isPartOf: { '@id': `${SITE_URL}/#website` } },
+      { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE_URL}/gu#webpage`, url: `${SITE_URL}/gu`, name: 'ગુજરાતીમાં LIC સલાહ — અમદાવાદ', inLanguage: 'gu-IN', author: { '@id': `${SITE_URL}/#person` }, about: { '@id': `${SITE_URL}/#person` }, isPartOf: { '@id': `${SITE_URL}/#website` } },
       faqJsonLd(FAQs),
     ],
   });
@@ -54,7 +54,7 @@ export default function GujaratiPage() {
             <ul className="space-y-3 text-gray-600 leading-relaxed list-disc pl-5">
               <li>ઘરખર્ચ, આવક અને આશ્રિત સભ્યો</li><li>ઘર અથવા વ્યવસાયની બાકી લોન</li><li>હાલનું જીવન વીમા કવર અને પ્રીમિયમ</li><li>બાળકોનું શિક્ષણ અને નિવૃત્તિના લક્ષ્યો</li>
             </ul>
-            <Link to="/protection-check?lang=gu" className="inline-flex items-center gap-2 mt-5 font-semibold text-gold-dark hover:text-midnight">મફત કવર ચેક કરો <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link to="/protection-check" state={{ lang: 'gu' }} className="inline-flex items-center gap-2 mt-5 font-semibold text-gold-dark hover:text-midnight">મફત કવર ચેક કરો <ArrowRight size={16} aria-hidden="true" /></Link>
           </aside>
         </section>
 
