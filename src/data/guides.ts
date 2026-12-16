@@ -114,6 +114,7 @@ export const GUIDES: Guide[] = [
       { label: 'LIC policy revival', to: '/services/lic-policy-revival' },
       { label: 'Surrendering an LIC policy', to: '/services/lic-surrender' },
       { label: 'Loan against your LIC policy', to: '/services/lic-policy-loan' },
+      { label: 'Story: the lapsed policy a Satellite family revived', to: '/blog/the-lapsed-policy-a-satellite-family-revived' },
       { label: 'Free policy review', to: '/services/policy-review-claims' },
     ],
   },
@@ -415,7 +416,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'Term vs endowment LIC in Ahmedabad: term gives max cover per rupee, endowment gives guaranteed savings + cover. Free mapping: +91 98240 25435.',
     date: '2024-09-13',
-    updated: '2024-09-13',
+    updated: '2026-12-16',
     readMinutes: 5,
     targetQuery: 'term vs endowment LIC Ahmedabad',
     kind: 'comparison',
@@ -478,7 +479,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'Jeevan Akshay VII gives immediate pension from next month; Jeevan Umang gives lifelong annual payouts after the premium term. Free comparison: +91 98240 25435.',
     date: '2024-09-13',
-    updated: '2024-09-13',
+    updated: '2026-12-16',
     readMinutes: 5,
     targetQuery: 'Jeevan Akshay vs Jeevan Umang Ahmedabad',
     kind: 'comparison',
@@ -541,7 +542,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'Jeevan Labh offers flexible endowment maturity; Jeevan Tarun staggers payouts at ages 20/22/24/25. Free child-plan sizing: +91 98240 25435.',
     date: '2024-09-13',
-    updated: '2024-09-13',
+    updated: '2026-12-16',
     readMinutes: 4,
     targetQuery: 'Jeevan Labh vs Jeevan Tarun child education Ahmedabad',
     kind: 'comparison',
@@ -692,7 +693,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'Salaried in Ahmedabad? Term cover 10–15x salary, 80C-saving endowment, and pension top-ups. Free salary-first plan: +91 98240 25435.',
     date: '2024-09-13',
-    updated: '2024-09-13',
+    updated: '2026-12-16',
     readMinutes: 4,
     targetQuery: 'LIC plans for salaried employees Ahmedabad',
     kind: 'persona',
@@ -755,7 +756,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'Business owner in Ahmedabad? Keyman cover, loan protection, HUF policies and succession-safe savings. Free business review: +91 98240 25435.',
     date: '2024-09-13',
-    updated: '2024-09-13',
+    updated: '2026-12-16',
     readMinutes: 4,
     targetQuery: 'LIC plans for business owners Ahmedabad',
     kind: 'persona',
@@ -1134,7 +1135,7 @@ export const GUIDES: Guide[] = [
     title: 'LIC offices in Ahmedabad: Bopal, Chandkheda, Ellis Bridge — addresses and how to find your branch',
     seoTitle: 'LIC Office Bopal & Chandkheda, Ahmedabad: Addresses, Branch Help',
     metaDescription:
-      'LIC office addresses in Ahmedabad: Bopal satellite office, Chandkheda branch (85G) and the main Ellis Bridge branch. Plus how to find your own servicing branch. Help: +91 98240 25435.',
+      'LIC office addresses in Ahmedabad — Bopal satellite office, Chandkheda branch 85G and Ellis Bridge main branch, plus how to find your servicing branch: +91 98240 25435.',
     date: '2026-12-16',
     updated: '2026-12-16',
     readMinutes: 4,

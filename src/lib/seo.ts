@@ -147,6 +147,7 @@ export function localBusinessJsonLd() {
     // so older citations still resolve to this entity.
     alternateName: ['Jigisha Kiran Shah', 'JIGISHA KIRAN SHAH Life Insurance Advisor', 'Jigisha Kiran Shah LIC Agent', 'Jigisha Kiran Shah Life Insurance Agent Ahmedabad'],
     image: OG_IMAGE,
+    logo: { '@type': 'ImageObject', url: `${SITE_URL}/shield.svg` },
     url: `${SITE_URL}/`,
     telephone: PHONE,
     email: EMAIL,
@@ -198,8 +199,8 @@ export function localBusinessJsonLd() {
         },
       },
     ],
-    founder: { '@type': 'Person', name: 'Jigisha Kiran Shah', jobTitle: 'LIC Advisor' },
-    employee: { '@type': 'Person', name: 'Jigisha Kiran Shah' },
+    founder: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Jigisha Kiran Shah', jobTitle: 'LIC Advisor', url: `${SITE_URL}/about` },
+    employee: { '@id': `${SITE_URL}/#person` },
     sameAs: SAME_AS,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

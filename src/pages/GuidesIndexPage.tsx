@@ -3,7 +3,7 @@ import { ArrowRight, Clock, Calendar, GitCompareArrows, Users, ClipboardList } f
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useSEO } from '../hooks/useSEO';
 import { useSpotlight } from '../hooks/useSpotlight';
-import { SITE_URL } from '../lib/seo';
+import { SITE_URL, OG_IMAGE } from '../lib/seo';
 import { GUIDES } from '../data/guides';
 
 const fmt = (iso: string) =>
@@ -30,8 +30,11 @@ export default function GuidesIndexPage() {
           '@type': 'Article',
           headline: g.title,
           url: `${SITE_URL}/guides/${g.slug}`,
+          image: OG_IMAGE,
           datePublished: g.date,
           dateModified: g.updated,
+          author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Jigisha Kiran Shah', url: `${SITE_URL}/about` },
+          publisher: { '@id': `${SITE_URL}/#business` },
         })),
       },
     ],
@@ -53,7 +56,7 @@ export default function GuidesIndexPage() {
       <div className="relative z-10 flex flex-col flex-1">
         <div className="flex items-center gap-4 text-xs text-gray-500 mb-4">
           <span className="inline-flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" /> {fmt(guide.date)}
+            <Calendar className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" /> <time dateTime={guide.date}>{fmt(guide.date)}</time>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" /> {guide.readMinutes} min read
@@ -75,9 +78,6 @@ export default function GuidesIndexPage() {
   return (
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <div className="container relative z-10">
-        <div className="inline-block px-3 py-1 bg-white border border-gold/20 text-gold-dark text-[11px] font-bold tracking-[0.2em] uppercase rounded-full mb-4">
-          Comparisons & Guides
-        </div>
         <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
           Compare LIC Plans <span className="text-gold italic">Side by Side</span>
         </h1>

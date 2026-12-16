@@ -114,9 +114,6 @@ export default function GuidePage() {
         </nav>
 
         <header className="mb-10">
-          <div className="inline-block px-3 py-1 bg-white border border-gold/20 text-gold-dark text-[11px] font-bold tracking-[0.2em] uppercase rounded-full mb-4">
-            {guide.kind === 'comparison' ? 'Plan comparison' : guide.kind === 'checklist' ? 'Checklist' : 'Guide'}
-          </div>
           <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-5 leading-tight">
             {guide.title}
           </h1>
@@ -130,7 +127,7 @@ export default function GuidePage() {
             <span className="text-gray-400">LIC Advisor in Ahmedabad since 2004 · MDRT 2023 &amp; 2024</span>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-gold-dark" aria-hidden="true" />
-              Published {fmt(guide.date)} · <span className="text-gray-400">Updated {fmtMonthYear(guide.updated)}</span>
+              Published <time dateTime={guide.date}>{fmt(guide.date)}</time> · <span className="text-gray-400">Updated <time dateTime={guide.updated}>{fmtMonthYear(guide.updated)}</time></span>
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Clock className="w-4 h-4 text-gold-dark" aria-hidden="true" /> {guide.readMinutes} min read

@@ -54,7 +54,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
     tagline: 'Life insurance advice',
     title: 'Life Insurance Plans & Services in Ahmedabad',
     description:
-      'Life insurance advice in Ahmedabad from Jigisha Kiran Shah, LIC advisor since 2004. Understand term, savings, pension and child plans, then get a free personal consultation.',
+      'Life insurance advice in Ahmedabad from Jigisha Kiran Shah, LIC advisor since 2004 — term, pension, child and savings plans explained plainly, first consultation free.',
     keywords:
       'life insurance services Ahmedabad, life insurance plans Ahmedabad, life insurance consultant Ahmedabad, types of life insurance, LIC advisor Ahmedabad, why life insurance is important',
     targetQuery: 'life insurance services Ahmedabad',
@@ -196,6 +196,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'Term insurance is the cheapest way to buy the largest protection: a Rs 1 crore cover for the price of a monthly pizza. Plans like LIC Tech Term and Jeevan Amar pay your family the full sum assured if anything happens to you during the term — nothing more, nothing less.',
       'Jigisha Kiran Shah sizes cover by a simple rule — 10 to 15 times your annual income plus outstanding loans — and documents the nominee registration that decides whether claims settle in 19 days or 4 months.',
     ],
+    updated: '2026-11-09',
     faqs: [
       {
         q: 'How much term insurance cover do I need in Ahmedabad?',
@@ -227,6 +228,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'A lump sum in a fixed deposit is not income — it is a countdown. Retirement planning converts money you have into a monthly payment that cannot run out: LIC Jeevan Akshay VII starts pension the very next month at a rate locked on day one, for as long as you live.',
       'Every engagement starts with the same five numbers — true monthly expense, years to fund, guaranteed income already coming, the gap, and the corpus the gap demands — worked out free on one sheet of paper before any product is discussed.',
     ],
+    updated: '2026-11-09',
     faqs: [
       {
         q: 'How much corpus do I need to retire in Ahmedabad?',
@@ -262,6 +264,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'Education inflation in India runs near 10% a year — a degree costing Rs 10 lakh today is quoted at Rs 15 lakh-plus in Gujarat cities within a few years. LIC Jeevan Tarun and the New Children\u2019s Money Back Plan lock a guaranteed share of that bill to payout ages 18 through 25.',
       'The critical feature is premium waiver: if anything happens to the earning parent, future premiums stop but every payout continues. Maturity year is matched to the milestone year first — 18 for undergraduate, 22 for postgraduate.',
     ],
+    updated: '2026-11-09',
     faqs: [
       {
         q: 'Which LIC plan is best for my child\u2019s education?',
@@ -297,6 +300,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'An endowment plan like LIC Jeevan Labh is not the highest-returning place for a rupee — it is the most disciplined one. You pay premiums for a fixed term, and on a fixed future date a guaranteed maturity amount plus vested bonuses is paid to you, with life cover running throughout.',
       'For Ahmedabad families, endowments fund the predictable milestones: a daughter\u2019s age-18 education corpus, a 15-year business expansion reserve, a retirement top-up. Auto-debit does the discipline; the contract does the rest.',
     ],
+    updated: '2026-11-09',
     faqs: [
       {
         q: 'Is LIC Jeevan Labh a good investment?',
@@ -321,7 +325,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
     slug: 'health-insurance',
     title: 'Health Insurance in Ahmedabad | LIC Health Shield & Cancer Cover',
     description:
-      'Compare LIC Health Shield (Plan 907) and New Cancer Cover (Plan 908) in Ahmedabad. Review eligibility, covered events and policy terms using LIC’s current brochures.',
+      'Compare LIC Health Shield (Plan 907) and New Cancer Cover (Plan 908) in Ahmedabad by eligibility, benefits and exclusions — free advice: +91 98240 25435.',
     keywords:
       'health insurance Ahmedabad, LIC Health Shield 907, LIC New Cancer Cover 908, health insurance Gujarat, hospitalisation cover',
     targetQuery: 'LIC health insurance Ahmedabad',
@@ -393,6 +397,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'Money-back plans pay you during the policy — not just at the end. The New Money Back Plan (25 years) returns 15% of the sum assured in the 5th, 10th, and 15th years with 40% plus bonus at maturity; Bima Shree adds guaranteed additions for high-value savers from Rs 10 lakh.',
       'Ahmedabad families use the payouts for school admissions, business inventory cycles, and home down payments — liquidity with life cover attached, and full sum assured plus bonus still payable on death throughout.',
     ],
+    updated: '2026-11-09',
     faqs: [
       {
         q: 'How do LIC money back plans pay out?',
@@ -475,6 +480,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'One recent example: an engineering unit in GIDC Vatva set up an employer-employee benefit for its staff. The unit pays the premium as the employer, and each covered employee’s family receives life cover. It gives the owner a concrete benefit to retain skilled workers, and it was set up with the documentation the unit’s accountant needed. Details stay private; the structure is available to any unit, from a handful of employees upward.',
       'Owners usually look at three things together: cover for the team (employer-employee), continuity if a partner or key person dies (partnership / key-person cover), and family protection that business creditors cannot reach (MWP Act policy). The first meeting can be at your unit in Vatva, at the Shela office, or by phone.',
     ],
+    updated: '2026-11-09',
     faqs: [
       {
         q: 'Can a small unit in GIDC Vatva give LIC insurance to its staff?',
@@ -809,7 +815,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
     slug: 'lic-policy-revival',
     title: 'LIC Policy Revival in Ahmedabad | Revive a Lapsed Policy',
     description:
-      'Lapsed LIC policy in Ahmedabad? Revival usually means paying arrears with interest, plus a health declaration. Check what yours needs before you pay: +91 98240 25435.',
+      'Lapsed LIC policy in Ahmedabad? Revival usually means paying arrears with interest plus a health declaration — check what yours needs before you pay: +91 98240 25435.',
     keywords:
       'LIC policy revival Ahmedabad, revive lapsed LIC policy, lapsed policy revival, LIC policy arrears interest, LIC revival period, lapsed policy paid up value, LIC agent revival help',
     targetQuery: 'LIC policy revival Ahmedabad',
@@ -1202,7 +1208,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
     slug: 'lic-address-name-change',
     title: 'LIC Address, Name & Minor-to-Major Updates | Ahmedabad',
     description:
-      'Change your address, correct your name, or convert a minor’s LIC policy when they turn 18. What the branch needs, and why skipping it delays claims: +91 98240 25435.',
+      'Change your address, correct your name, or convert a minor’s LIC policy at 18 — what the servicing branch needs and why skipping it delays claims: +91 98240 25435.',
     keywords:
       'LIC address change, LIC name change after marriage, LIC minor to major conversion, update LIC mobile number, LIC KYC update, LIC policy servicing Ahmedabad',
     targetQuery: 'LIC address change',

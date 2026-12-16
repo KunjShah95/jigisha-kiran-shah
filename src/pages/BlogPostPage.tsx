@@ -111,7 +111,7 @@ export default function BlogPostPage() {
             <span className="text-gray-400">LIC Advisor in Ahmedabad since 2004 · MDRT 2023 &amp; 2024</span>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-gold-dark" aria-hidden="true" />
-              Published {fmt(post.date)} · Updated {fmt(post.updated)}
+              Published <time dateTime={post.date}>{fmt(post.date)}</time> · Updated <time dateTime={post.updated}>{fmt(post.updated)}</time>
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Clock className="w-4 h-4 text-gold-dark" aria-hidden="true" /> {post.readMinutes} min read

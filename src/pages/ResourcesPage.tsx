@@ -33,6 +33,7 @@ const TASKS: { label: string; href: string; note: string; to: string }[] = [
   { label: 'Check LIC policy status', href: 'https://licindia.in/', note: 'In force, lapsed, paid-up, surrendered or matured.', to: '/guides/lic-revival-vs-surrender-vs-paid-up' },
   { label: 'Change the nominee', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'One form, registered at the servicing branch.', to: '/services/nominee-change' },
   { label: 'Check a claim status', href: 'https://licindia.in/', note: 'Portal, branch reference number, or an advisor.', to: '/services/policy-review-claims' },
+  { label: 'Find an LIC office in Ahmedabad', href: 'https://licindia.in/branch', note: 'Bopal and Chandkheda branch addresses, plus how to find your servicing branch.', to: '/guides/lic-offices-in-ahmedabad' },
   { label: 'File a maturity claim', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'Form 3825 plus NEFT details.', to: '/guides/lic-maturity-claim-process' },
   { label: 'Trace a lost policy', href: 'https://licindia.in/', note: 'Start with PAN and date of birth.', to: '/services/lic-policy-tracing' },
   { label: 'Surrender a policy', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'Compare surrender, paid-up and revival first.', to: '/services/lic-surrender' },

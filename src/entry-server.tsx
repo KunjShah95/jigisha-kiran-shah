@@ -23,31 +23,34 @@ export { POSTS, GUIDES }
 
 export interface RouteInfo {
   path: string
-  /** ISO date the content last changed (sitemap lastmod); undefined = build date */
+  /** ISO date the content last changed (sitemap lastmod); undefined = omitted from sitemap */
   updated?: string
   priority: number
 }
 
 export const ROUTES: RouteInfo[] = [
-  { path: '/', priority: 1.0 },
+  // `updated` = last date that page's content changed (git last-touch on its
+  // page file), never the build date. Ahrefs AI "Freshness signals" flagged
+  // the 12 hub routes that previously had no lastmod at all (16 Dec 2026).
+  { path: '/', updated: '2026-12-15', priority: 1.0 },
   { path: '/gu', updated: '2026-11-09', priority: 0.9 },
   { path: '/hi', updated: '2026-11-09', priority: 0.9 },
-  { path: '/services', priority: 0.9 },
-  { path: '/contact', priority: 0.9 },
-  { path: '/book', priority: 0.9 },
+  { path: '/services', updated: '2026-12-15', priority: 0.9 },
+  { path: '/contact', updated: '2026-11-04', priority: 0.9 },
+  { path: '/book', updated: '2026-12-16', priority: 0.9 },
   { path: '/protection-check', updated: '2026-12-16', priority: 0.9 },
-  { path: '/about', priority: 0.8 },
-  { path: '/reviews', priority: 0.7 },
-  { path: '/areas', priority: 0.8 },
-  { path: '/guides', priority: 0.8 },
+  { path: '/about', updated: '2026-11-08', priority: 0.8 },
+  { path: '/reviews', updated: '2026-12-15', priority: 0.7 },
+  { path: '/areas', updated: '2026-12-15', priority: 0.8 },
+  { path: '/guides', updated: '2026-12-16', priority: 0.8 },
   { path: '/resources', updated: '2026-12-16', priority: 0.7 },
   { path: '/calculators', updated: '2026-12-16', priority: 0.7 },
   { path: '/policy-card', updated: '2026-11-09', priority: 0.8 },
-  { path: '/blog', priority: 0.7 },
+  { path: '/blog', updated: '2026-12-15', priority: 0.7 },
   { path: '/glossary', updated: '2026-11-22', priority: 0.7 },
-  { path: '/gallery', priority: 0.5 },
-  { path: '/sitemap', priority: 0.6 },
-  { path: '/press', priority: 0.6 },
+  { path: '/gallery', updated: '2026-12-16', priority: 0.5 },
+  { path: '/sitemap', updated: '2026-12-15', priority: 0.6 },
+  { path: '/press', updated: '2026-12-15', priority: 0.6 },
   { path: '/privacy', updated: '2026-11-09', priority: 0.3 },
   ...SERVICE_PAGES.map((s) => ({
     path: `/services/${s.slug}`,

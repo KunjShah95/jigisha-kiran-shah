@@ -3,7 +3,7 @@ import { ArrowRight, Clock, Calendar } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useSEO } from '../hooks/useSEO';
 import { useSpotlight } from '../hooks/useSpotlight';
-import { SITE_URL } from '../lib/seo';
+import { SITE_URL, OG_IMAGE } from '../lib/seo';
 import { POSTS } from '../data/posts';
 
 const fmt = (iso: string) =>
@@ -30,8 +30,11 @@ export default function BlogIndexPage() {
           '@type': 'BlogPosting',
           headline: p.title,
           url: `${SITE_URL}/blog/${p.slug}`,
+          image: OG_IMAGE,
           datePublished: p.date,
           dateModified: p.updated,
+          author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Jigisha Kiran Shah', url: `${SITE_URL}/about` },
+          publisher: { '@id': `${SITE_URL}/#business` },
         })),
       },
     ],
@@ -75,7 +78,7 @@ export default function BlogIndexPage() {
               <div className="relative z-10 flex flex-col flex-1">
                 <div className="flex items-center gap-4 text-xs text-gray-500 mb-4">
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" /> {fmt(post.date)}
+                    <Calendar className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" /> <time dateTime={post.date}>{fmt(post.date)}</time>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" /> {post.readMinutes} min read

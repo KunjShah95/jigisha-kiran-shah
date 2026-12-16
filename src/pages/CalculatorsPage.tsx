@@ -165,7 +165,7 @@ export default function CalculatorsPage() {
   useSEO({
     title: 'LIC Pension Plan Calculator & Child Education | Ahmedabad',
     description:
-      'Free LIC pension plan calculator and child-education calculator from Jigisha Kiran Shah, LIC advisor in Ahmedabad. Estimate your corpus and monthly saving, then book a free review.',
+      'Free LIC pension and child-education calculators from Ahmedabad advisor Jigisha Kiran Shah — estimate your retirement corpus and monthly saving, no sign-up needed.',
     path: '/calculators',
     keywords:
       'LIC pension calculator, child education plan calculator LIC, retirement corpus calculator India, SIP calculator retirement, term insurance calculator Ahmedabad, LIC retirement planning Ahmedabad',
@@ -178,7 +178,6 @@ export default function CalculatorsPage() {
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <div aria-hidden="true" className="dot-grid" />
       <div className="container relative z-10">
-        <div className="inline-block px-3 py-1 bg-white border border-gold/20 text-gold-dark text-[11px] font-bold tracking-[0.2em] uppercase rounded-full mb-4">Calculators</div>
         <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
           Retirement &amp; Child-Education Corpus Calculators
         </h1>
