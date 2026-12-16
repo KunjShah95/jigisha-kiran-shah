@@ -320,13 +320,34 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'LIC currently lists Health Shield (Plan 907, UIN 512N369V01) and New Cancer Cover (Plan 908, UIN 512N370V01). Both became available on 19 October 2026. They cover different health-related risks, so compare their policy wording, eligibility, covered events, limits and exclusions before applying.',
       'A plan name or brochure summary cannot tell you whether a policy fits your existing cover. Review the current benefit schedule alongside your mediclaim and ask for the official policy wording before making a decision.',
     ],
-    updated: '2026-11-09',
+    updated: '2026-12-16',
+    sections: [
+      {
+        heading: 'Buying health cover in Ahmedabad: what to compare',
+        intro: 'Most Ahmedabad families searching for health insurance already hold a mediclaim from a general or health insurer. LIC\'s health plans are structured differently, so the comparison that matters is against the cover you already have — read it side by side before adding anything.',
+        items: [
+          'Cashless hospitalisation (typical mediclaim) versus LIC\'s defined health benefits — these pay out differently and can complement each other',
+          'Waiting periods, room-rent and per-event limits in the current brochure wording, not in a summary',
+          'Whether the plan is indemnity (reimburses actual bills) or a fixed-benefit structure that pays on a scheduled event',
+          'Age limits, medical tests and declarations LIC requires at entry, exactly as printed in the current policy document',
+          'How a claim is intimated and settled, and which documents LIC asks for at that stage',
+        ],
+      },
+    ],
     officialSources: [
       { label: 'LIC Health Shield — Plan 907, UIN 512N369V01', url: 'https://www.licindia.in/web/guest/lic-s-health-shield' },
       { label: 'LIC New Cancer Cover — Plan 908, UIN 512N370V01', url: 'https://www.licindia.in/web/guest/lic-s-new-cancer-cover' },
       { label: 'LIC health insurance plans', url: 'https://web.licindia.in/web/guest/health-insurance-plans' },
     ],
     faqs: [
+      {
+        q: 'What is the best health insurance in Ahmedabad?',
+        a: 'There is no single best plan — it depends on what you already hold. A general-insurer mediclaim gives cashless hospitalisation at network hospitals; LIC\'s Health Shield (907) and New Cancer Cover (908) are LIC\'s own health plans with their own benefit structure. Many families hold a mediclaim first and use LIC cover alongside it. Compare limits, waiting periods and exclusions in the current policy wording of each, and review your existing mediclaim before buying anything additional.',
+      },
+      {
+        q: 'How can I buy LIC Health Shield in Ahmedabad?',
+        a: 'Through an LIC agent or LIC\'s official channels, subject to the eligibility, age limits and medical requirements in the current Health Shield brochure and policy document. Jigisha Kiran Shah can walk you through the benefit schedule against your existing mediclaim first, so you do not pay twice for the same risk. Call or WhatsApp +91 98240 25435 to start.',
+      },
       {
         q: 'Do you sell mediclaim or family floater health insurance?',
         a: 'No. Jigisha Kiran Shah is an individual LIC agent, so she offers LIC’s health plans — currently Health Shield (Plan 907) and New Cancer Cover (Plan 908) — not mediclaim policies from general or health insurers. LIC’s plans can sit alongside a family mediclaim, and she can review how the two fit together.',

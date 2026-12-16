@@ -602,9 +602,9 @@ export const GUIDES: Guide[] = [
     title: 'LIC Jeevan Utsav vs Jeevan Umang: compare income, bonuses and premium terms',
     seoTitle: 'Jeevan Utsav vs Jeevan Umang: Which Is Better for You?',
     metaDescription:
-      'Jeevan Utsav or Jeevan Umang: which is better? Utsav pays a fixed 10% income with no bonus; Umang pays 8% plus possible bonuses. Compare start dates and terms.',
+      'Jeevan Utsav vs Jeevan Umang — which is better? Utsav: fixed 10% income, no bonus. Umang: 8% + possible bonuses. Compare both. Free advice: +91 98240 25435.',
     date: '2026-10-11',
-    updated: '2026-11-06',
+    updated: '2026-12-16',
     readMinutes: 5,
     targetQuery: 'Jeevan Utsav vs Jeevan Umang',
     kind: 'comparison',
@@ -656,6 +656,10 @@ export const GUIDES: Guide[] = [
       {
         q: 'Jeevan Utsav or Jeevan Umang: which is better?',
         a: 'Neither is better for everyone. Jeevan Utsav suits someone who wants a fixed income with no dependence on bonuses and a shorter 5–16 year premium term. Jeevan Umang suits someone who can pay for 15–30 years and accepts bonuses that may vary. Compare both official illustrations at the same age and sum assured.',
+      },
+      {
+        q: 'Jeevan Umang vs Jeevan Utsav: which is better?',
+        a: 'Start from the premium term you can sustain and the year you need income to begin. Utsav (5–16 years of premiums, fixed 10% income benefit from a later policy year, no bonus) fits a shorter commitment; Umang (15–30 years of premiums, 8% survival benefit plus whatever bonuses LIC declares) fits a longer one. Ask for both benefit illustrations back-to-back — same age, same sum assured — and compare total premiums against benefit start dates.',
       },
       {
         q: 'What is the current LIC Jeevan Utsav plan number?',
@@ -991,6 +995,7 @@ export const GUIDES: Guide[] = [
       { label: 'Policy review & claim assistance', to: '/services/policy-review-claims' },
       { label: 'Change or update a nominee', to: '/services/nominee-change' },
       { label: 'Revive a lapsed policy', to: '/services/lic-policy-revival' },
+      { label: 'LIC offices in Ahmedabad: Bopal, Chandkheda & Ellis Bridge', to: '/guides/lic-offices-in-ahmedabad' },
       { label: 'Book a free consultation', to: '/contact' },
     ],
   },
@@ -1121,6 +1126,91 @@ export const GUIDES: Guide[] = [
       { label: 'Plain-English insurance glossary', to: '/glossary' },
       { label: 'Free policy review & claim assistance', to: '/services/policy-review-claims' },
       { label: 'About Jigisha Kiran Shah', to: '/about' },
+      { label: 'Book a free consultation', to: '/contact' },
+    ],
+  },
+  {
+    slug: 'lic-offices-in-ahmedabad',
+    title: 'LIC offices in Ahmedabad: Bopal, Chandkheda, Ellis Bridge — addresses and how to find your branch',
+    seoTitle: 'LIC Office Bopal & Chandkheda, Ahmedabad: Addresses, Branch Help',
+    metaDescription:
+      'LIC office addresses in Ahmedabad: Bopal satellite office, Chandkheda branch (85G) and the main Ellis Bridge branch. Plus how to find your own servicing branch. Help: +91 98240 25435.',
+    date: '2026-12-16',
+    updated: '2026-12-16',
+    readMinutes: 4,
+    targetQuery: 'LIC office Bopal Ahmedabad',
+    kind: 'checklist',
+    intro: [
+      'If you searched for the LIC office in Bopal or Chandkheda, you most likely need one of three things: to pay a premium or revive a policy, to submit a claim or maturity papers, or simply to find which branch services your policy. This page lists the offices Ahmedabad policyholders actually visit — and, just as important, how to check whether yours is the right counter.',
+      'LIC branch addresses change less often than phone numbers, but counters and working hours do move. Treat the addresses below as the starting point, and confirm on LIC\'s official branch locator (licindia.in/branch) before travelling.',
+    ],
+    sections: [
+      {
+        heading: 'LIC offices on the west and north side of Ahmedabad',
+        paras: [
+          'Bopal and South Bopal families usually deal with the Bopal satellite office first. Chandkheda, Motera and the New CG Road corridor are served by the Chandkheda branch office (branch code 85G).',
+        ],
+        items: [
+          'LIC of India, Bopal SO — Shop No. 6 to 9, Amrapali Complex, opposite S.P. Ring Road, Bopal, Ahmedabad 380058',
+          'LIC of India, Chandkheda Branch (85G) — Madhusudan Building, 51 Shreepal Nagar, New CG Road, Chandkheda, Ahmedabad 382424',
+          'Ahmedabad Main Branch — Trishul, opposite Samartheshwar Temple, Law Garden, Ellis Bridge, Ahmedabad 380006',
+        ],
+      },
+      {
+        heading: 'First find your own servicing branch',
+        paras: [
+          'Most policy work — premium receipts, revival, changes, claims — is handled by the branch that issued your policy, called your servicing branch. Going to the nearest office is fine for general information, but a different branch will usually redirect servicing work. Two minutes of checking saves a wasted trip.',
+        ],
+        items: [
+          'Look at the first pages of your policy bond: the servicing branch name and code are printed there',
+          'Check your latest premium receipt or LIC customer portal login — the servicing branch is named on both',
+          'If the policy was bought through an agent, ask the agent which branch services it; a serving agent can also submit and follow up most work for you',
+          'Use LIC\'s official branch locator at licindia.in/branch to confirm the current address before you travel',
+        ],
+      },
+      {
+        heading: 'What to do at the branch — and what an advisor does instead',
+        paras: [
+          'Branch counters handle original documents, signatures in front of an officer, and official receipts. An LIC advisor\'s job is the work around that visit: checking your papers before you go, filling forms correctly, and following up until the receipt or payment lands. Families lose the most time by queuing at a counter with an incomplete file, not by choosing the wrong office.',
+        ],
+        items: [
+          'Carry the original policy document and identity proof for anything signature-related',
+          'For claims, assemble the full document set before visiting — see the claim documents checklist linked below',
+          'Keep every acknowledgement slip and receipt number the branch gives you',
+          'Policies bought from any agent can usually be serviced by another serving agent — you do not need the original agent\'s help to get help',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'LIC of India — official branch locator', url: 'https://licindia.in/branch' },
+      { label: 'LIC of India — branch and office addresses', url: 'https://www.licindia.in/documents/d/guest/online-address-book-05062026' },
+    ],
+    faqs: [
+      {
+        q: 'Where is the LIC office in Bopal, Ahmedabad?',
+        a: 'The Bopal satellite office is at Shop No. 6 to 9, Amrapali Complex, opposite S.P. Ring Road, Bopal, Ahmedabad 380058. Confirm current counter timings on LIC\'s branch locator (licindia.in/branch) before travelling, and check your policy bond first — servicing work usually belongs to the branch that issued your policy.',
+      },
+      {
+        q: 'Which LIC branch serves Chandkheda?',
+        a: 'Chandkheda is served by LIC Branch Office 85G at Madhusudan Building, 51 Shreepal Nagar, New CG Road, Chandkheda, Ahmedabad 382424. Motera and New CG Road policyholders typically use this branch; confirm on the LIC branch locator before visiting.',
+      },
+      {
+        q: 'Can I do my policy work at any LIC branch in Ahmedabad?',
+        a: 'General information and forms are available at most offices, but premium servicing, revival, changes and claims are handled by your servicing branch — the one named in your policy bond. Take the policy document or latest premium receipt so the counter can route you correctly the first time.',
+      },
+      {
+        q: 'How do I find which LIC branch services my policy?',
+        a: 'The servicing branch name and code are printed in your policy bond and on premium receipts, and shown when you log in to LIC\'s customer portal. Your agent can also confirm it, and LIC\'s branch locator at licindia.in/branch lists every office\'s current address.',
+      },
+      {
+        q: 'Can an LIC advisor in Shela help if my policy is at the Bopal or Chandkheda branch?',
+        a: 'Yes. Jigisha Kiran Shah serves policyholders across Ahmedabad from Shela and routinely helps Chandkheda and Bopal policyholders with reviews, nomination changes, revival paperwork and claim files for their servicing branch. The first consultation is free — call or WhatsApp +91 98240 25435.',
+      },
+    ],
+    related: [
+      { label: 'LIC claim documents checklist', to: '/guides/lic-claim-documents-checklist' },
+      { label: 'Policy review & claim assistance', to: '/services/policy-review-claims' },
+      { label: 'How to choose an LIC agent in Ahmedabad', to: '/guides/how-to-choose-lic-agent' },
       { label: 'Book a free consultation', to: '/contact' },
     ],
   },
