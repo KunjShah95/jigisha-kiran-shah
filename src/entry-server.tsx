@@ -58,7 +58,7 @@ export const ROUTES: RouteInfo[] = [
     updated: ['retirement', 'child-education', 'wealth-creation', 'money-back'].includes(s.slug) ? '2026-12-16' : (s.updated ?? '2026-12-15'),
     priority: 0.9,
   })),
-  ...AREAS.map((a) => ({ path: `/areas/${a.slug}`, updated: '2026-12-15', priority: 0.8 })),
+  ...AREAS.map((a) => ({ path: `/areas/${a.slug}`, updated: '2026-12-16', priority: 0.8 })),
   ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, updated: g.updated, priority: 0.8 })),
   ...POSTS.map((p) => ({ path: `/blog/${p.slug}`, updated: p.updated, priority: 0.7 })),
 ]

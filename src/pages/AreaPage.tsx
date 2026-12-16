@@ -7,6 +7,7 @@ import { SITE_URL, PHONE_DISPLAY, ADDRESS, REVIEW_URL } from '../lib/seo';
 import { AREAS, getArea } from '../data/areas';
 import { whatsappUrl } from '../lib/contact';
 import CallbackCard from '../components/CallbackCard';
+import { AREA_PLANS } from '../data/areaPlans';
 import ShareButtons from '../components/ShareButtons';
 
 const SERVICES = [
@@ -59,6 +60,7 @@ export default function AreaPage() {
             serviceType: `LIC agent and life insurance advisory in ${area.name}`,
             url: `${SITE_URL}/areas/${area.slug}`,
             description: area.intro,
+            author: { '@id': `${SITE_URL}/#person` },
             provider: { '@id': `${SITE_URL}/#business` },
             areaServed: { '@type': 'Place', name: `${area.name}, Ahmedabad` },
             offers: {
@@ -101,6 +103,9 @@ export default function AreaPage() {
           <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
             LIC Advisor in {area.name}, Ahmedabad
           </h1>
+          <p className="text-sm text-gray-500 mb-4">
+            By <Link rel="author" to="/about" className="font-semibold text-gold-dark underline underline-offset-2">Jigisha Kiran Shah</Link>, LIC advisor since 2004
+          </p>
           <p className="prose-justify text-base lg:text-lg text-gray-600 leading-relaxed font-light">
             {area.intro}
           </p>
@@ -162,6 +167,26 @@ export default function AreaPage() {
             >
               Compare all LIC plans <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
             </Link>
+            {AREA_PLANS[area.slug]?.length ? (
+              <>
+                <h2 className="text-2xl font-display font-bold text-midnight mt-10 mb-4">
+                  What {area.name} families ask about most
+                </h2>
+                <ul className="space-y-4">
+                  {AREA_PLANS[area.slug].map((plan) => (
+                    <li key={plan.label} className="flex items-start gap-3 text-gray-600">
+                      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0" />
+                      <span>
+                        <Link to={plan.to} className="font-bold text-midnight hover:text-gold-dark underline-offset-2 hover:underline">
+                          {plan.label}
+                        </Link>{' '}
+                        — <span className="font-light">{plan.why}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
             <h2 className="text-2xl font-display font-bold text-midnight mt-10 mb-4">
               {area.name}: nearby landmarks & reach
             </h2>
