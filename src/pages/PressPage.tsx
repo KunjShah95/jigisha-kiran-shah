@@ -156,7 +156,7 @@ export default function PressPage() {
           <p>
             Preferred anchor text is the brand name — <strong>Jigisha Kiran Shah</strong> or{' '}
             <strong>Jigisha Kiran Shah – LIC Advisor Ahmedabad</strong> — linking to{' '}
-            <a href={SITE_URL} className="font-semibold text-gold-dark underline-offset-4 hover:underline">{SITE_URL}</a>.
+            <a href={`${SITE_URL}/`} className="font-semibold text-gold-dark underline-offset-4 hover:underline">{SITE_URL}</a>.
             For a single-topic mention, link the topic guide above instead of the homepage. Please use the
             name, address and phone exactly as in the fast facts table so readers and search engines match
             this practice to one place.
