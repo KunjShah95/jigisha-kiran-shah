@@ -40,10 +40,13 @@ export default function CountUp({
     const el = ref.current
     if (!el) return
 
-    if (prefersReducedMotion()) {
-      setValue(end)
-      return
-    }
+    // Reduced motion: state already holds `end` (the initial value), so
+    // there is nothing to set — just skip the animation.
+    if (prefersReducedMotion()) return
+    // Reset to 0 before the observer fires so the count-up starts from zero
+    // even when the element is already in view at mount. This reset has to
+    // happen in the effect: starting state at 0 would mismatch the
+    // prerendered (final-value) HTML during hydration.
     if (!done.current) setValue(0)
 
     const run = () => {

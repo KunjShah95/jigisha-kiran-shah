@@ -78,9 +78,12 @@ const Header = () => {
     }
   }, [isMobileMenuOpen])
 
-  useEffect(() => {
-    setIsMobileMenuOpen(false)
-  }, [location.pathname])
+  // Close the mobile menu whenever the route changes (render-adjust pattern).
+  const [prevPathname, setPrevPathname] = useState(location.pathname)
+  if (location.pathname !== prevPathname) {
+    setPrevPathname(location.pathname)
+    if (isMobileMenuOpen) setIsMobileMenuOpen(false)
+  }
 
   const isActive = (path: string) => location.pathname === path
 

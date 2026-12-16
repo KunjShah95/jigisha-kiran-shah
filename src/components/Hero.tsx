@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import { ArrowRight, BadgeCheck, MessageCircle, Phone, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { whatsappUrl } from '../lib/contact'
@@ -37,11 +37,27 @@ function officeStatus(): { open: boolean; text: string } {
   return { open: false, text: `Closed now · opens ${names[next]} at 9 AM` }
 }
 
+type OfficeStatus = ReturnType<typeof officeStatus>
+
+// Cached per hour so useSyncExternalStore's snapshot keeps a stable identity
+// between renders (a fresh object every call would loop).
+let statusCache: { key: string; value: OfficeStatus } | null = null
+function officeStatusSnapshot(): OfficeStatus {
+  const now = new Date()
+  const key = `${now.toDateString()}-${now.getHours()}`
+  if (!statusCache || statusCache.key !== key) statusCache = { key, value: officeStatus() }
+  return statusCache.value
+}
+const emptySubscribe = () => () => {}
+
 export default function Hero() {
-  const [status, setStatus] = useState<{ open: boolean; text: string } | null>(null)
-  useEffect(() => {
-    setStatus(officeStatus())
-  }, [])
+  // Client-only value (office hours right now): null on the server/prerender,
+  // real status after hydration — no effect, no hydration mismatch.
+  const status = useSyncExternalStore<OfficeStatus | null>(
+    emptySubscribe,
+    officeStatusSnapshot,
+    () => null,
+  )
 
   return (
     <section className="relative isolate overflow-hidden bg-paper pt-24 lg:pt-28">

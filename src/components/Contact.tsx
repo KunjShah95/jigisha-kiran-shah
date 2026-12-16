@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { Phone, MessageCircle, Mail, MapPin, Send, ChevronDown, Download } from 'lucide-react';
-import { Field, SelectField, INCOME_OPTIONS, INTEREST_OPTIONS, inputClass, optionLabel, leadMessage, NextSteps, TIME_OPTIONS } from './lead-fields';
+import { Field, SelectField, NextSteps } from './lead-fields';
+import { INCOME_OPTIONS, INTEREST_OPTIONS, inputClass, optionLabel, leadMessage, TIME_OPTIONS } from '../lib/lead-fields';
 import { whatsappUrl, emailUrl } from '../lib/contact';
 import { trackEvent } from '../lib/analytics';
 import { useSpotlight } from '../hooks/useSpotlight';
@@ -26,10 +27,13 @@ const Contact = () => {
   const onMove = useSpotlight();
 
   // Objective picker links here as /contact?objective=review — preselect it.
-  // Applied after hydration so the prerendered markup still matches.
+  // Applied after hydration so the prerendered markup still matches (a
+  // render-time initializer would mismatch the prerendered select value
+  // on a cold load with ?objective= in the URL).
   useEffect(() => {
     const objective = searchParams.get('objective');
     if (objective && SUBJECT_OPTIONS.some((o) => o.value === objective)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration-safe URL preselect, see above
       setFormData((f) => ({ ...f, subject: objective }));
     }
   }, [searchParams]);

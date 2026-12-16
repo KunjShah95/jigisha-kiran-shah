@@ -5,7 +5,8 @@ import { useSEO } from '../hooks/useSEO';
 import { faqJsonLd, PHONE_DISPLAY, SITE_URL } from '../lib/seo';
 import { whatsappUrl } from '../lib/contact';
 import { trackEvent } from '../lib/analytics';
-import { Field, inputClass } from '../components/lead-fields';
+import { Field } from '../components/lead-fields';
+import { inputClass } from '../lib/lead-fields';
 
 /**
  * Family Policy Card — a one-page summary of every LIC policy a family holds.

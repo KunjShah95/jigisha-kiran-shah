@@ -72,7 +72,7 @@ export function render(url: string): Promise<{ html: string; head: PageHead | nu
         // not fit in the remaining space, so the unused zero-filled tail goes
         // out as NUL bytes. NUL is never valid in HTML: strip it. Fixed upstream
         // in React 19; check-seo fails the build if any page still has one.
-        const html = Buffer.concat(chunks).toString('utf8').replace(/\u0000/g, '')
+        const html = Buffer.concat(chunks).toString('utf8').split('\u0000').join('')
         resolve({ html, head: ssrHead.current })
         cb()
       },

@@ -18,7 +18,7 @@ import {
 } from '../lib/protection';
 import { whatsappUrl } from '../lib/contact';
 import { trackEvent } from '../lib/analytics';
-import { inputClass } from '../components/lead-fields';
+import { inputClass } from '../lib/lead-fields';
 import CountUp from '../components/CountUp';
 
 const LAKH = 100_000;
@@ -219,6 +219,7 @@ export default function ProtectionCheckPage() {
       // storage blocked
     }
     const next = q === 'gu' || q === 'en' ? q : saved === 'gu' ? 'gu' : null;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- language from URL/localStorage must apply after hydration (prerendered markup is English)
     if (next) setLang(next);
   }, [searchParams]);
 

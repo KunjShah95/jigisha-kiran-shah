@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 
@@ -39,8 +39,11 @@ export function InfiniteMovingCards({
   // The second group exists only to make the loop seamless. Rendering it after
   // hydration keeps the prerendered HTML (what search and AI crawlers read) to
   // one copy of each quote, while the live page still gets the infinite scroll.
-  const [showDuplicate, setShowDuplicate] = useState(false)
-  useEffect(() => setShowDuplicate(true), [])
+  const showDuplicate = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
 
   const style = { '--marquee-duration': `${durationSec}s` } as CSSProperties
 

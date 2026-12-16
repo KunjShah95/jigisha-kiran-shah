@@ -16,3 +16,21 @@ export const cldUrl = (publicId: string, width: number): string => {
 
 export const cldSrcSet = (publicId: string): string =>
   [400, 800, 1200].map((w) => `${cldUrl(publicId, w)} ${w}w`).join(', ');
+
+export interface CloudinaryUploadResult {
+  event?: string;
+  info?: { public_id: string; original_filename?: string; [key: string]: unknown };
+}
+
+interface CloudinaryWidgetApi {
+  createUploadWidget: (
+    options: Record<string, unknown>,
+    callback: (error: unknown, result: CloudinaryUploadResult) => void,
+  ) => { open: () => void };
+}
+
+/** The upload-widget script attaches `window.cloudinary` once loaded. */
+export const getCloudinaryWidget = (): CloudinaryWidgetApi | undefined =>
+  typeof window === 'undefined'
+    ? undefined
+    : (window as unknown as { cloudinary?: CloudinaryWidgetApi }).cloudinary;

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Phone, ShieldCheck } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
-import { breadcrumbJsonLd, faqJsonLd, SITE_URL } from '../lib/seo';
+import { faqJsonLd, SITE_URL } from '../lib/seo';
 
 const FAQs = [
   { q: 'મારા પરિવાર માટે કેટલો ટર્મ ઇન્શ્યોરન્સ કવર યોગ્ય છે?', a: 'દરેક પરિવાર માટે એક સરખી રકમ યોગ્ય નથી. તમારી આવક, ઘરખર્ચ, આશ્રિત સભ્યો, બાકી લોન, આવક કેટલાં વર્ષ સુધી જરૂરી રહેશે અને હાલનું જીવન વીમા કવર સાથે જોઈને અંદાજ બનાવવો જોઈએ. કોઈ પણ યોજના લેતા પહેલાં વ્યક્તિગત જરૂરિયાત અને LICની પોલિસી શરતો તપાસો.' },

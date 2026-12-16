@@ -10,20 +10,17 @@ export function useAnimatedNumber(target: number, duration = 350): number {
   const currentRef = useRef(target)
   const rafRef = useRef<number>(0)
 
+  const reducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
   useEffect(() => {
-    const from = currentRef.current
-    if (from === target) {
-      setDisplay(target)
-      return
-    }
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (reducedMotion) {
       currentRef.current = target
-      setDisplay(target)
       return
     }
+    const from = currentRef.current
+    if (from === target) return
     const start = performance.now()
     const tick = (now: number) => {
       const t = Math.min((now - start) / duration, 1)
@@ -35,7 +32,9 @@ export function useAnimatedNumber(target: number, duration = 350): number {
     }
     rafRef.current = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafRef.current)
-  }, [target, duration])
+  }, [target, duration, reducedMotion])
 
-  return display
+  // Reduced-motion users get the target immediately, computed at render
+  // time instead of via a state sync in the effect above.
+  return reducedMotion ? target : display
 }

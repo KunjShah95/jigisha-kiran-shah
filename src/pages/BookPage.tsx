@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { MessageCircle, Mail, Phone, Video, MapPin, Check, ShieldCheck } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { Field, SelectField, INTEREST_OPTIONS, inputClass, optionLabel, leadMessage, ConsentNote, TIME_OPTIONS } from '../components/lead-fields';
+import { Field, SelectField, ConsentNote } from '../components/lead-fields';
+import { INTEREST_OPTIONS, inputClass, optionLabel, leadMessage, TIME_OPTIONS } from '../lib/lead-fields';
 import { whatsappUrl, emailUrl } from '../lib/contact';
 import { trackEvent } from '../lib/analytics';
 import ConsultationTerms from '../components/ConsultationTerms';
@@ -36,11 +37,17 @@ const AGENDA = [
 ];
 
 function WhatsAppBookingForm({ objective, from }: { objective: string; from: string }) {
-  const [d, setD] = useState({ name: '', topic: '', day: 'any', time: '', mode: 'phone' });
+  const [d, setD] = useState({ name: '', topic: objective, day: 'any', time: '', mode: 'phone' });
   const [sent, setSent] = useState(false);
   const startedRef = useRef(false);
 
-  useEffect(() => setD((s) => ({ ...s, topic: objective || s.topic })), [objective]);
+  // Objective deep-link (?objective=…) preselects the topic, including when
+  // it changes while this form is already mounted (render-adjust pattern).
+  const [prevObjective, setPrevObjective] = useState(objective);
+  if (objective !== prevObjective) {
+    setPrevObjective(objective);
+    if (objective) setD((s) => ({ ...s, topic: objective }));
+  }
 
   const change = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     if (!startedRef.current) {
@@ -70,7 +77,7 @@ function WhatsAppBookingForm({ objective, from }: { objective: string; from: str
     trackEvent('contact_whatsapp', { cta: 'book-form' });
     const url = whatsappUrl(message);
     // Popup blockers (some in-app browsers) return null: navigate instead.
-    if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
+    if (!window.open(url, '_blank', 'noopener')) window.location.assign(url);
     setSent(true);
   };
 

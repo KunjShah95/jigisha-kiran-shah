@@ -4,7 +4,7 @@ import { useSEO } from '../hooks/useSEO';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useSpotlight } from '../hooks/useSpotlight';
 import { GALLERY, type GalleryItem } from '../data/gallery';
-import { cldUrl, cldSrcSet, hasCloudinary, cloudName } from '../lib/cloudinary';
+import { cldUrl, cldSrcSet, hasCloudinary, cloudName, getCloudinaryWidget } from '../lib/cloudinary';
 
 const uploadPreset = (): string | undefined =>
   (import.meta as { env?: Record<string, string> }).env?.VITE_CLOUDINARY_UPLOAD_PRESET;
@@ -84,7 +84,7 @@ export default function GalleryPage() {
     }
     const loadScript = () =>
       new Promise<void>((resolve, reject) => {
-        if ((window as any).cloudinary) return resolve();
+        if (getCloudinaryWidget()) return resolve();
         const s = document.createElement('script');
         s.src = 'https://upload-widget.cloudinary.com/global/all.js';
         s.async = true;
@@ -95,14 +95,19 @@ export default function GalleryPage() {
 
     loadScript()
       .then(() => {
-        const widget = (window as any).cloudinary!.createUploadWidget(
+        const widgetApi = getCloudinaryWidget();
+        if (!widgetApi) {
+          setError('Could not load Cloudinary upload widget.');
+          return;
+        }
+        const widget = widgetApi.createUploadWidget(
           { cloudName: cloud, uploadPreset: preset, multiple: false, sources: ['local', 'url', 'camera'] },
-          (err: unknown, result: any) => {
+          (err: unknown, result) => {
             if (err) {
               setError('Upload failed. Check your upload preset.');
               return;
             }
-            if (result?.event === 'success') {
+            if (result?.event === 'success' && result.info) {
               const info = result.info;
               const newItem: GalleryItem = {
                 id: info.public_id,

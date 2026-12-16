@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, ArrowRight } from 'lucide-react';
-import { Field, SelectField, INCOME_OPTIONS, INTEREST_OPTIONS, inputClass, optionLabel, leadMessage, NextSteps } from './lead-fields';
+import { Field, SelectField, NextSteps } from './lead-fields';
+import { INCOME_OPTIONS, INTEREST_OPTIONS, inputClass, optionLabel, leadMessage } from '../lib/lead-fields';
 import { whatsappUrl } from '../lib/contact';
 import { trackEvent } from '../lib/analytics';
 

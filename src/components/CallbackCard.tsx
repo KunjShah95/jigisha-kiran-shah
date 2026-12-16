@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, MessageCircle, Mail, Loader2 } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
-import { CONSULTATION_TERMS_SHORT } from './ConsultationTerms';
+import { CONSULTATION_TERMS_SHORT } from '../lib/consultation-terms';
 import { firstTouchSummary } from '../lib/attribution';
 import { whatsappUrl, emailUrl, objectiveWhatsAppText, objectiveShortLabel } from '../lib/contact';
 import { PHONE_DISPLAY } from '../lib/seo';

@@ -132,6 +132,9 @@ function setLink(rel: string, href: string) {
 }
 
 export function useSEO(props: SEOProps) {
+  // SSR-only head capture for the prerenderer (effects never run on the
+  // server, so this is the one place a ref write during render is correct).
+  // eslint-disable-next-line react-hooks/immutability -- SSR head capture, see above
   if (typeof window === 'undefined') ssrHead.current = buildHead(props);
 
   const { title, description, ogTitle, ogDescription, ogImage, path, keywords, breadcrumbLabel, noindex } = props;

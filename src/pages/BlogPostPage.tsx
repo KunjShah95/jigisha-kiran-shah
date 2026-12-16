@@ -53,6 +53,7 @@ export default function BlogPostPage() {
       : [],
   });
   useScrollReveal();
+  const [copied, setCopied] = useState(false);
 
   if (!post) {
     return (
@@ -67,7 +68,6 @@ export default function BlogPostPage() {
   }
 
   const others = POSTS.filter((p) => p.slug !== post.slug);
-  const [copied, setCopied] = useState(false);
   const pageUrl = post ? `${SITE_URL}/blog/${post.slug}` : SITE_URL;
   const shareText = post ? `${post.title} — by Jigisha Kiran Shah` : '';
   const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
