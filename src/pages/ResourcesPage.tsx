@@ -3,7 +3,8 @@ import { FileText, ExternalLink, Download, ArrowRight } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useSEO } from '../hooks/useSEO';
 import { useSpotlight } from '../hooks/useSpotlight';
-import { faqJsonLd } from '../lib/seo';
+import { SITE_URL, faqJsonLd } from '../lib/seo';
+import ShareButtons from '../components/ShareButtons';
 
 const IMPORTANT_LINKS: { label: string; href: string; note: string }[] = [
   { label: 'LIC of India — official website', href: 'https://licindia.in/', note: 'Plan brochures, premium payment, branch locator' },
@@ -78,6 +79,12 @@ export default function ResourcesPage() {
           It covers premium payment, nomination, revival, claims, and grievances — and she has personally guided
           1,000+ claims to settlement, so she can also handle any of these with you directly; just call or WhatsApp.
         </p>
+        <div className="-mt-4 mb-6">
+          <ShareButtons
+            url={`${SITE_URL}/resources`}
+            text="LIC premium payment, policy status, nominee change, revival and claim forms in one place:"
+          />
+        </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
           <div>

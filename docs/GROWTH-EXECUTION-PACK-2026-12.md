@@ -2,6 +2,12 @@
 
 **Goal:** more qualified enquiries (call / WhatsApp / booked consultation), not traffic for its own sake.
 
+> **Correction (later on 15 Dec, live Maps lookup in `GBP-FIX-PACKET-2026-12-15.md`):** the Google
+> profile's website field is **already correct** (bare domain). The real GBP errors are hours
+> (shows 9–9 + Sunday 9–2; should be Mon–Sat 9–6, Sunday closed), PIN 380057 (should be 380058),
+> JustDial/IDBF still showing the old Maninagar address, and missing services/photos/description.
+> §A1's UTM-tagged website URL is optional, for measurement only.
+
 This pack turns the existing strategy docs (`GROWTH-PLAYBOOK.md`, `BACKLINK-PLAN-2026-12.md`,
 `DISTRIBUTION-PLAYBOOK.md`, `PRODUCT-INTELLIGENCE-REPORT.md`) into copy-paste steps. Everything that
 needs Jigisha's logins is written as exact field values and ready-to-send text. Nothing here needs a

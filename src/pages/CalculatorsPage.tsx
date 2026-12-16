@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calculator as CalcIcon, ArrowRight, PiggyBank, GraduationCap } from 'lucide-react';
+import { PiggyBank, GraduationCap } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
 import { useSEO } from '../hooks/useSEO';
-import { faqJsonLd } from '../lib/seo';
+import { SITE_URL, faqJsonLd } from '../lib/seo';
+import ShareButtons from '../components/ShareButtons';
 
 type Tab = 'retirement' | 'education';
 
@@ -219,6 +220,11 @@ export default function CalculatorsPage() {
             </Link>.
           </p>
         </div>
+
+        <ShareButtons
+          url={`${SITE_URL}/calculators`}
+          text="Free LIC pension & child-education calculators (and a term-cover check) — Jigisha Kiran Shah, Ahmedabad:"
+        />
 
         <div className="mt-12 max-w-3xl">
           <h2 className="text-2xl font-display font-bold text-midnight mb-6">

@@ -6,6 +6,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useSEO } from '../hooks/useSEO';
 import { SITE_URL, faqJsonLd } from '../lib/seo';
 import { whatsappUrl } from '../lib/contact';
+import ShareButtons from '../components/ShareButtons';
 
 /**
  * Plain-English glossary. The copy is written to be quotable: each definition
@@ -73,6 +74,12 @@ export default function GlossaryPage() {
         <p className="text-xs text-gray-500 font-light mb-8">
           {GLOSSARY_TERMS.length} terms · Updated November 2026 · Conditions depend on your policy document and current LIC rules; official sources are linked below.
         </p>
+        <div className="-mt-4 mb-6">
+          <ShareButtons
+            url={`${SITE_URL}/glossary`}
+            text="LIC terms in plain English — sum assured, nominee, revival, surrender value explained in one line each:"
+          />
+        </div>
 
         <div className="spotlight-card bg-white rounded-2xl border border-border shadow-sm p-4 sm:p-5 mb-8">
           <label htmlFor="glossary-search" className="sr-only">Search insurance terms</label>

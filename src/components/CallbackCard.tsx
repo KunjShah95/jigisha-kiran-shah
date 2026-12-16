@@ -105,6 +105,19 @@ export default function CallbackCard({
             <Mail className="w-5 h-5" aria-hidden="true" /> Email instead
           </a>
         </div>
+        <p className="text-sm text-gray-600 mt-4">
+          A spouse or parent should hear this too?{' '}
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent('LIC advisor in Ahmedabad who explains plans in plain words — first consultation free, no obligation: https://www.jigishakiranshah.in/contact')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="callback-sent-share"
+            className="font-semibold text-gold-dark underline underline-offset-2 hover:text-gold"
+          >
+            Forward her contact page to them
+          </a>
+          .
+        </p>
       </div>
     );
   }
