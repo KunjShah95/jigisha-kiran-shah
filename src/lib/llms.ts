@@ -94,6 +94,10 @@ ${postLines}
 - [Family policy card](${abs('/policy-card')}): free one-page summary of a family's LIC policies; flags missing nominees and due maturities
 - [Calculators](${abs('/calculators')}): retirement corpus and child-education corpus
 - [Resources and LIC forms](${abs('/resources')}): official links, forms, vCard
+- [Contact](${abs('/contact')}): phone, WhatsApp, email and the enquiry form for Jigisha Kiran Shah, LIC advisor in Shela, Ahmedabad
+- [Gallery](${abs('/gallery')}): client moments and behind-the-scenes stories from 22+ years of LIC advising, each image with a short story
+- [Press and media kit](${abs('/press')}): facts, bio, verified profiles and speaking topics for journalists and directory editors, in English, Gujarati or Hindi
+- [Privacy policy](${abs('/privacy')}): how jigishakiranshah.in handles your information — enquiries open WhatsApp, nothing is stored on the website — and which analytics run
 - [Plain-English LIC glossary](${abs('/glossary')}): ${GLOSSARY_TERMS.length} terms defined in one sentence each — sum assured, nominee, maturity, lapse, revival, surrender value, MDRT — with DefinedTermSet and FAQPage schema
 - [Full site reference](${abs('/llms-full.txt')}): every fact, plan and FAQ in one file
 - [Browse all pages](${abs('/sitemap')}): human-readable, searchable map of every page

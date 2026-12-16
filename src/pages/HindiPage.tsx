@@ -59,6 +59,7 @@ export default function HindiPage() {
         url: `${SITE_URL}/hi`,
         name: 'अहमदाबाद में टर्म इंश्योरेंस — हिंदी में LIC सलाह',
         inLanguage: 'hi-IN',
+        author: { '@id': `${SITE_URL}/#person` },
         about: { '@id': `${SITE_URL}/#person` },
         isPartOf: { '@id': `${SITE_URL}/#website` },
       },

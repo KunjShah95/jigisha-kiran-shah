@@ -16,6 +16,7 @@ import { POSTS } from './data/posts'
 import { GUIDES } from './data/guides'
 import { SERVICE_PAGES } from './data/servicePages'
 import { buildLlmsTxt, buildLlmsFullTxt } from './lib/llms'
+import { STATIC_ROUTES, AREA_UPDATED, serviceUpdated } from './lib/pageDates'
 
 export { buildLlmsTxt, buildLlmsFullTxt }
 // Article data for the RSS feed written by scripts/prerender.mjs.
@@ -28,37 +29,17 @@ export interface RouteInfo {
   priority: number
 }
 
+// Static routes + dates live in lib/pageDates — the same dates stamp
+// JSON-LD dateModified and the visible "Updated" line, so sitemap,
+// schema and page never disagree (Ahrefs freshness, 16 Dec 2026).
 export const ROUTES: RouteInfo[] = [
-  // `updated` = last date that page's content changed (git last-touch on its
-  // page file), never the build date. Ahrefs AI "Freshness signals" flagged
-  // the 12 hub routes that previously had no lastmod at all (16 Dec 2026).
-  { path: '/', updated: '2026-12-15', priority: 1.0 },
-  { path: '/gu', updated: '2026-11-09', priority: 0.9 },
-  { path: '/hi', updated: '2026-11-09', priority: 0.9 },
-  { path: '/services', updated: '2026-12-15', priority: 0.9 },
-  { path: '/contact', updated: '2026-11-04', priority: 0.9 },
-  { path: '/book', updated: '2026-12-16', priority: 0.9 },
-  { path: '/protection-check', updated: '2026-12-16', priority: 0.9 },
-  { path: '/about', updated: '2026-11-08', priority: 0.8 },
-  { path: '/reviews', updated: '2026-12-15', priority: 0.7 },
-  { path: '/areas', updated: '2026-12-15', priority: 0.8 },
-  { path: '/guides', updated: '2026-12-16', priority: 0.8 },
-  { path: '/resources', updated: '2026-12-16', priority: 0.7 },
-  { path: '/calculators', updated: '2026-12-16', priority: 0.7 },
-  { path: '/policy-card', updated: '2026-11-09', priority: 0.8 },
-  { path: '/blog', updated: '2026-12-15', priority: 0.7 },
-  { path: '/glossary', updated: '2026-11-22', priority: 0.7 },
-  { path: '/gallery', updated: '2026-12-16', priority: 0.5 },
-  { path: '/sitemap', updated: '2026-12-15', priority: 0.6 },
-  { path: '/press', updated: '2026-12-15', priority: 0.6 },
-  { path: '/privacy', updated: '2026-11-09', priority: 0.3 },
+  ...STATIC_ROUTES,
   ...SERVICE_PAGES.map((s) => ({
     path: `/services/${s.slug}`,
-    // Share row added 15 Dec sitewide; calculator FAQs added 16 Dec on these four.
-    updated: ['retirement', 'child-education', 'wealth-creation', 'money-back'].includes(s.slug) ? '2026-12-16' : (s.updated ?? '2026-12-15'),
+    updated: serviceUpdated(s.slug, s.updated),
     priority: 0.9,
   })),
-  ...AREAS.map((a) => ({ path: `/areas/${a.slug}`, updated: '2026-12-16', priority: 0.8 })),
+  ...AREAS.map((a) => ({ path: `/areas/${a.slug}`, updated: AREA_UPDATED, priority: 0.8 })),
   ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, updated: g.updated, priority: 0.8 })),
   ...POSTS.map((p) => ({ path: `/blog/${p.slug}`, updated: p.updated, priority: 0.7 })),
 ]

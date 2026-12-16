@@ -4,6 +4,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useSpotlight } from '../hooks/useSpotlight';
 import { useSEO } from '../hooks/useSEO';
 import { SITE_URL, PHONE_DISPLAY, ADDRESS, REVIEW_URL } from '../lib/seo';
+import { AREA_UPDATED, formatPageDate } from '../lib/pageDates';
 import { AREAS, getArea } from '../data/areas';
 import { whatsappUrl } from '../lib/contact';
 import CallbackCard from '../components/CallbackCard';
@@ -60,6 +61,7 @@ export default function AreaPage() {
             serviceType: `LIC agent and life insurance advisory in ${area.name}`,
             url: `${SITE_URL}/areas/${area.slug}`,
             description: area.intro,
+            dateModified: AREA_UPDATED,
             author: { '@id': `${SITE_URL}/#person` },
             provider: { '@id': `${SITE_URL}/#business` },
             areaServed: { '@type': 'Place', name: `${area.name}, Ahmedabad` },
@@ -105,6 +107,7 @@ export default function AreaPage() {
           </h1>
           <p className="text-sm text-gray-500 mb-4">
             By <Link rel="author" to="/about" className="font-semibold text-gold-dark underline underline-offset-2">Jigisha Kiran Shah</Link>, LIC advisor since 2004
+            {' · '}Updated <time dateTime={AREA_UPDATED}>{formatPageDate(AREA_UPDATED)}</time>
           </p>
           <p className="prose-justify text-base lg:text-lg text-gray-600 leading-relaxed font-light">
             {area.intro}

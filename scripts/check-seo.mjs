@@ -24,6 +24,14 @@ const warn = (m) => warnings.push(m);
 const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (locs.length === 0) fail('sitemap.xml has no <loc> entries');
+const lastmodByPath = new Map(
+  [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, block]) => {
+    const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    const lm = block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    const p = loc ? new URL(loc).pathname.replace(/\/$/, '') || '/' : null;
+    return [p, lm];
+  }),
+);
 
 const fileFor = (pathname) =>
   pathname === '/' ? join(DIST, 'index.html') : join(DIST, pathname.slice(1), 'index.html');
@@ -102,6 +110,43 @@ for (const loc of locs) {
     if (!/rel="author"/.test(html)) fail(`${clean}: byline does not link to the author page`);
   }
   if (clean === '/about' && !html.includes('"@type":"ProfilePage"')) fail('/about: missing ProfilePage schema');
+
+  // Every indexable page carries structured data — it is how answer engines
+  // attribute facts to the business and the person behind it.
+  if (!/<script type="application\/ld\+json"/.test(html)) fail(`${clean}: no JSON-LD structured data`);
+
+  // Internal links must use clean canonical URLs. Query variants
+  // (/contact?objective=…, /protection-check?lang=gu) canonicalize to the
+  // clean page and read as non-indexable duplicates in audits; pass such
+  // state through the router instead of the URL.
+  const queryLinks = [...html.matchAll(/href="(\/[^"#]*\?[^"]*)"/g)].map((m) => m[1]);
+  if (queryLinks.length) fail(`${clean}: internal query-variant links (${queryLinks.slice(0, 3).join(', ')})`);
+
+  // Advice pages name their author in schema and in a visible byline, so the
+  // guidance is attributable — and citable — not anonymous marketing copy.
+  if (/^\/(services|areas)\/[^/]+$/.test(clean)) {
+    if (!html.includes(`"author":{"@id":"${SITE}/#person"}`)) fail(`${clean}: missing schema author (#person)`);
+    if (!/rel="author"/.test(html)) fail(`${clean}: missing visible author byline`);
+  }
+
+  // Freshness: sitemap lastmod, JSON-LD dateModified and (on advice pages)
+  // the visible <time> date must all exist and agree — audits flag pages
+  // where they drift or are missing (Ahrefs AI, 16 Dec 2026). All three
+  // read from lib/pageDates, so this holds them to that single source.
+  const lastmod = lastmodByPath.get(clean);
+  if (!lastmod) fail(`${clean}: sitemap entry has no <lastmod>`);
+  const schemaModified = html.match(/"dateModified":"([^"]+)"/)?.[1];
+  if (!schemaModified) fail(`${clean}: no dateModified in JSON-LD`);
+  else if (
+    lastmod &&
+    /^\/(services|areas|guides|blog)\/[^/]+$/.test(clean) &&
+    schemaModified.slice(0, 10) !== lastmod.slice(0, 10)
+  ) {
+    fail(`${clean}: schema dateModified ${schemaModified} disagrees with sitemap lastmod ${lastmod}`);
+  }
+  if (/^\/(services|areas|guides|blog)\/[^/]+$/.test(clean) && !/<time\s+datetime="[^"]+"/i.test(html)) {
+    fail(`${clean}: advice page has no visible <time> date`);
+  }
 }
 
 // llms.txt must describe the whole site, not a subset. Service pages are
@@ -115,6 +160,11 @@ else {
   const expected = [...seenPaths].filter((p) => /\/(areas|guides|blog|services)\/[^/]+$/.test(p));
   for (const p of expected) {
     if (!llms.includes(`${SITE}${p}`)) fail(`llms.txt does not list ${p}`);
+  }
+  // The summary file is the map AI engines read first — hold it to the same
+  // completeness bar as llms-full.txt: every sitemap URL, no exceptions.
+  for (const p of seenPaths) {
+    if (!llms.includes(`${SITE}${p === '/' ? '/' : p}`)) fail(`llms.txt does not list ${p}`);
   }
   if (/\\uFFFD/.test(llms) || llms.includes('\uFFFD')) fail('llms.txt contains a replacement character (encoding damage)');
   if (/\\u[0-9a-fA-F]{4}/.test(llms)) fail('llms.txt contains a literal escape sequence');

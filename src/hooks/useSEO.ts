@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { SITE_URL, OG_IMAGE, breadcrumbJsonLd } from '../lib/seo';
+import { PAGE_UPDATED } from '../lib/pageDates';
 import { isProductionHost } from '../lib/env';
 
 interface SEOProps {
@@ -15,6 +16,12 @@ interface SEOProps {
   noindex?: boolean;
   htmlLang?: string;
   alternateLanguages?: Record<string, string>;
+  /**
+   * Content-change date (ISO). Static routes fall back to PAGE_UPDATED when
+   * omitted; detail pages (guides, services…) pass their own or stamp their
+   * primary schema block directly — buildHead never adds a second date.
+   */
+  updated?: string;
 }
 
 export interface PageHead {
@@ -29,6 +36,7 @@ export interface PageHead {
   jsonLd: Record<string, unknown>[];
   htmlLang: string;
   alternateLanguages: Array<{ hreflang: string; href: string }>;
+  updated?: string;
 }
 
 /** Trim a meta description at a sentence (or word) boundary, ~160 characters. */
@@ -59,6 +67,7 @@ export function buildHead({
   noindex = false,
   htmlLang = 'en-IN',
   alternateLanguages = {},
+  updated,
 }: SEOProps): PageHead {
   // Append the brand only when it fits. A 90-character title gets truncated by
   // Google, and the truncated part is always the brand — so on long
@@ -72,6 +81,31 @@ export function buildHead({
   const blocks: Record<string, unknown>[] = [];
   if (breadcrumbLabel) blocks.push(breadcrumbJsonLd(path, breadcrumbLabel));
   blocks.push(...jsonLd);
+  // Freshness stamp: every indexable page declares when its content last
+  // changed, from the same lib/pageDates source as sitemap lastmod. Pages
+  // whose own schema already carries dateModified (guides, blog, services,
+  // areas) are left alone; a page with its own WebPage block gets the date
+  // stamped onto a copy of it; every other page gets a WebPage block.
+  const canonical = `${SITE_URL}${path}`;
+  const pageUpdated = updated ?? PAGE_UPDATED[path];
+  if (pageUpdated && !noindex && !jsonLd.some((b) => 'dateModified' in b)) {
+    const wi = blocks.findIndex((b) => b['@type'] === 'WebPage');
+    if (wi >= 0) {
+      blocks[wi] = { ...blocks[wi], dateModified: pageUpdated };
+    } else {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: fullTitle,
+        inLanguage: htmlLang,
+        dateModified: pageUpdated,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#person` },
+      });
+    }
+  }
   return {
     title: fullTitle,
     // Google shows roughly 155–160 characters. Trim at a word boundary rather
@@ -80,7 +114,8 @@ export function buildHead({
     ogTitle: ogTitle || fullTitle,
     ogDescription: ogDescription || description,
     ogImage,
-    canonical: `${SITE_URL}${path}`,
+    canonical,
+    updated: pageUpdated,
     keywords,
     noindex,
     jsonLd: blocks,
@@ -137,7 +172,7 @@ export function useSEO(props: SEOProps) {
   // eslint-disable-next-line react-hooks/immutability -- SSR head capture, see above
   if (typeof window === 'undefined') ssrHead.current = buildHead(props);
 
-  const { title, description, ogTitle, ogDescription, ogImage, path, keywords, breadcrumbLabel, noindex } = props;
+  const { title, description, ogTitle, ogDescription, ogImage, path, keywords, breadcrumbLabel, noindex, updated } = props;
 
   // `alternateLanguages` is rebuilt from an inline object on every render, so its
   // identity changes constantly. Compare its serialised value instead — otherwise
@@ -203,5 +238,5 @@ export function useSEO(props: SEOProps) {
       document.querySelectorAll('script[data-page-jsonld]').forEach((n) => n.remove());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [title, description, ogTitle, ogDescription, ogImage, path, keywords, breadcrumbLabel, noindex, props.htmlLang, alternateLanguagesKey]);
+  }, [title, description, ogTitle, ogDescription, ogImage, path, keywords, breadcrumbLabel, noindex, updated, props.htmlLang, alternateLanguagesKey]);
 }

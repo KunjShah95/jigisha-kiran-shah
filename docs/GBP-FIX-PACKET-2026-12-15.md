@@ -41,14 +41,15 @@ Sign in at business.google.com → the Shela profile → **Info** (or "Edit prof
    "Insurance consultant". Never "Insurance broker" (she is a LIC agent, not a broker).
 6. **Description — paste this** (Profile → Description; replaces any old text):
 
-   > Jigisha Kiran Shah is a senior LIC advisor based in Shela, Ahmedabad, practising since 2004. She is a two-time MDRT achiever (2023 and 2024), an LIC Club member, and has served more than 2,700 families with a 5.0-star Google rating. The practice is life-insurance-only: term cover (Tech Term, Jeevan Amar), retirement and pension (Jeevan Akshay VII, Jeevan Umang), child education (Jeevan Tarun), endowment and money-back, health and cancer cover, and corporate / HUF / MWP policies. She also reviews existing LIC policies, helps revive lapsed policies, and supports families through claims — including policies sold by another agent. First consultation is free, by phone, WhatsApp, video or at the Shela office, Monday to Saturday, 9 AM to 6 PM.
+   > Jigisha Kiran Shah is a senior LIC advisor based in Shela, Ahmedabad, practising since 2004. She is a two-time MDRT achiever (2023 and 2024), an LIC Club member, and has served more than 2,700 families with a 5.0-star Google rating. The practice is life-insurance-only: term cover (Tech Term, Jeevan Amar), retirement and pension (Jeevan Akshay VII, Jeevan Umang), child education (Jeevan Tarun), endowment and money-back, health and cancer cover, and corporate / HUF / MWP policies. She also reviews existing LIC policies, helps revive lapsed policies, and supports families through claims — including policies sold by another agent. First consultation is free, by phone, WhatsApp, video or at the Shela office, Monday to Saturday, 9 AM to 6 PM. ગુજરાતીમાં પણ સલાહ ઉપલબ્ધ છે.
 
-7. **Services — add/edit these** (Business Profile → Services; name + one-line description each
-   is enough): Term life insurance · Retirement and pension plans · Child education plans ·
-   Endowment and savings plans · Money-back plans · Health and cancer cover ·
+7. **Services — add/edit these** (Business Profile → Services; paste-ready name + description
+   for each is in **Appendix A** below): Term insurance · Retirement and pension plans ·
+   Child education plans · Endowment and savings plans · Money-back plans · Health insurance ·
    Corporate, HUF and MWP insurance · Keyman insurance · Business insurance (GIDC Vatva) ·
    Policy review and claims help · Lapsed LIC policy revival · Nominee change ·
    LIC policy loan · LIC policy surrender guidance · NRI LIC services.
+   Leave the price field blank on all of them (premiums are LIC-set and plan-specific).
 8. **Attributes/languages (tick only what is true):** Languages — English, Hindi, Gujarati.
    Online appointments / WhatsApp consultations — Yes, if asked.
 9. **Photos (15 min, worth it):** office exterior (Orchid Legacy entrance/signage), office desk,
@@ -115,6 +116,72 @@ mention — no copy-paste boilerplate). Unanswered reviews quietly signal an ina
    (the profile is already cited by Google AI Overview — keep its facts identical).
 4. Recheck in Search Console → Generative AI report / Insights for "lic agent ahmedabad" and
    "term insurance calculator" impression share; re-run the treg batch (~$0.02) in 4 weeks.
+
+## Search-terms insight (owner's GBP insights, 16 Dec 2026)
+
+Words that surfaced this profile on Google — generic demand, not just brand:
+
+| Cluster | Terms (count, period as reported) | Response in this packet |
+|---|---|---|
+| Health insurance | health insurance 51 · best health insurance <15 · health insurance plans <15 | Service #6 renamed to the exact term **“Health insurance”** |
+| Generic insurance | insurance 43 · life insurance 39 · life ins <15 · life insurance policy <15 · life insurance advisor <15 | Primary category “Life insurance agency” already matches; services #1–2 renamed to exact terms (**Term insurance**) |
+| Gujarati | જીવન વીમા 20 | Gujarati line added to the description paste + Post 5 in Gujarati → /gu |
+| Brand variants | jigisha 20 · jigisha kiran shah <15 · jigisha shah <15 · jigishaben <15 | Nothing to add — name field already correct |
+| Retirement/term | retirement <15 · term insurance <15 · jeevan utsav <15 | Services #1–2 names now carry both exact phrases |
+| Address intent | orchid legacy, ahmedabad, gujarat <15 · orchid agency <15 · viramgam to bopal life insurance <15 | Address completeness (Step 1.2) + Bopal area page; nothing else needed |
+| Wrong-name spillover | insurance agent kirti shah · jigisha thakor · jitesh gadiya insurance agent · kiran shah finance · utsav pandya (each <15) | **Ignore deliberately.** Similar-name searches land here by proximity/category. Never add other people's names to the profile — name-stuffing is a suspension risk. The spillover costs nothing and occasionally converts. |
+
+## Re-verification — 16 Dec 2026
+
+Fresh Google Maps reviews pull (place `ChIJRUiWe8SbXjkRm2ZbzN8ohAI`, 16 Dec 2026):
+listing alive, latest reviews dated 8–9 Nov 2026, owner replied the same day to at
+least one. **No new review since 9 Nov (~5 weeks).** The two dashboard wrongs from
+15 Dec (hours 9–9/Sunday open; PIN 380057) are assumed still live until the owner
+changes them in Step 1 — they are visible on the public listing today by the same
+check. Suggested same-week action alongside Step 1: send the Step 4 WhatsApp review
+text to 2–3 clients whose claim/revival/meeting finished recently (everyone equally,
+no incentive, no pre-screening).
+
+## Appendix A — GBP Services, paste-ready (name — description)
+
+1. **Term insurance** — Pure protection cover sized to your income and loans (LIC Tech Term, Jeevan Amar). Free first consultation in Shela, Ahmedabad or on WhatsApp.
+2. **Retirement and pension plans** — Turn a retirement corpus into a monthly pension with LIC Jeevan Akshay VII, or lifelong income with Jeevan Umang. Illustrations explained before you decide.
+3. **Child education plans** — LIC Jeevan Tarun and Children's Money Back with premium waiver if the parent dies, so the education fund continues. Milestone-timed payouts explained.
+4. **Endowment and savings plans** — LIC Jeevan Labh and New Endowment: guaranteed maturity sum plus bonuses LIC declares, with life cover throughout. Premium-paying terms compared honestly.
+5. **Money-back plans** — LIC Bima Shree and New Money Back return part of the sum assured at set intervals during the term, with full cover running throughout.
+6. **Health insurance** — LIC Health Shield (907) and New Cancer Cover (908) in Ahmedabad, reviewed side by side against your existing mediclaim with current brochures and policy wording. First consultation free.
+7. **Corporate, HUF and MWP insurance** — Employer-employee cover, partnership and key-person insurance, plus Married Women's Property Act and HUF policies that keep family protection separate from business risk.
+8. **Keyman insurance** — Life cover a business takes on a key person; premiums are usually a business expense and the claim is paid to the business. Structured with your CA.
+9. **Business insurance (GIDC Vatva)** — Employer-employee, partnership and key-person cover for Vatva industrial units and other Ahmedabad businesses, with documentation your accountant needs.
+10. **Policy review and claims help** — Free review of existing LIC policies (any agent): cover vs income and loans, nominee check, gaps listed in writing. Claim paperwork help included.
+11. **Lapsed LIC policy revival** — Pay arrears with interest and complete the health declaration to bring a lapsed policy back in force. Written revival quotation checked before you pay.
+12. **Nominee change** — Register or correct a nominee on any LIC policy so claims reach the right person without the legal-heir route.
+13. **LIC policy loan** — Borrow against your policy's surrender value without breaking the policy; cover and bonuses continue.
+14. **LIC policy surrender guidance** — What LIC actually pays on surrender, and when paid-up status or a policy loan preserves more. Compared before you sign anything.
+15. **NRI LIC services** — Premiums from NRE/NRO accounts, nominee and revival work, maturity and death claims for policyholders living abroad — handled without travelling to India.
+
+## Appendix B — GBP launch posts (paste text + photo if handy; one per week)
+
+Post 1 — button **Learn more** → https://www.jigishakiranshah.in/guides/lic-revival-vs-surrender-vs-paid-up
+
+> Missed an LIC premium and the policy lapsed? Don't write it off yet. Most lapsed policies can be revived within 5 years of the first unpaid premium by paying arrears with interest, plus a health declaration. The servicing branch gives a written quotation first — check it before you pay anything. Not sure where your policy stands? The first conversation is free: +91 98240 25435.
+
+Post 2 — button **Learn more** → https://www.jigishakiranshah.in/protection-check
+
+> How much life cover does your family actually need? A two-minute Protection Check sizes term cover to your income, loans and dependants — no forms, no obligation. Open now · Mon–Sat 9 AM–6 PM, Shela office or WhatsApp +91 98240 25435.
+
+Post 3 — button **Learn more** → https://www.jigishakiranshah.in/services/nominee-change
+
+> One nominee check can save your family months. If your nominee has changed (marriage, children, a death in the family), update it on every LIC policy now — a registered nominee is how claims reach the right person quickly. Nominee changes are free at your servicing branch; I can help with the paperwork. +91 98240 25435.
+
+Post 5 — in Gujarati (the profile is found for “જીવન વીમા” searches, 20 in the owner's insights) —
+button **Learn more** → https://www.jigishakiranshah.in/gu
+
+> આરોગ્ય વીમા વિશે મૂંઝવણ છે? LIC Health Shield અને Cancer Cover ની માહિતી, તમારા હાલના મેડિક્લેમ સાથે સરખામણી, અને તમારા પરિવાર માટે કેટલું કવર પૂરતું છે — પહેલી સલાહ તદ્દન મફત છે. શેલા ઓફિસ અથવા WhatsApp પર વાત કરો: +91 98240 25435. સોમવારથી શનિવાર, સવારે 9 થી સાંજે 6.
+
+Post 4 — button **Learn more** → https://www.jigishakiranshah.in/guides/lic-offices-in-ahmedabad
+
+> Looking for the LIC office in Bopal or Chandkheda? Bopal satellite office (Amrapali Complex, Opp. S.P. Ring Road) and Chandkheda Branch 85G (New CG Road) are listed in our guide — plus how to find which branch actually services your policy before you travel. Confirm timings on LIC's branch locator. Help: +91 98240 25435.
 
 ## Already fixed in code with this packet (15 Dec 2026, no owner action)
 

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useLocation } from 'react-router-dom';
 import { Shield, GraduationCap, Sunset, FileSearch, ArrowLeft, ArrowRight, Calendar, MessageCircle, RotateCcw, Check, AlertCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
@@ -197,6 +197,8 @@ export default function ProtectionCheckPage() {
   });
 
   const [searchParams] = useSearchParams();
+  const { state: navState } = useLocation();
+  const stateLang = (navState as { lang?: string } | null)?.lang;
   const [lang, setLang] = useState<Lang>('en');
   const t = COPY[lang];
   const [goal, setGoal] = useState<CheckGoal | null>(null);
@@ -209,7 +211,8 @@ export default function ProtectionCheckPage() {
   const topRef = useRef<HTMLDivElement>(null);
   const completedRef = useRef(false);
 
-  // Language: ?lang=gu wins, then the visitor's last choice. Applied after
+  // Language: router state wins (callers link to clean /protection-check),
+  // then ?lang= for shared links, then the visitor's last choice. Applied after
   // hydration so the prerendered (English) markup still matches.
   useEffect(() => {
     const q = searchParams.get('lang');
@@ -219,10 +222,11 @@ export default function ProtectionCheckPage() {
     } catch {
       // storage blocked
     }
-    const next = q === 'gu' || q === 'en' ? q : saved === 'gu' ? 'gu' : null;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- language from URL/localStorage must apply after hydration (prerendered markup is English)
+    const next =
+      stateLang === 'gu' || stateLang === 'en' ? stateLang : q === 'gu' || q === 'en' ? q : saved === 'gu' ? 'gu' : null;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- language from state/URL/localStorage must apply after hydration (prerendered markup is English)
     if (next) setLang(next);
-  }, [searchParams]);
+  }, [searchParams, stateLang]);
 
   const toggleLang = () => {
     const next: Lang = lang === 'en' ? 'gu' : 'en';
@@ -312,7 +316,8 @@ export default function ProtectionCheckPage() {
     goal ? (
       <div className="flex flex-col sm:flex-row gap-3">
         <Link
-          to={`/book?objective=${OBJECTIVE[goal]}&from=check`}
+          to="/book"
+          state={{ objective: OBJECTIVE[goal], from: 'check' }}
           data-cta={`check-book-${place}`}
           onClick={() => trackEvent('protection_check_handoff', { goal, via: 'book', place })}
           className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold text-midnight font-bold text-sm hover:bg-gold-light active:scale-[0.98] transition-ui min-h-11"
@@ -339,10 +344,7 @@ export default function ProtectionCheckPage() {
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden" lang={lang === 'gu' ? 'gu' : 'en'}>
       <div aria-hidden="true" className="absolute inset-0 opacity-[0.06] pointer-events-none" style={{ backgroundImage: 'url("/noise.svg")' }} />
       <div ref={topRef} className="container relative z-10 max-w-3xl mx-auto scroll-mt-28">
-        <div className="flex items-start justify-between gap-4 mb-6">
-          <div className="inline-block px-3 py-1 bg-white border border-gold/20 text-gold-dark text-[11px] font-bold tracking-[0.2em] uppercase rounded-full">
-            {t.eyebrow}
-          </div>
+        <div className="flex items-start justify-end gap-4 mb-6">
           <button
             type="button"
             onClick={toggleLang}

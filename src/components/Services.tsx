@@ -63,7 +63,6 @@ const Services = () => {
       
       <div className="container relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-12 reveal">
-          <div className="inline-block px-3 py-1 bg-gold/10 text-gold-dark text-[11px] font-bold tracking-[0.2em] uppercase rounded-full mb-4 lg:mb-6">Our Expertise</div>
           <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4 lg:mb-6">
             LIC Insurance <span className="text-gold italic">Plans in Ahmedabad</span>
           </h1>
