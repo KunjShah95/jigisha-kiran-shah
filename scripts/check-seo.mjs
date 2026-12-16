@@ -195,6 +195,13 @@ for (const p of seenPaths) {
   if (!home.includes(`${SITE}${p}"`)) fail(`OfferCatalog on the homepage does not list ${p}`);
 }
 
+// Ahrefs Web Analytics must survive the prerender template on every page.
+// Its dashboard verifies by fetching the live HTML for this exact tag, so a
+// silent drop here reads as "not installed" over there.
+if (!home.includes('<script src="https://analytics.ahrefs.com/analytics.js" data-key="TaiRd3lxEdAMi29NKyjGig" async></script>')) {
+  fail('Ahrefs Web Analytics snippet missing from homepage <head>');
+}
+
 // A link to a route that does not exist is a 404 for a user and a dead end for a crawler.
 const internal = new Set(
   [...home.matchAll(/href="(\/[^"#?]*)/g)].map((m) => (m[1] === '/' ? '/' : m[1].replace(/\/$/, ''))),
