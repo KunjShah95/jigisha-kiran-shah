@@ -70,7 +70,6 @@ export default function ResourcesPage() {
   return (
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <div className="container relative z-10">
-        <div className="inline-block px-3 py-1 bg-white border border-gold/20 text-gold-dark text-[11px] font-bold tracking-[0.2em] uppercase rounded-full mb-4">Resources</div>
         <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
           Useful Links &amp; Forms for LIC Policyholders
         </h1>
@@ -180,6 +179,20 @@ export default function ResourcesPage() {
             policy or claim status, changing a nominee, tracing a lost policy. Start with the
             official link, then read the plain-language page if the answer is not obvious.
           </p>
+          <div className="mb-6 max-w-3xl rounded-2xl border border-border bg-white p-5">
+            <h3 className="font-display font-bold text-midnight mb-2">Checking LIC policy status: the three ways</h3>
+            <ol className="list-decimal pl-5 space-y-1.5 text-sm font-light leading-relaxed text-gray-600">
+              <li><strong className="font-semibold text-midnight">By policy number</strong> — register on LIC&rsquo;s customer portal at licindia.in (or the LIC app) with your policy number; the status shows in force, lapsed, paid-up, surrendered or matured.</li>
+              <li><strong className="font-semibold text-midnight">By mobile number</strong> — the same portal login works with the mobile number registered on the policy.</li>
+              <li><strong className="font-semibold text-midnight">By name and date of birth, or through an advisor</strong> — the servicing branch can trace a policy from PAN/DoB when the number itself is lost; an advisor can make that enquiry for a policy sold by anyone.</li>
+            </ol>
+            <p className="text-sm font-light leading-relaxed text-gray-600 mt-3">
+              &ldquo;In force&rdquo; means premiums are paid up to date. &ldquo;Reduced paid-up&rdquo; means cover
+              continues at a lower sum assured with no further premiums — and a lapsed policy can often
+              still be revived. If your status shows anything other than in force, read the revival vs
+              surrender vs paid-up guide below before paying arrears.
+            </p>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TASKS.map((t) => (
               <div key={t.label} className="flex flex-col rounded-2xl border border-border bg-white p-5">

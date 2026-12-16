@@ -240,6 +240,10 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         q: 'What are joint-life and return-of-premium options?',
         a: 'Joint-life continues the pension to your spouse after you; return-of-premium refunds the purchase price to nominees at the end. Both cost a small reduction in monthly payout and are usually worth it — modelled side-by-side in your illustration.',
       },
+      {
+        q: 'Is there an LIC Jeevan Akshay VII calculator?',
+        a: 'The corpus calculators on this website start from the monthly pension you want: at about 6%, every ₹1,000 a month needs roughly ₹2 lakh of single premium, so ₹25,000 a month needs about ₹50 lakh. The exact Jeevan Akshay VII single premium depends on your age at purchase and the option you choose, and only LIC’s illustration quotes it precisely — WhatsApp your age and the monthly pension you want for an exact figure, free.',
+      },
     ],
     relatedPost: { label: 'The 5-number retirement checklist', to: '/blog/retirement-planning-ahmedabad-50s-checklist' },
   },
@@ -271,6 +275,10 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         q: 'What happens to the child plan if the parent dies?',
         a: 'With premium-waiver benefit, all future premiums are waived and every scheduled payout still arrives on time, plus the life cover is paid immediately. This is why waiver-backed plans beat plain savings for education goals.',
       },
+      {
+        q: 'Is there a Jeevan Tarun premium calculator?',
+        a: 'Jeevan Tarun premiums depend on the child’s current age, the term you choose and the sum assured, so no single rate applies — LIC quotes the exact premium only on an illustration for your numbers. The child-education calculator on this website first sizes the future course cost and the monthly saving to close the gap; WhatsApp the child’s date of birth and the amount you want at each milestone for an exact Jeevan Tarun premium, free.',
+      },
     ],
     relatedPost: { label: 'Jeevan Labh for education savings', to: '/blog/jeevan-labh-or-the-alarm-clock' },
   },
@@ -301,6 +309,10 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       {
         q: 'Endowment vs term insurance — which should I buy first?',
         a: 'Buy term first for protection (cheapest cover per rupee), then endowment for savings goals. Most Ahmedabad families need both: term sized to income-plus-loans, endowment sized to a dated milestone. A consultation maps the split to your budget.',
+      },
+      {
+        q: 'Is there a Jeevan Labh premium calculator?',
+        a: 'Jeevan Labh premiums are quoted by LIC for your age, the term (16, 21 or 25 years) and sum assured you choose — there is no single premium for the plan. Online “premium calculator” results that ignore those three numbers will mislead you. WhatsApp your age, term and the maturity amount you want, and an exact Jeevan Labh illustration will be worked out free; compare it with the premium chart in the current LIC brochure before deciding.',
       },
     ],
     relatedPost: { label: 'The alarm-clock savings method', to: '/blog/jeevan-labh-or-the-alarm-clock' },
@@ -393,6 +405,10 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       {
         q: 'Money back vs endowment — what is the difference?',
         a: 'Money-back returns part of the cover mid-term for liquidity; endowment pays everything at maturity for a larger terminal corpus. Choose money-back when milestones fall during the term, endowment when the goal sits at the end.',
+      },
+      {
+        q: 'How is LIC money back maturity calculated?',
+        a: 'Add the survival benefits paid during the term to the maturity benefit. On the New Money Back Plan (25 years) summarised on this page, 15% of the sum assured is paid in each of years 5, 10 and 15 and 40% plus bonuses at maturity — so a ₹10 lakh sum assured returns ₹1.5 lakh three times during the term before the maturity amount. Bima Shree (minimum ₹10 lakh) pays with guaranteed and loyalty additions instead. Confirm the current schedule in LIC’s brochure, as plan terms change between versions.',
       },
     ],
   },
