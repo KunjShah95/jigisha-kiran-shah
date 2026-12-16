@@ -29,6 +29,14 @@ const fileFor = (pathname) =>
   pathname === '/' ? join(DIST, 'index.html') : join(DIST, pathname.slice(1), 'index.html');
 
 const seenPaths = new Set();
+// Every sitemap path up front, so cross-page link checks below do not depend
+// on loop order.
+const allSitemapPaths = new Set(
+  locs.map((l) => {
+    const { pathname } = new URL(l);
+    return pathname === '/' ? '/' : pathname.replace(/\/$/, '');
+  }),
+);
 const seenTitles = new Map();
 const seenCanonicals = new Map();
 
@@ -113,6 +121,14 @@ for (const loc of locs) {
   // state through the router instead of the URL.
   const queryLinks = [...html.matchAll(/href="(\/[^"#]*\?[^"]*)"/g)].map((m) => m[1]);
   if (queryLinks.length) fail(`${clean}: internal query-variant links (${queryLinks.slice(0, 3).join(', ')})`);
+
+  // Every internal page link on every page must resolve to a sitemap URL.
+  // (The homepage-only link check below missed broken links on area pages.)
+  for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
+    if (/\.[a-z0-9]{2,5}$/i.test(href)) continue; // files: feed.xml, llms.txt, .vcf, assets
+    const target = href === '/' ? '/' : href.replace(/\/$/, '');
+    if (!allSitemapPaths.has(target)) fail(`${clean}: internal link to non-sitemap ${href}`);
+  }
 
   // Advice pages name their author in schema and in a visible byline, so the
   // guidance is attributable — and citable — not anonymous marketing copy.
