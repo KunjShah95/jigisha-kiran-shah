@@ -174,7 +174,7 @@ function WhatsAppBookingForm({ objective, from }: { objective: string; from: str
 
 export default function BookPage() {
   useSEO({
-    title: 'Book a Free LIC Consultation in Ahmedabad',
+    title: 'Free LIC Consultation in Ahmedabad',
     description:
       'Book a free first consultation with Jigisha Kiran Shah, LIC advisor in Shela, Ahmedabad — by phone, WhatsApp video or at the office. Family protection, child education, retirement and policy reviews.',
     path: '/book',

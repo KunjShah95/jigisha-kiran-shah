@@ -357,7 +357,7 @@ export const POSTS: Post[] = [
   {
     slug: 'the-lapsed-policy-a-satellite-family-revived',
     title: 'The lapsed policy a Satellite family revived — and what it cost',
-    seoTitle: 'Lapsed LIC Policy Revival in Ahmedabad: Arrears, Interest & How-To',
+    seoTitle: 'Lapsed LIC Policy Revival in Ahmedabad: Arrears & Interest',
     metaDescription:
       'Lapsed LIC policy revival in Ahmedabad: a Satellite family revived a 2016 Jeevan Anand policy after 4 years. Worked arrears, interest and GST. Revival steps, windows and limits. Free help: +91 98240 25435.',
     date: '2024-09-12',

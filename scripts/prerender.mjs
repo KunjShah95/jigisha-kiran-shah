@@ -58,6 +58,10 @@ function buildPage(body, head) {
   html = setTag(html, /<meta property="og:locale"[^>]*>/, `<meta property="og:locale" content="${head.htmlLang.replace('-', '_')}" />`);
   html = setTag(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(head.ogTitle)}" />`);
   html = setTag(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(head.ogDescription)}" />`);
+  // Per-page share card (services have their own 1200×630 images); every page
+  // rendered so far ships the same generic og-image.jpg otherwise.
+  html = setTag(html, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${esc(head.ogImage)}" />`);
+  html = setTag(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${esc(head.ogImage)}" />`);
   if (head.keywords) {
     html = setTag(html, /<meta\s+name="keywords"[\s\S]*?>/, `<meta name="keywords" content="${esc(head.keywords)}" />`);
   }

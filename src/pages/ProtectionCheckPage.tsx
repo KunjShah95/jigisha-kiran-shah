@@ -179,7 +179,7 @@ export default function ProtectionCheckPage() {
       'How much life cover does your family need? Free needs-based check for term cover, child education and retirement, with every assumption shown. English & Gujarati. By Jigisha Kiran Shah, LIC advisor, Ahmedabad.',
     path: '/protection-check',
     keywords:
-      'life insurance needs calculator, how much term insurance do I need, child education planning calculator, retirement corpus calculator India, LIC advisor Ahmedabad, insurance calculator Gujarati',
+      'life insurance needs calculator, how much term insurance do I need, term insurance calculator India, LIC term plan calculator, child education planning calculator, retirement corpus calculator India, LIC advisor Ahmedabad, insurance calculator Gujarati',
     breadcrumbLabel: 'Protection Check',
     jsonLd: [
       {

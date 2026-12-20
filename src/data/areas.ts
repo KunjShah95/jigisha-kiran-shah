@@ -33,6 +33,7 @@ export const AREAS: Area[] = [
   {
     slug: 'south-bopal',
     name: 'South Bopal',
+    seoTitle: 'LIC Advisor in South Bopal, Ahmedabad | Term Plans',
     mapQuery: 'South Bopal, Ahmedabad, Gujarat',
     intro:
       'South Bopal families — many in new apartments along the SP Ring Road corridor — consult Jigisha Kiran Shah for term cover, retirement planning with Jeevan Akshay VII, and child education plans like Jeevan Tarun. The Shela office is a short drive away, and most first meetings happen over phone or WhatsApp.',
@@ -52,6 +53,7 @@ export const AREAS: Area[] = [
   {
     slug: 'satellite',
     name: 'Satellite',
+    seoTitle: 'LIC Advisor in Satellite, Ahmedabad | Pension Plans',
     mapQuery: 'Satellite, Ahmedabad, Gujarat',
     intro:
       'Satellite is one of Ahmedabad\u2019s most established residential areas, with many working professionals and business families planning retirement and children\u2019s education. Jigisha Kiran Shah advises Satellite clients on pension plans, Jeevan Umang whole-life cover, and term insurance top-ups, with consultations by phone, WhatsApp, or in-person visits.',
@@ -71,6 +73,7 @@ export const AREAS: Area[] = [
   {
     slug: 'sg-highway',
     name: 'SG Highway',
+    seoTitle: 'LIC Advisor in SG Highway, Ahmedabad | Term & Business',
     mapQuery: 'SG Highway, Ahmedabad, Gujarat',
     intro:
       'Professionals and business owners along SG Highway — from Thaltej to Vaishnodevi — work with Jigisha Kiran Shah on high-value term cover (Tech Term, Jeevan Amar), employer-employee insurance, HUF policies, and retirement annuities. Consultations fit around working hours, including WhatsApp-first discussions.',
@@ -116,6 +119,7 @@ export const AREAS: Area[] = [
   {
     slug: 'science-city',
     name: 'Science City',
+    seoTitle: 'LIC Advisor in Science City, Ahmedabad | Child Plans',
     mapQuery: 'Science City, Ahmedabad, Gujarat',
     intro:
       'Young families around Science City, Sola, and Gota plan early for children\u2019s education and home-loan protection. Jigisha Kiran Shah advises on Jeevan Tarun and New Children\u2019s Money Back plans with premium-waiver benefits, plus term cover sized to outstanding liabilities.',
@@ -135,6 +139,7 @@ export const AREAS: Area[] = [
   {
     slug: 'vastrapur',
     name: 'Vastrapur',
+    seoTitle: 'LIC Advisor in Vastrapur, Ahmedabad | Retirement Plans',
     mapQuery: 'Vastrapur, Ahmedabad, Gujarat',
     intro:
       'Vastrapur\u2019s mix of professors, doctors, and long-settled business families makes it a natural fit for planned insurance. Jigisha Kiran Shah advises Vastrapur clients on retirement annuities (Jeevan Akshay VII), Jeevan Umang whole-life cover, and term top-ups — mostly over phone and WhatsApp, with scheduled in-person reviews.',
@@ -154,6 +159,7 @@ export const AREAS: Area[] = [
   {
     slug: 'ambawadi',
     name: 'Ambawadi',
+    seoTitle: 'LIC Advisor in Ambawadi, Ahmedabad | Term & Pension',
     mapQuery: 'Ambawadi, Ahmedabad, Gujarat',
     intro:
       'Central Ahmedabad professionals around Ambawadi, Commerce Six Roads, and H.L. College work tight schedules — so consultations run WhatsApp-first. Jigisha Kiran Shah structures term cover (Tech Term, Jeevan Amar), endowment savings (Jeevan Labh), and pension plans for Ambawadi families without office visits.',
@@ -173,6 +179,7 @@ export const AREAS: Area[] = [
   {
     slug: 'maninagar',
     name: 'Maninagar',
+    seoTitle: 'LIC Advisor in Maninagar, Ahmedabad | Claims & Reviews',
     mapQuery: 'Maninagar, Ahmedabad, Gujarat',
     intro:
       'East Ahmedabad families in Maninagar, Kankaria, and Rambaug often hold older LIC policies bought decades ago — exactly the ones needing nominee checks and maturity tracking today. Jigisha Kiran Shah serves Maninagar with policy reviews, claims support, and new term, pension, and child plans.',
@@ -192,7 +199,7 @@ export const AREAS: Area[] = [
   {
     slug: 'naranpura',
     name: 'Naranpura',
-    seoTitle: 'LIC Advisor for Naranpura | Policy Work Without a Branch Visit',
+    seoTitle: 'LIC Advisor for Naranpura | No Branch Visit Needed',
     seoDescription:
       'LIC help in Naranpura without a branch visit: term cover, child plans, nominee changes, revival and claims by phone or WhatsApp. Call +91 98240 25435.',
     mapQuery: 'Naranpura, Ahmedabad, Gujarat',
@@ -244,7 +251,7 @@ export const AREAS: Area[] = [
   {
     slug: 'chandkheda',
     name: 'Chandkheda',
-    seoTitle: 'LIC Advisor for Chandkheda | Policy Work Without a Branch Visit',
+    seoTitle: 'LIC Advisor for Chandkheda | No Branch Visit Needed',
     seoDescription:
       'LIC help in Chandkheda without a branch visit: pension, term cover, nominee changes, revival and claims by phone or WhatsApp. Call +91 98240 25435.',
     mapQuery: 'Chandkheda, Ahmedabad, Gujarat',

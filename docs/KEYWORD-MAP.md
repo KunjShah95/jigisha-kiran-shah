@@ -368,3 +368,13 @@ See `KEYWORD-RESEARCH-2026-12.md` for the autocomplete evidence and the cluster�
 URL: the servicing long tail (`lic policy renewal`, `lic policy status check`, `lic claim status`) is now
 covered by `/resources` plus the existing revival, surrender, nominee and claim pages. Backlink work is in
 `BACKLINK-PLAN-2026-12.md`.
+
+## 14. Measured volumes — 20 December 2026
+
+`KEYWORD-RESEARCH-2026-12-20.md` records the first Serpstat volume pull for this site (Google India,
+187 terms across three batches, with KD and intent), grouped by the page that owns each cluster.
+Highlights: `lic premium payment` 301,000 · `lic premium payment online` 201,000 · `lic policy details`
+74,000 · `lic office near me` 74,000 · `lic customer portal` 60,500 · `lic policy status` 49,500 ·
+`lic agent` 12,100 · `lic agent in ahmedabad` 1,900 (KD 35) · `lic money back plan` 880 (KD 11) ·
+`Jeevan Umang` 3,600 (KD 5). Gujarat city-level terms other than Ahmedabad returned no data, and no
+data is not zero demand. No new URL was added; the wording went into existing pages.

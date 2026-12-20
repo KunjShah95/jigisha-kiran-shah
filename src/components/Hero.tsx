@@ -70,7 +70,7 @@ export default function Hero() {
         <div className="grid items-center gap-10 pb-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)] lg:gap-16 lg:pb-20">
           <div className="max-w-2xl">
             <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-deep">
-              Life Insurance Advisor · Ahmedabad · Since 2004 · Agent {LIC_AGENT_CODE}
+              LIC Agent &amp; Life Insurance Advisor · Ahmedabad · Since 2004 · Agent {LIC_AGENT_CODE}
             </p>
             <h1 className="font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[4.2rem]" aria-label="Is your family's life cover enough?">
               <span aria-hidden="true"><span className="hero-word" style={{ '--hero-delay': '0ms' } as React.CSSProperties}>Is</span>{' '}<span className="hero-word" style={{ '--hero-delay': '60ms' } as React.CSSProperties}>your</span>{' '}<span className="hero-word" style={{ '--hero-delay': '120ms' } as React.CSSProperties}>family&rsquo;s</span>{' '}<span className="hero-word" style={{ '--hero-delay': '180ms' } as React.CSSProperties}>life</span>{' '}<span className="hero-word" style={{ '--hero-delay': '240ms' } as React.CSSProperties}>cover</span>{' '}<span className="hero-word text-emerald" style={{ '--hero-delay': '300ms' } as React.CSSProperties}>enough?</span></span>

@@ -36,7 +36,7 @@ const AREAS_FAQS: { q: string; a: string }[] = [
 export default function AreasIndexPage() {
   const onMove = useSpotlight();
   useSEO({
-    title: 'Areas Served | LIC Advisor Shela, Bopal, Satellite, SG Highway',
+    title: 'Areas Served | LIC Advisory in Shela, Bopal, Satellite',
     description:
       'LIC advisor Jigisha Kiran Shah serves Shela, South Bopal, Bopal, Satellite, SG Highway, Science City and all Ahmedabad areas. Term insurance, pension, child education plans & claims support. Call +91 98240 25435.',
     path: '/areas',

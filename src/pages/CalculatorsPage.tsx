@@ -30,6 +30,14 @@ const FAQS: { q: string; a: string }[] = [
     q: 'Are these LIC’s official calculators?',
     a: 'No. They are illustrative planning tools, not LIC’s official illustrations. Actual premiums, bonuses and annuity rates come from LIC and depend on the plan, age, term and options you choose.',
   },
+  {
+    q: 'Is there an LIC premium calculator on this site?',
+    a: 'No. An LIC premium depends on your age, the plan, the term and the sum assured, so only LIC’s own illustration can quote it exactly. What this page calculates is the size of the goal — the corpus a monthly pension needs, or the future cost of a course. Take that number to an advisor and LIC will quote the premium for the plan that funds it.',
+  },
+  {
+    q: 'What does an LIC policy calculator show?',
+    a: 'An LIC illustration shows the premium, maturity amount and bonuses for one specific plan. This page is one step earlier: it works out how much money the goal itself needs, so you can compare any plan’s illustration against a real number instead of a plan name.',
+  },
 ];
 
 const fmt = (n: number) =>
@@ -168,7 +176,7 @@ export default function CalculatorsPage() {
       'Free LIC pension and child-education calculators from Ahmedabad advisor Jigisha Kiran Shah — estimate your retirement corpus and monthly saving, no sign-up needed.',
     path: '/calculators',
     keywords:
-      'LIC pension calculator, child education plan calculator LIC, retirement corpus calculator India, SIP calculator retirement, term insurance calculator Ahmedabad, LIC retirement planning Ahmedabad',
+      'LIC pension calculator, LIC pension plan calculator, pension plan LIC, LIC pension plan, LIC policy calculator, LIC premium calculator, LIC retirement plan, child education plan calculator LIC, retirement corpus calculator India, SIP calculator retirement, term insurance calculator Ahmedabad, LIC retirement planning Ahmedabad',
     breadcrumbLabel: 'Calculators',
     jsonLd: [faqJsonLd(FAQS)],
   });

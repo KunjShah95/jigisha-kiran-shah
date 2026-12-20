@@ -20,6 +20,20 @@ const OFFICIAL_SOURCES = [
   { label: 'Bima Bharosa — IRDAI grievance portal', href: 'https://bimabharosa.irdai.gov.in/' },
 ];
 
+/**
+ * Service slug → page-specific Open Graph image (1200×630 cards in public/og/).
+ * Absolute URLs because crawlers and social scrapers resolve og:image against
+ * their own request, not the page's base. Slugs not listed fall back to the
+ * site-wide default in useSEO.
+ */
+const OG_BY_SLUG: Record<string, string> = {
+  retirement: 'https://www.jigishakiranshah.in/og/services-retirement.png',
+  'term-insurance': 'https://www.jigishakiranshah.in/og/services-term-insurance.png',
+  'child-education': 'https://www.jigishakiranshah.in/og/services-child-education.png',
+  'health-insurance': 'https://www.jigishakiranshah.in/og/services-health-insurance.png',
+  'life-insurance': 'https://www.jigishakiranshah.in/og/services-life-insurance.png',
+};
+
 /** Service slug → contact-form objective, so "Book" preselects the right goal. */
 const CONTACT_OBJECTIVE: Record<string, string> = {
   'life-insurance': 'term',
@@ -59,6 +73,8 @@ export default function ServicePage() {
       ? meta.description
       : 'The requested LIC plan page does not exist.',
     path: meta ? `/services/${meta.slug}` : '/services',
+    // Shared card per service; undefined keeps useSEO's site-wide default.
+    ogImage: meta ? OG_BY_SLUG[meta.slug] : undefined,
     keywords: meta ? meta.keywords : undefined,
     breadcrumbLabel: meta ? meta.h1 : undefined,
     noindex: !meta,

@@ -601,11 +601,11 @@ export const GUIDES: Guide[] = [
   {
     slug: 'jeevan-utsav-vs-jeevan-umang',
     title: 'LIC Jeevan Utsav vs Jeevan Umang: compare income, bonuses and premium terms',
-    seoTitle: 'Jeevan Utsav vs Jeevan Umang: Which Is Better for You?',
+    seoTitle: 'LIC Jeevan Utsav vs Jeevan Umang: Which Is Better?',
     metaDescription:
       'Jeevan Utsav vs Jeevan Umang — which is better? Utsav: fixed 10% income, no bonus. Umang: 8% + possible bonuses. Compare both. Free advice: +91 98240 25435.',
     date: '2026-10-11',
-    updated: '2026-12-16',
+    updated: '2026-12-20',
     readMinutes: 5,
     targetQuery: 'Jeevan Utsav vs Jeevan Umang',
     kind: 'comparison',
@@ -752,7 +752,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'lic-plans-business-owners',
     title: 'LIC plans for business owners in Ahmedabad: continuity beyond the founder',
-    seoTitle: 'LIC Plans for Business Owners in Ahmedabad | Keyman, HUF, Loans',
+    seoTitle: 'LIC Plans for Business Owners in Ahmedabad | Keyman & HUF',
     metaDescription:
       'Business owner in Ahmedabad? Keyman cover, loan protection, HUF policies and succession-safe savings. Free business review: +91 98240 25435.',
     date: '2024-09-13',
@@ -815,7 +815,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'lic-plans-senior-citizens',
     title: 'LIC plans for senior citizens in Ahmedabad: guaranteed income, zero stress',
-    seoTitle: 'LIC Plans for Senior Citizens: Pension & Monthly Income After 60',
+    seoTitle: 'LIC Plans for Senior Citizens: Pension & Monthly Income',
     metaDescription:
       'LIC plans for senior citizens in Ahmedabad: monthly pension for life with Jeevan Akshay VII, what you can buy after 60 or 65, and how to split FDs and annuities.',
     date: '2024-09-13',
@@ -1003,7 +1003,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'how-to-choose-lic-agent',
     title: 'How to choose an LIC agent in Ahmedabad: 7 questions worth asking',
-    seoTitle: 'How to Choose an LIC Agent in Ahmedabad: 7 Checks Before You Buy',
+    seoTitle: 'How to Choose an LIC Agent in Ahmedabad: 7 Questions',
     metaDescription:
       'A practical checklist for choosing an LIC agent: verify the agent code, ask about claims and service after the sale, check how premiums and commission work, and spot the red flags. Written by a 22-year LIC advisor in Ahmedabad.',
     date: '2026-11-22',
@@ -1133,13 +1133,13 @@ export const GUIDES: Guide[] = [
   {
     slug: 'lic-offices-in-ahmedabad',
     title: 'LIC offices in Ahmedabad: Bopal, Chandkheda, Ellis Bridge — addresses and how to find your branch',
-    seoTitle: 'LIC Office Bopal & Chandkheda, Ahmedabad: Addresses, Branch Help',
+    seoTitle: 'LIC Office Near Me in Ahmedabad: Bopal & Chandkheda Addresses',
     metaDescription:
-      'LIC office addresses in Ahmedabad — Bopal satellite office, Chandkheda branch 85G and Ellis Bridge main branch, plus how to find your servicing branch: +91 98240 25435.',
+      'LIC office near me in Ahmedabad: Bopal, Chandkheda (85G) and Ellis Bridge addresses, plus how to find your servicing branch: +91 98240 25435.',
     date: '2026-12-16',
-    updated: '2026-12-16',
+    updated: '2026-12-20',
     readMinutes: 4,
-    targetQuery: 'LIC office Bopal Ahmedabad',
+    targetQuery: 'LIC office near me Ahmedabad',
     kind: 'checklist',
     intro: [
       'If you searched for the LIC office in Bopal or Chandkheda, you most likely need one of three things: to pay a premium or revive a policy, to submit a claim or maturity papers, or simply to find which branch services your policy. This page lists the offices Ahmedabad policyholders actually visit — and, just as important, how to check whether yours is the right counter.',
@@ -1187,6 +1187,10 @@ export const GUIDES: Guide[] = [
       { label: 'LIC of India — branch and office addresses', url: 'https://www.licindia.in/documents/d/guest/online-address-book-05062026' },
     ],
     faqs: [
+      {
+        q: 'How do I find the LIC office near me?',
+        a: 'Open LIC\'s branch locator at licindia.in/branch and allow location, or search "LIC office" on Google Maps. In Ahmedabad the main offices are Bopal (Amrapali Complex, S.P. Ring Road), Chandkheda (branch 85G, New CG Road) and the Ellis Bridge main branch. The nearest office is not always the one that services your policy — check your policy bond first.',
+      },
       {
         q: 'Where is the LIC office in Bopal, Ahmedabad?',
         a: 'The Bopal satellite office is at Shop No. 6 to 9, Amrapali Complex, opposite S.P. Ring Road, Bopal, Ahmedabad 380058. Confirm current counter timings on LIC\'s branch locator (licindia.in/branch) before travelling, and check your policy bond first — servicing work usually belongs to the branch that issued your policy.',

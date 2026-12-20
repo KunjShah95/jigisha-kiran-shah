@@ -59,6 +59,46 @@ const VIDEOS = [
   { title: 'Customer feedback: working with an LIC advisor', videoId: 'rczBfhhEo4M' },
 ];
 
+/** Six criteria for choosing any LIC agent, each pointing at the page that explains it. */
+const CHECKS: { title: string; text: string; to: string; link: string }[] = [
+  {
+    title: 'Verify the agent code',
+    text: 'A licensed agent has an LIC agent code you can check on LIC\u2019s or IRDAI\u2019s own lookup \u2014 not just on a business card or a directory listing.',
+    to: '/guides/how-to-choose-lic-agent',
+    link: '7 questions to ask',
+  },
+  {
+    title: 'Ask what happens after the sale',
+    text: 'Nominee updates, revival of a lapsed policy, address changes, NRI servicing and claims are the work that decides whether a policy pays out smoothly. Ask who does it.',
+    to: '/services',
+    link: 'Servicing offered',
+  },
+  {
+    title: 'Read reviews for claims, not just buying',
+    text: 'A review that mentions a claim settled, a revival or a paperwork problem handled tells you more than a review about a pleasant meeting.',
+    to: '/services/policy-review-claims',
+    link: 'Claim assistance',
+  },
+  {
+    title: 'Start from your cover number, not a plan name',
+    text: 'A good agent works out how much cover your family needs \u2014 income, loans, goals \u2014 before talking about any plan.',
+    to: '/protection-check',
+    link: 'Run the free check',
+  },
+  {
+    title: 'Ask who they represent',
+    text: 'An individual LIC agent sells LIC plans only; a broker may offer several insurers. Either can be right, but you should know which one you are talking to.',
+    to: '/about',
+    link: 'How Jigisha works',
+  },
+  {
+    title: 'Ask if they help with a policy they did not sell',
+    text: 'Most families hold policies from several agents. The answer should be yes \u2014 reviews, nominee changes and claims should not depend on who sold it.',
+    to: '/resources',
+    link: 'Common LIC tasks',
+  },
+];
+
 function Stars({ rating, className = '' }: { rating: number; className?: string }) {
   return (
     <span className={`flex gap-0.5 ${className}`} aria-label={`Rated ${rating} out of 5`}>
@@ -142,6 +182,34 @@ export default function Reviews() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Answers "best LIC agent in Ahmedabad" honestly: criteria, not a claim */}
+      <section aria-labelledby="compare-agents" className="border-t border-border bg-white py-14 lg:py-20">
+        <div className="container max-w-5xl">
+          <h2 id="compare-agents" className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+            How to judge the best LIC agent in Ahmedabad
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/60">
+            Reviews are a starting point, not the answer. These six checks separate an agent who
+            sells well from one who is still there when a policy needs servicing or a claim is filed.
+          </p>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2">
+            {CHECKS.map((check, i) => (
+              <li key={check.title} className="flex flex-col rounded-2xl border border-border bg-paper p-5">
+                <span className="font-display text-sm font-extrabold text-emerald-deep" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-1 font-display font-bold text-ink">{check.title}</h3>
+                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink/60">{check.text}</p>
+                <Link to={check.to} className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-deep">
+                  {check.link}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

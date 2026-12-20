@@ -16,7 +16,7 @@ import { SITE_URL } from './seo';
 
 /** Static (hub) routes, in sitemap order, with content-change dates. */
 export const STATIC_ROUTES: Array<{ path: string; updated: string; priority: number }> = [
-  { path: '/', updated: '2026-12-15', priority: 1.0 },
+  { path: '/', updated: '2026-12-20', priority: 1.0 },
   { path: '/gu', updated: '2026-11-09', priority: 0.9 },
   { path: '/hi', updated: '2026-11-09', priority: 0.9 },
   { path: '/services', updated: '2026-12-15', priority: 0.9 },
@@ -24,11 +24,11 @@ export const STATIC_ROUTES: Array<{ path: string; updated: string; priority: num
   { path: '/book', updated: '2026-12-16', priority: 0.9 },
   { path: '/protection-check', updated: '2026-12-16', priority: 0.9 },
   { path: '/about', updated: '2026-11-08', priority: 0.8 },
-  { path: '/reviews', updated: '2026-12-15', priority: 0.7 },
+  { path: '/reviews', updated: '2026-12-20', priority: 0.7 },
   { path: '/areas', updated: '2026-12-15', priority: 0.8 },
   { path: '/guides', updated: '2026-12-16', priority: 0.8 },
-  { path: '/resources', updated: '2026-12-16', priority: 0.7 },
-  { path: '/calculators', updated: '2026-12-16', priority: 0.7 },
+  { path: '/resources', updated: '2026-12-20', priority: 0.7 },
+  { path: '/calculators', updated: '2026-12-20', priority: 0.7 },
   { path: '/policy-card', updated: '2026-11-09', priority: 0.8 },
   { path: '/blog', updated: '2026-12-15', priority: 0.7 },
   { path: '/glossary', updated: '2026-11-22', priority: 0.7 },

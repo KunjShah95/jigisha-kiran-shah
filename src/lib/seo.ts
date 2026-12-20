@@ -86,6 +86,10 @@ export const FAQS: FAQItem[] = [
     a: 'Jigisha Kiran Shah is a licensed LIC agent and life insurance advisor working from her own office in Shela, Ahmedabad since 2004. Clients deal with her directly — plan selection, paperwork, premium reminders and claims — not with a call centre.',
   },
   {
+    q: 'How do I find an LIC agent in Ahmedabad?',
+    a: `Check the agent code on LIC’s or IRDAI’s own lookup, ask whether they handle servicing and claims for policies they did not sell, and read reviews for claim-time mentions rather than only sales. Jigisha Kiran Shah (agent code ${LIC_AGENT_CODE}) is based at Orchid Legacy, Shela, and serves all Ahmedabad areas by WhatsApp, phone or in person.`,
+  },
+  {
     q: 'What does MDRT mean?',
     a: 'MDRT (Million Dollar Round Table) is a worldwide award for top life insurance advisors. To qualify, an advisor must reach demanding yearly service standards and follow a code of ethics. Jigisha Kiran Shah qualified in 2023 and 2024.',
   },

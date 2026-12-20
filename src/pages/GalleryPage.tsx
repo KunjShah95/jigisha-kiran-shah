@@ -22,7 +22,7 @@ const fmt = (iso: string) =>
 
 export default function GalleryPage() {
   useSEO({
-    title: 'Gallery | Stories in Pictures — Jigisha Kiran Shah, LIC Advisor',
+    title: 'Gallery | Client Moments with Jigisha Kiran Shah',
     description:
       'A visual gallery of client moments and behind-the-scenes stories from 22+ years of LIC advising in Ahmedabad. Each image carries a short story.',
     path: '/gallery',

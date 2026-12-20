@@ -61,7 +61,7 @@ const TOPICS: Array<[string, string]> = [
  */
 export default function PressPage() {
   useSEO({
-    title: 'Press & Media Kit — Jigisha Kiran Shah, LIC Advisor Ahmedabad',
+    title: 'Press & Media Kit | Jigisha Kiran Shah, LIC Advisor',
     description:
       'Facts, bio, contact details and verified profiles for journalists, society newsletters and directory editors: Jigisha Kiran Shah, LIC advisor in Shela, Ahmedabad since 2004, 2-time MDRT. Topics she can speak or write on, in English, Gujarati or Hindi.',
     keywords:

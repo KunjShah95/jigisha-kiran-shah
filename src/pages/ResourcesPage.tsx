@@ -41,6 +41,22 @@ const TASKS: { label: string; href: string; note: string; to: string }[] = [
 
 const FAQS: { q: string; a: string }[] = [
   {
+    q: 'How do I pay my LIC premium online?',
+    a: 'Pay on LIC’s official website (licindia.in) or the LIC app using your policy number and date of birth, or set up a NACH autopay mandate so each premium is debited on the due date. Payment is also accepted at the servicing branch or through an LIC agent, and the premium amount is the same whichever route you use. Keep the receipt, and pay before the grace period ends.',
+  },
+  {
+    q: 'What is the LIC customer portal and what can I do there?',
+    a: 'It is LIC’s own login for policyholders, on licindia.in and in the LIC app. Registering a policy lets you see premium due dates, in-force status, bonus details and loan information, download premium-paid certificates and raise some service requests. Most changes that need documents — nominee, name, address — still go through the servicing branch.',
+  },
+  {
+    q: 'How do I check my LIC policy details?',
+    a: 'Have the policy number ready, then look it up in the LIC customer portal or app for status, premium and bonus details. For anything the portal does not show — surrender value, claim progress, a policy not linked to your login — the servicing branch holds the file, and an advisor can query it for a policy sold by anyone.',
+  },
+  {
+    q: 'How do I get my LIC policy statement or premium receipt?',
+    a: 'Both come from LIC. The premium receipt is issued when you pay (online it is shown immediately; at a branch it is printed) and the policy statement or premium-paid record can be downloaded from the LIC customer portal, or requested from the servicing branch with the policy number. Keep them: they are asked for at claim time and for 80C proof. An advisor can pull the record for a policy sold by anyone.',
+  },
+  {
     q: 'What is the difference between LIC policy renewal and revival?',
     a: 'Renewal means paying the next premium by its due date, or within the grace period, so the policy stays in force. Revival is for a policy that has already lapsed: you pay the missed premiums with interest and usually complete a health declaration. The first unpaid premium date on your policy schedule decides which one applies.',
   },
@@ -54,15 +70,42 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
+const STATUS_WORDS: { term: string; means: string }[] = [
+  {
+    term: 'In force',
+    means: 'Premiums are paid to date and the life cover is on. Nothing to do except keep paying on time.',
+  },
+  {
+    term: 'Lapsed / discontinued',
+    means: 'A premium was missed beyond the grace period, so cover has stopped and bonuses stopped accruing. Usually revivable within the plan’s revival window by paying the arrears with interest.',
+  },
+  {
+    term: 'Reduced paid-up',
+    means: 'No further premiums are due, but the policy continues at a lower sum assured, with the bonuses already declared, payable at the original maturity date.',
+  },
+  {
+    term: 'Surrendered',
+    means: 'The policy is closed and the surrender value has been paid. Cover has ended and cannot be revived.',
+  },
+  {
+    term: 'Matured',
+    means: 'The policy term is over and the maturity amount is due or already paid. If the money has not reached the bank, the servicing branch holds the payment file.',
+  },
+  {
+    term: 'Assigned / MWP Act',
+    means: 'The policy has been assigned or is held under the MWP Act, so the nominee or trustee rules apply. Surrender, loan or a change of nominee needs the assignee’s or trustee’s consent.',
+  },
+];
+
 export default function ResourcesPage() {
   const onMove = useSpotlight();
   useSEO({
-    title: 'LIC Policy Status Check, Renewal & Claim Forms | Ahmedabad',
+    title: 'LIC Premium Payment Online, Policy Status & Portal Help',
     description:
-      'LIC premium payment, policy status, nominee change, revival and claim forms in one place, with help from Jigisha Kiran Shah, LIC advisor in Ahmedabad.',
+      'LIC premium payment, policy status, nominee change, revival and claim forms in one place, with help from Jigisha Kiran Shah, LIC agent in Ahmedabad.',
     path: '/resources',
     keywords:
-      'LIC policy renewal, LIC policy status check, LIC claim status, LIC premium pay direct, LIC nominee change form, LIC forms Ahmedabad, LIC policy revival, Bima Bharosa',
+      'LIC premium payment, LIC premium payment online, LIC premium online, LIC customer portal, LIC policy details, LIC policy statement, LIC policy status, LIC policy status by policy number, LIC premium receipt, LIC premium status, how to check LIC policy status, how to pay LIC premium online, LIC policy renewal, LIC claim status, LIC nominee change form, LIC forms Ahmedabad, LIC policy revival, Bima Bharosa',
     breadcrumbLabel: 'Resources',
     jsonLd: [faqJsonLd(FAQS)],
   });
@@ -72,7 +115,7 @@ export default function ResourcesPage() {
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <div className="container relative z-10">
         <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
-          Useful Links &amp; Forms for LIC Policyholders
+          LIC Premium Payment, Policy Status Check &amp; Forms
         </h1>
         <p className="text-base lg:text-lg text-gray-600 mb-8 leading-relaxed font-light max-w-3xl">
           <strong className="text-midnight font-semibold">Jigisha Kiran Shah, LIC advisor in Shela, Ahmedabad, maintains this page as a single place for the links and forms LIC policyholders need most.</strong>{' '}
@@ -181,7 +224,7 @@ export default function ResourcesPage() {
             official link, then read the plain-language page if the answer is not obvious.
           </p>
           <div className="mb-6 max-w-3xl rounded-2xl border border-border bg-white p-5">
-            <h3 className="font-display font-bold text-midnight mb-2">Checking LIC policy status: the three ways</h3>
+            <h3 className="font-display font-bold text-midnight mb-2">Checking LIC policy status: policy number, mobile or advisor</h3>
             <ol className="list-decimal pl-5 space-y-1.5 text-sm font-light leading-relaxed text-gray-600">
               <li><strong className="font-semibold text-midnight">By policy number</strong> — register on LIC&rsquo;s customer portal at licindia.in (or the LIC app) with your policy number; the status shows in force, lapsed, paid-up, surrendered or matured.</li>
               <li><strong className="font-semibold text-midnight">By mobile number</strong> — the same portal login works with the mobile number registered on the policy.</li>
@@ -193,6 +236,36 @@ export default function ResourcesPage() {
               still be revived. If your status shows anything other than in force, read the revival vs
               surrender vs paid-up guide below before paying arrears.
             </p>
+          </div>
+          <div className="mb-6 grid max-w-3xl gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h3 className="mb-2 font-display font-bold text-midnight">Paying your LIC premium online</h3>
+              <p className="text-sm font-light leading-relaxed text-gray-600">
+                Short answer: pay on LIC&rsquo;s official website or app with your policy number, or set
+                an autopay mandate once. The premium is the same whichever route you use.
+              </p>
+              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm font-light leading-relaxed text-gray-600">
+                <li><strong className="font-semibold text-midnight">LIC website or app</strong> &mdash; licindia.in &rarr; online payment, or the LIC app; use Pay Direct with the policy number and date of birth if you have no login.</li>
+                <li><strong className="font-semibold text-midnight">Autopay (NACH)</strong> &mdash; one mandate from your bank account and the premium is debited on the due date. This is what prevents accidental lapses.</li>
+                <li><strong className="font-semibold text-midnight">Branch or agent</strong> &mdash; the servicing branch accepts payment, and an agent can guide you or collect the cheque. LIC issues the receipt either way.</li>
+              </ol>
+              <p className="mt-3 text-xs font-light leading-relaxed text-gray-500">
+                Keep the receipt. Pay before the grace period ends &mdash; a lapsed policy loses cover and needs revival.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h3 className="mb-2 font-display font-bold text-midnight">The LIC customer portal: what it is for</h3>
+              <p className="text-sm font-light leading-relaxed text-gray-600">
+                The customer portal on licindia.in is LIC&rsquo;s own self-service login, shared with the
+                LIC app. With a policy registered you can see premium due dates, policy status, bonus
+                and loan details, download premium-paid certificates and raise some service requests.
+              </p>
+              <p className="mt-3 text-sm font-light leading-relaxed text-gray-600">
+                What it cannot do: settle a dispute, decide a claim, or complete every change that
+                needs documents. Nominee, name and address corrections usually still go through the
+                servicing branch &mdash; that is the part an advisor speeds up.
+              </p>
+            </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TASKS.map((t) => (
@@ -215,6 +288,36 @@ export default function ResourcesPage() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="mt-12 max-w-3xl">
+          <h2 className="text-2xl font-display font-bold text-midnight mb-2">
+            LIC policy details: what each status word means
+          </h2>
+          <p className="mb-5 text-sm font-light leading-relaxed text-gray-600">
+            When you check a policy on the LIC portal, a premium receipt or your policy bond, the status is
+            one of a few words. Each one changes what you can do next.
+          </p>
+          <dl className="divide-y divide-border rounded-2xl border border-border bg-white">
+            {STATUS_WORDS.map((s) => (
+              <div key={s.term} className="p-5">
+                <dt className="font-bold text-midnight">{s.term}</dt>
+                <dd className="mt-1 text-sm font-light leading-relaxed text-gray-600">{s.means}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-sm font-light leading-relaxed text-gray-600">
+            If a status looks wrong &mdash; a policy you paid showing as lapsed, for example &mdash; the
+            servicing branch corrects the record with the receipt as proof.{' '}
+            <Link to="/guides/lic-revival-vs-surrender-vs-paid-up" className="font-semibold text-gold-dark underline underline-offset-2 hover:text-gold">
+              The revival vs surrender vs paid-up guide
+            </Link>{' '}
+            explains which option keeps more of what you have paid, and a{' '}
+            <Link to="/services/policy-review-claims" className="font-semibold text-gold-dark underline underline-offset-2 hover:text-gold">
+              free policy review
+            </Link>{' '}
+            lists every policy with its real status before you pay anything.
+          </p>
         </div>
 
         <div className="mt-12 max-w-3xl">

@@ -18,17 +18,17 @@ import { POSTS } from '../data/posts'
 
 export default function HomePage() {
   useSEO({
-    title: 'Life Insurance Advisor in Ahmedabad | Jigisha Kiran Shah, LIC',
+    title: 'LIC Agent in Ahmedabad | Jigisha Kiran Shah, 2x MDRT',
     description:
-      'Life insurance and family protection advice in Ahmedabad from Jigisha Kiran Shah, LIC advisor since 2004. Free to ask: WhatsApp or call +91 98240 25435.',
-    ogTitle: 'Jigisha Kiran Shah — LIC Advisor in Ahmedabad, Shela',
+      'LIC agent in Ahmedabad since 2004. Life, pension and family protection advice from Jigisha Kiran Shah. Free to ask: WhatsApp or call +91 98240 25435.',
+    ogTitle: 'Jigisha Kiran Shah — LIC Agent in Ahmedabad, Shela',
     ogDescription:
       'Trusted LIC advisor in Ahmedabad: term insurance, retirement & pension plans, child education. 22+ yrs, 2x MDRT, 5.0★ rated. Free consultation.',
     path: '/',
     htmlLang: 'en-IN',
     alternateLanguages: { 'en-IN': '/', 'gu-IN': '/gu', 'hi-IN': '/hi', 'x-default': '/' },
     keywords:
-      'life insurance advisor Ahmedabad, life insurance consultant Ahmedabad, insurance advisor Ahmedabad, financial protection advisor Ahmedabad, LIC advisor Ahmedabad, LIC agent Ahmedabad, LIC agent near me, life insurance agent Ahmedabad, life insurance agency Shela, LIC agent Shela, life insurance agent Shela, best LIC agent Ahmedabad, retirement planning Ahmedabad, term insurance Ahmedabad, pension plans Gujarat, Jigisha Kiran Shah',
+      'LIC agent in Ahmedabad, LIC agent Ahmedabad, LIC agent near me, LIC advisor, LIC advisor near me, insurance advisor near me, insurance agent in Ahmedabad, life insurance advisor Ahmedabad, life insurance consultant Ahmedabad, insurance advisor Ahmedabad, insurance agent Ahmedabad, financial protection advisor Ahmedabad, LIC advisor Ahmedabad, life insurance agent Ahmedabad, life insurance agency Shela, LIC agent Shela, life insurance agent Shela, best LIC agent Ahmedabad, retirement planning Ahmedabad, term insurance Ahmedabad, pension plans Gujarat, Jigisha Kiran Shah',
     jsonLd: [websiteJsonLd(), localBusinessJsonLd(), personJsonLd(), faqJsonLd()],
   })
   useScrollReveal()

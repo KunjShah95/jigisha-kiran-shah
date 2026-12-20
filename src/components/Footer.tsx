@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { whatsappUrl } from '../lib/contact';
 import { FACEBOOK_URL, IRDAI_AGENT_LOCATOR, LIC_AGENT_CODE, LIC_SAATHI_URL } from '../lib/seo';
 import { AREAS } from '../data/areas';
+import { POSTS } from '../data/posts';
 
 /**
  * Footer link column. Collapsible below sm so the phone footer is not 2,000px
@@ -19,7 +20,7 @@ function FooterGroup({ title, children }: { title: string; children: React.React
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={id}
-        className="flex w-full items-center justify-between py-3.5 text-left sm:hidden"
+        className="flex min-h-11 w-full items-center justify-between py-3.5 text-left sm:hidden"
       >
         <span className="font-display font-bold text-base text-sage">{title}</span>
         <ChevronDown
@@ -38,6 +39,9 @@ function FooterGroup({ title, children }: { title: string; children: React.React
 const Footer = () => {
     /** Distinguishes footer traffic from the header CTA in analytics. */
     const footerCta = (to: string) => `footer-${to.replace(/^\/+/, '').replace(/\//g, '-') || 'home'}`
+
+    /** Three newest stories, so the footer links individual posts and not just /blog. */
+    const latestPosts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
 
     const quickLinks = [
       { label: 'Home', to: '/' },
@@ -117,7 +121,7 @@ const Footer = () => {
               </p>
 
               <div className="space-y-3 mb-5 lg:mb-8">
-                <a href="https://share.google/VQAFgVhdk114U2ozd" target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 text-sm text-white/60 group hover:text-emerald-bright transition-colors">
+                <a href="https://share.google/VQAFgVhdk114U2ozd" target="_blank" rel="noopener noreferrer" className="flex min-h-6 items-start gap-3 py-1 text-sm text-white/60 group hover:text-emerald-bright transition-colors">
                     <MapPin className="w-5 h-5 text-emerald-bright shrink-0 mt-0.5" />
                     <span>Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058 <span className="whitespace-nowrap font-semibold">(Get directions)</span></span>
                 </a>
@@ -125,15 +129,15 @@ const Footer = () => {
                     <Clock className="w-5 h-5 text-emerald-bright shrink-0 mt-0.5" aria-hidden="true" />
                     <span>Monday to Saturday, 9 AM to 6 PM</span>
                 </div>
-                <a href="mailto:jkshahlic@gmail.com" data-cta="footer-email" className="flex items-center gap-3 text-sm text-white/60 group hover:text-emerald-bright transition-colors">
+                <a href="mailto:jkshahlic@gmail.com" data-cta="footer-email" className="flex min-h-11 items-center gap-3 text-sm text-white/60 group hover:text-emerald-bright transition-colors">
                     <Mail className="w-5 h-5 text-emerald-bright shrink-0" aria-hidden="true" />
                     <span>jkshahlic@gmail.com</span>
                 </a>
-                <a href={whatsappUrl("Hi Jigisha ben, I found you on your website. I'd like to book a free consultation.")} data-cta="footer-whatsapp-line" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm font-semibold text-white group hover:text-emerald-bright transition-colors">
+                <a href={whatsappUrl("Hi Jigisha ben, I found you on your website. I'd like to book a free consultation.")} data-cta="footer-whatsapp-line" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 text-sm font-semibold text-white group hover:text-emerald-bright transition-colors">
                     <MessageCircle className="w-5 h-5 text-whatsapp shrink-0" aria-hidden="true" />
                     <span>WhatsApp +91 98240 25435</span>
                 </a>
-                <a href="tel:+919824025435" data-cta="footer-call" className="flex items-center gap-3 text-sm text-white/60 group hover:text-emerald-bright transition-colors">
+                <a href="tel:+919824025435" data-cta="footer-call" className="flex min-h-11 items-center gap-3 text-sm text-white/60 group hover:text-emerald-bright transition-colors">
                     <Phone className="w-5 h-5 text-emerald-bright shrink-0" />
                     <span>+91 98240 25435</span>
                 </a>
@@ -171,7 +175,7 @@ const Footer = () => {
             <FooterGroup title="Quick Links">
               <nav aria-label="Quick links" className="flex flex-col gap-2.5">
                 {quickLinks.map((link, index) => (
-                  <Link key={index} to={link.to} data-cta={footerCta(link.to)} className="text-white/60 hover:text-white hover:translate-x-1 transition-ui text-sm flex items-center gap-2">
+                  <Link key={index} to={link.to} data-cta={footerCta(link.to)} className="flex min-h-6 items-center gap-2 text-white/60 hover:text-white hover:translate-x-1 transition-ui text-sm">
                     <span aria-hidden="true" className="w-1 h-1 rounded-full bg-emerald-bright" />
                     {link.label}
                   </Link>
@@ -182,7 +186,7 @@ const Footer = () => {
             <FooterGroup title="Our Expertise">
               <nav aria-label="Services" className="flex flex-col gap-2.5">
                 {services.map((link, index) => (
-                  <Link key={index} to={link.to} data-cta={footerCta(link.to)} className="text-white/60 hover:text-white hover:translate-x-1 transition-ui text-sm">
+                  <Link key={index} to={link.to} data-cta={footerCta(link.to)} className="inline-flex min-h-6 items-center text-white/60 hover:text-white hover:translate-x-1 transition-ui text-sm">
                     {link.label}
                   </Link>
                 ))}
@@ -191,7 +195,7 @@ const Footer = () => {
               <h4 className="font-display font-bold text-sm mb-3 mt-6 text-white/70 uppercase tracking-wider">Policy servicing</h4>
               <nav aria-label="Policy servicing" className="flex flex-col gap-2.5">
                 {servicing.map((link, index) => (
-                  <Link key={index} to={link.to} data-cta={footerCta(link.to)} className="text-white/60 hover:text-white hover:translate-x-1 transition-ui text-sm">
+                  <Link key={index} to={link.to} data-cta={footerCta(link.to)} className="inline-flex min-h-6 items-center text-white/60 hover:text-white hover:translate-x-1 transition-ui text-sm">
                     {link.label}
                   </Link>
                 ))}
@@ -202,14 +206,23 @@ const Footer = () => {
               <nav aria-label="Resources" className="flex flex-col gap-2.5">
                 {resources.map((link, index) => (
                   link.to ? (
-                    <Link key={index} to={link.to} data-cta={footerCta(link.to)} className="text-white/60 hover:text-white hover:translate-x-1 transition-ui text-sm">
+                    <Link key={index} to={link.to} data-cta={footerCta(link.to)} className="inline-flex min-h-6 items-center text-white/60 hover:text-white hover:translate-x-1 transition-ui text-sm">
                       {link.label}
                     </Link>
                   ) : (
-                    <a key={index} href={link.href} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white hover:translate-x-1 transition-ui text-sm">
+                    <a key={index} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center text-white/60 hover:text-white hover:translate-x-1 transition-ui text-sm">
                       {link.label}
                     </a>
                   )
+                ))}
+              </nav>
+
+              <h4 className="font-display font-bold text-sm mb-3 mt-6 text-white/70 uppercase tracking-wider">Latest stories</h4>
+              <nav aria-label="Latest stories" className="flex flex-col gap-2.5">
+                {latestPosts.map((post) => (
+                  <Link key={post.slug} to={`/blog/${post.slug}`} className="inline-flex min-h-6 items-start text-white/60 hover:text-white hover:translate-x-1 transition-ui text-sm leading-snug">
+                    {post.title}
+                  </Link>
                 ))}
               </nav>
 
@@ -234,22 +247,22 @@ const Footer = () => {
                 <Link
                   key={area.slug}
                   to={`/areas/${area.slug}`}
-                  className="text-white/60 hover:text-white transition-colors"
+                  className="inline-flex min-h-6 items-center text-white/60 hover:text-white transition-colors"
                 >
                   {area.name}
                 </Link>
               ))}
-              <Link to="/areas" className="text-emerald-bright hover:text-white transition-colors">All areas →</Link>
+              <Link to="/areas" className="inline-flex min-h-6 items-center text-emerald-bright hover:text-white transition-colors">All areas →</Link>
             </nav>
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-white/60 text-sm">
               &copy; {new Date().getFullYear()} Jigisha Kiran Shah. All rights reserved.
             </p>
             <div className="flex items-center gap-5">
-              <Link to="/sitemap" data-cta="footer-sitemap" className="text-white/60 hover:text-white text-sm transition-colors">
+              <Link to="/sitemap" data-cta="footer-sitemap" className="inline-flex min-h-6 items-center text-white/60 hover:text-white text-sm transition-colors">
                 Browse all pages
               </Link>
-              <Link to="/privacy" className="text-white/60 hover:text-white text-sm transition-colors">
+              <Link to="/privacy" className="inline-flex min-h-6 items-center text-white/60 hover:text-white text-sm transition-colors">
                 Privacy Policy
               </Link>
             </div>
