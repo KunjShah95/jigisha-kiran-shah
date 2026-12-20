@@ -14,7 +14,7 @@ export const AREAS: Area[] = [
   {
     slug: 'shela',
     name: 'Shela',
-    mapQuery: 'Applewoods Township, Shela, Ahmedabad 380058',
+    mapQuery: 'Applewoods Township, Shela, Ahmedabad 380057',
     intro:
       'Jigisha Kiran Shah is based in Shela itself — office at Orchid Legacy, D3-1303, Applewoods Township. Families in Shela, Applewoods, and nearby townships get in-person consultations at home or office, plus phone and WhatsApp support for policy servicing and claims.',
     landmarks: ['Applewoods Township', 'Orchid Legacy', 'Shela village centre', 'SP Ring Road connectivity'],
@@ -22,7 +22,7 @@ export const AREAS: Area[] = [
     faqs: [
       {
         q: 'Is there an LIC advisor in Shela, Ahmedabad?',
-        a: 'Yes. Jigisha Kiran Shah is based at Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad 380058, serving Shela families since 2004 with term, pension, child education and endowment plans. Call +91 98240 25435.',
+        a: 'Yes. Jigisha Kiran Shah is based at Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad 380057, serving Shela families since 2004 with term, pension, child education and endowment plans. Call +91 98240 25435.',
       },
       {
         q: 'Do you offer home visits in Shela?',

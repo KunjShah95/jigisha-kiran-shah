@@ -10,7 +10,7 @@ dashboard edits only she can make. Nothing here needs a developer.
 | Source | Name shown | Address shown | Hours shown | Reviews |
 |---|---|---|---|---|
 | Google Maps listing `ChIJRUiWe8SbXjkRm2ZbzN8ohAI` | Jigisha Kiran Shah | Orchid Legacy, D3-1303, Applewoods Twp Main Rd, Sarkhej, Shela, Ahmedabad **380057** | Mon–Sat **9–9**, Sun **9–2** | **5.0★ · 77** |
-| Website + schema (source of truth) | Jigisha Kiran Shah - LIC Advisor | Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad **380058** | Mon–Sat **9–6**, Sun **closed** | "70+" (accurate) |
+| Website + schema (source of truth) | Jigisha Kiran Shah - LIC Advisor | Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad **380057** | Mon–Sat **9–6**, Sun **closed** | "70+" (accurate) |
 | JustDial listing | Jigisha Kiran Shah | Near Jayhind High School, **Maninagar**, Daxini Society (old office) | **9–9** | **83** |
 | IDBF (ahmedabad.idbf.in) | JIGISHA KIRAN SHAH Life Insurance Advisor | E Block, Kalgi Apartments, Daxini Society, **Maninagar** (old office) | — | — |
 
@@ -26,7 +26,7 @@ Sign in at business.google.com → the Shela profile → **Info** (or "Edit prof
 1. **Hours — fix:** Monday–Saturday **9:00 AM – 6:00 PM**; **Sunday: Closed**.
    (Google currently shows 9–9 + Sunday 9–2. This is the change most likely to confuse
    AI answers and "open now" searches — do this one first.)
-2. **Address / PIN — fix:** PIN code **380058** (Google shows 380057). Keep the street line as
+2. **Address / PIN:** PIN code **380057** is correct (owner-confirmed 20 Dec 2026) — no PIN change needed. Keep the street line as
    Google has it (`Orchid Legacy, D3-1303, Applewoods Twp Main Rd`) — only the PIN changes.
    If the locality still says only "Sarkhej", that is Google's area label for the pin; leave the
    pin exactly where it is (it is correct), Shela is in the address line.
@@ -75,7 +75,7 @@ The existing listing carries **83 reviews** — that is the asset. Edit it, neve
 
 1. Log in to JustDial (the number on the listing is +91 98240 25435), open the listing
    "Jigisha Kiran Shah, Daxini Society/ Maninagar", choose **Edit / Claim → Update business details**.
-2. **Address →** `Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058`
+2. **Address →** `Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057`
 3. **Timings →** Monday–Saturday **9:00 AM–6:00 PM**, Sunday **Closed**
 4. **Name →** `Jigisha Kiran Shah` (exactly as on Google)
 5. If JustDial asks for address proof, upload any one: LIC agent ID card/letter showing the
@@ -190,4 +190,4 @@ Post 4 — button **Learn more** → https://www.jigishakiranshah.in/guides/lic-
 - `src/lib/llms.ts`: "Name on Google Maps" updated in `llms.txt` / `llms-full.txt` generation.
 - `docs/CITATIONS.md`: audit rows 1 and 7, review count (77), name rule and NAP block updated
   to the verified live state.
-- The website itself needed **no** data change: hours 9–6 and PIN 380058 were correct all along.
+- The website itself needed **no** data change: hours 9–6 and PIN 380057 were correct all along.

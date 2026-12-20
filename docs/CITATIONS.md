@@ -15,13 +15,13 @@ listing tells Google there are two businesses, and the map pack splits its trust
 
 | # | Where | What it shows | Status | Fix |
 |---|---|---|---|---|
-| 1 | **Google Maps / Business Profile** — "Jigisha Kiran Shah" | Orchid Legacy, D3-1303, Applewoods Twp Main Rd, Shela · **PIN now shows 380057 (wrong — confirmed 380058, 15 Dec 2026)** · locality labelled **Sarkhej** · hours now show **Mon–Sat 9–9 + Sun 9–2 (wrong — confirmed Mon–Sat 9–6, closed Sun)** · 5.0★ from **77 reviews** (verified live 15 Dec 2026 via treg Maps; was 73 on 8 Nov) · website → **this site** ✅ (fixed since November; was the LIC Saathi page) | 🔴 hours/PIN only | Owner (manages the profile, confirmed 15 Dec): in the GBP dashboard set **hours Mon–Sat 9:00 AM–6:00 PM, Sunday closed** and **PIN 380058**; check the pin sits on Orchid Legacy and the area reads Shela. Field-by-field packet: `docs/GBP-FIX-PACKET-2026-12-15.md` |
+| 1 | **Google Maps / Business Profile** — "Jigisha Kiran Shah" | Orchid Legacy, D3-1303, Applewoods Twp Main Rd, Shela · **PIN 380057 (owner-confirmed 20 Dec 2026)** · locality labelled **Sarkhej** · hours now show **Mon–Sat 9–9 + Sun 9–2 (wrong — confirmed Mon–Sat 9–6, closed Sun)** · 5.0★ from **77 reviews** (verified live 15 Dec 2026 via treg Maps; was 73 on 8 Nov) · website → **this site** ✅ (fixed since November; was the LIC Saathi page) | 🔴 hours only | Owner (manages the profile, confirmed 15 Dec): in the GBP dashboard set **hours Mon–Sat 9:00 AM–6:00 PM, Sunday closed**; check the pin sits on Orchid Legacy and the area reads Shela. Field-by-field packet: `docs/GBP-FIX-PACKET-2026-12-15.md` |
 | 2 | **LocalEye** (localeye.in) | E Block, Kalgi Apartments, Daxini Society, **Maninagar** 380008 · 9824025435 | 🔴 old address | Edit to the Shela NAP, or ask them to update it: contact@localeye.in / WhatsApp 9137002424 (the number on their site) |
 | 3 | **IDBF** (ahmedabad.idbf.in) | Same old **Maninagar** address | 🔴 old address | Claim and edit to the Shela NAP, or request removal |
 | 4 | **LIC Saathi** (official LIC agent page, code 01379839) | Her LIC agent microsite | ✅ | Ask the development officer whether the Saathi page can show the website link. Now in the site's `sameAs` |
 | 5 | **LinkedIn** profile + posts | Name, phone, "Ahmedabad", recent posts link www.jigishakiranshah.in | ✅ | Add the website to the profile's Contact info and Featured section; add the Shela location |
 | 6 | **YouTube** @jigishakiranshah4636 | Channel | ⚪ unchecked | Put the website and NAP in About |
-| 7 | **Justdial** | **Confirmed 15 Dec 2026:** listing at "Near Jayhind High School, Maninagar, Daxini Society" (old address), **83 reviews**, hours shown 9:00 AM–9:00 PM (wrong — confirmed Mon–Sat 9–6, closed Sun) | 🔴 old address + wrong hours | Claim/edit the existing listing (do **not** create a duplicate — the 83 reviews are the asset): address → Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad 380058; hours → Mon–Sat 9:00 AM–6:00 PM, Sunday closed; name → the Google Maps name "Jigisha Kiran Shah". Steps in `docs/GBP-FIX-PACKET-2026-12-15.md` |
+| 7 | **Justdial** | **Confirmed 15 Dec 2026:** listing at "Near Jayhind High School, Maninagar, Daxini Society" (old address), **83 reviews**, hours shown 9:00 AM–9:00 PM (wrong — confirmed Mon–Sat 9–6, closed Sun) | 🔴 old address + wrong hours | Claim/edit the existing listing (do **not** create a duplicate — the 83 reviews are the asset): address → Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad 380057; hours → Mon–Sat 9:00 AM–6:00 PM, Sunday closed; name → the Google Maps name "Jigisha Kiran Shah". Steps in `docs/GBP-FIX-PACKET-2026-12-15.md` |
 | 8 | Sulekha, AskLaila | Both list Ahmedabad LIC agents; **she is not listed** | ⬜ missing | Create listings with the NAP block below |
 | 9 | Policylane "Top 10+ LIC Advisors in Ahmedabad" (Dec 2025) | Ranks for "best LIC advisor Ahmedabad"; **she is not included** | ⬜ outreach | Email the editor with MDRT 2023/2024 and the website; ask to be added. This is an earned mention, not a paid link |
 | 10 | Bing Places | — | ⬜ missing | Import from Google once row 1 is fixed |
@@ -72,7 +72,7 @@ Google for her name. Recheck that monthly (§7).
 
 ```
 Jigisha Kiran Shah
-Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058
+Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057
 +91 98240 25435
 jkshahlic@gmail.com
 https://www.jigishakiranshah.in
@@ -85,7 +85,7 @@ Rules:
   all-caps "…Life Insurance Advisor" form at the Nov 2026 audit). Do not alternate between "Jigisha Shah",
   "JKS LIC", "Jigisha Kiran Shah Insurance" and "Shah Insurance". Pick one and never vary it.
 - **Phone:** one number. `+91 98240 25435` is the only number on the site, the GBP, and every listing.
-- **Address:** the full string above. If a platform only accepts a locality, use `Shela, Ahmedabad, Gujarat 380058`
+- **Address:** the full string above. If a platform only accepts a locality, use `Shela, Ahmedabad, Gujarat 380057`
   — never a different address.
 - **One office only (confirmed by Jigisha, Nov 2026):** the Shela office is the only office. Clients are served
   across all of Ahmedabad, and in Gandhinagar, by phone, WhatsApp and visits. Any listing that shows a **Maninagar** (or other) address

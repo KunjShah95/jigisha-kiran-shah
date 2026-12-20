@@ -92,7 +92,7 @@ const About = () => {
               </div>
               <p className="text-[11px] font-bold uppercase tracking-widest text-gold mb-2">{activeSlide.label}</p>
               <p className="text-lg font-semibold leading-snug mb-4">{activeSlide.caption}</p>
-              <p className="text-sm text-white/70 leading-relaxed">Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058 · Mon–Sat, 9am–6pm</p>
+              <p className="text-sm text-white/70 leading-relaxed">Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057 · Mon–Sat, 9am–6pm</p>
             </div>
           )}
           <button
@@ -149,7 +149,7 @@ const About = () => {
                       </div>
                       <p className="text-[11px] font-bold uppercase tracking-widest text-gold-light mb-2">{activeSlide.label}</p>
                       <p className="font-display text-2xl font-bold text-white leading-tight mb-3">{activeSlide.caption}</p>
-                      <p className="text-sm text-white/70 leading-relaxed">Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad 380058</p>
+                      <p className="text-sm text-white/70 leading-relaxed">Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad 380057</p>
                       <p className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-gold-light"><Clock className="w-3.5 h-3.5" aria-hidden="true" /> Mon–Sat · 9:00am–6:00pm</p>
                     </div>
                   )}

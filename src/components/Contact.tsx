@@ -89,7 +89,7 @@ const Contact = () => {
     {
       icon: MapPin,
       title: 'Office',
-      value:'Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058',
+      value:'Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057',
       link: 'https://share.google/VQAFgVhdk114U2ozd',
       cta: 'Get Directions'
     },

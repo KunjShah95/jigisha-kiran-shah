@@ -94,7 +94,7 @@ Also review these product statements with Jigisha:
 3. **GA4 (optional)** — create a property, then in Vercel → Project → Settings → Environment Variables (Production) add `VITE_GA4_ID=G-XXXXXXX` and redeploy. Mark `contact_whatsapp`, `contact_call`, `consultation_form_submit` as key events.
 4. **Bing Webmaster Tools** — import from Search Console (covers Copilot / ChatGPT search, which uses Bing).
 5. **Citations (same name, address, phone everywhere)** — Justdial, Sulekha, IndiaMART (business profile), Facebook page, LinkedIn, Apple Business Connect. Use exactly:
-   `Jigisha Kiran Shah - LIC Advisor · Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058 · +91 98240 25435`
+   `Jigisha Kiran Shah - LIC Advisor · Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057 · +91 98240 25435`
 6. **Independent mentions** — LIC branch / club newsletters, MDRT member stories, local Shela/Bopal society newsletters, a talk at a local RWA or school PTA on child-education planning. These count for more than directory listings for AI citations.
 
 ## 4. Reviews — ethical ask

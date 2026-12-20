@@ -21,7 +21,7 @@ Use exactly this NAP block everywhere:
 
 ```
 JIGISHA KIRAN SHAH Life Insurance Advisor
-Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058
+Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057
 +91 98240 25435
 jkshahlic@gmail.com
 https://www.jigishakiranshah.in
@@ -94,7 +94,7 @@ These are not self-published, so they carry real weight. One or two a month is a
 >
 > Hello,
 > Please list JIGISHA KIRAN SHAH Life Insurance Advisor at Orchid Legacy, D3-1303, Applewoods Township,
-> Shela, Ahmedabad, Gujarat 380058. Phone/WhatsApp: +91 98240 25435. Website:
+> Shela, Ahmedabad, Gujarat 380057. Phone/WhatsApp: +91 98240 25435. Website:
 > https://www.jigishakiranshah.in. Hours: Mon–Sat 9:00–18:00. Category: Insurance agency / LIC agent.
 > She has practised since 2004, is a two-time MDRT qualifier (2023, 2024), and serves clients across
 > Ahmedabad and Gandhinagar.

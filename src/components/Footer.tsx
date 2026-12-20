@@ -123,7 +123,7 @@ const Footer = () => {
               <div className="space-y-3 mb-5 lg:mb-8">
                 <a href="https://share.google/VQAFgVhdk114U2ozd" target="_blank" rel="noopener noreferrer" className="flex min-h-6 items-start gap-3 py-1 text-sm text-white/60 group hover:text-emerald-bright transition-colors">
                     <MapPin className="w-5 h-5 text-emerald-bright shrink-0 mt-0.5" />
-                    <span>Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058 <span className="whitespace-nowrap font-semibold">(Get directions)</span></span>
+                    <span>Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057 <span className="whitespace-nowrap font-semibold">(Get directions)</span></span>
                 </a>
                 <div className="flex items-start gap-3 text-sm text-white/60">
                     <Clock className="w-5 h-5 text-emerald-bright shrink-0 mt-0.5" aria-hidden="true" />
