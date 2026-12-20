@@ -4,7 +4,7 @@ import { Phone, MessageCircle, Mail, Loader2 } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 import { CONSULTATION_TERMS_SHORT } from '../lib/consultation-terms';
 import { firstTouchSummary } from '../lib/attribution';
-import { whatsappUrl, emailUrl, objectiveWhatsAppText, objectiveShortLabel } from '../lib/contact';
+import { whatsappUrl, emailUrl, objectiveWhatsAppText, objectiveShortLabel, openLinkInNewTab } from '../lib/contact';
 import { PHONE_DISPLAY } from '../lib/seo';
 
 /**
@@ -31,9 +31,12 @@ export default function CallbackCard({
 }) {
   const [form, setForm] = useState({ name: '', phone: '' });
   const [state, setState] = useState<'idle' | 'sending' | 'manual'>('idle');
+  const [error, setError] = useState('');
 
-  const onChange = (e: React.ChangeEvent<HTMLInputElement>) =>
+  const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setError('');
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  };
 
   const waText = objective
     ? objectiveWhatsAppText(objective)
@@ -65,7 +68,17 @@ export default function CallbackCard({
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const digits = form.phone.replace(/\D/g, '');
-    if (!form.name.trim() || digits.length < 10 || digits.length > 13) return;
+    // Say why instead of silently doing nothing: a 9-digit number used to
+    // look like a submitted form that never reached anyone.
+    if (!form.name.trim()) {
+      setError('Please add your name so Jigisha knows who to ask for.');
+      return;
+    }
+    if (digits.length < 10 || digits.length > 13) {
+      setError('Please enter a valid mobile number (10 digits, or with country code).');
+      return;
+    }
+    setError('');
 
     setState('sending');
     trackEvent('consultation_form_submit', {
@@ -74,9 +87,8 @@ export default function CallbackCard({
     });
 
     // Opened synchronously inside the handler so popup blockers allow it;
-    // if one still blocks it (some in-app browsers), navigate instead.
-    const url = whatsappUrl(message);
-    if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
+    // helper falls back to navigating only if the window was really blocked.
+    openLinkInNewTab(whatsappUrl(message));
     setState('manual');
   };
 
@@ -167,6 +179,8 @@ export default function CallbackCard({
             required
             autoComplete="tel"
             placeholder="10-digit mobile"
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'cb-error' : undefined}
             className="w-full px-4 py-3 rounded-xl bg-white text-midnight text-sm font-medium min-h-11 outline-none focus:ring-2 focus:ring-gold"
           />
         </div>
@@ -182,6 +196,11 @@ export default function CallbackCard({
           )}
           {state === 'sending' ? 'Sending' : 'Call me back'}
         </button>
+        {error && (
+          <p id="cb-error" role="alert" className="sm:col-span-3 text-sm font-semibold text-gold-light">
+            {error}
+          </p>
+        )}
       </form>
 
       <p className="mt-3 text-[11px] text-white/45 leading-relaxed">

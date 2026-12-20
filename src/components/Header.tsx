@@ -169,6 +169,7 @@ const Header = () => {
 
             <a
               href="tel:+919824025435"
+              data-cta="header-call"
               className={`hidden xl:inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap transition-colors mr-1 ${
                 isLightHeader ? 'text-ink hover:text-emerald-deep' : 'text-white hover:text-sage'
               }`}

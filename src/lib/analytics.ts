@@ -102,8 +102,15 @@ export function initAnalytics() {
     const href = anchor.getAttribute('href') || '';
     const props = anchor.dataset.cta ? { cta: anchor.dataset.cta } : undefined;
     if (href.startsWith('tel:')) trackEvent('contact_call', props);
-    else if (href.includes('wa.me/?')) trackEvent('share_whatsapp', props);
-    else if (href.includes('wa.me')) trackEvent('contact_whatsapp', props);
+    else if (href.includes('wa.me')) {
+      // Only explicit share/forward CTAs are share_whatsapp; every other
+      // wa.me link is a contact/lead action.
+      if (anchor.dataset.cta && anchor.dataset.cta.includes('share')) {
+        trackEvent('share_whatsapp', props);
+      } else {
+        trackEvent('contact_whatsapp', props);
+      }
+    }
     else if (href.startsWith('mailto:')) trackEvent('contact_email', props);
     else if (href.includes('share.google')) trackEvent('directions_click', props);
     else if (href === '/book' || href.startsWith('/book?')) trackEvent('booking_cta_click', props);

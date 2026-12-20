@@ -13,6 +13,27 @@ export function whatsappUrl(text?: string) {
 }
 
 /**
+ * Open a WhatsApp / email link in a new tab without losing the current page.
+ *
+ * `window.open(url, '_blank', 'noopener')` ALWAYS returns null: the spec says
+ * no handle is returned when noopener is requested. So the common
+ * `if (!window.open(...)) location.href = url` fallback navigated the visitor's
+ * own tab away on every single form submit, and the confirmation ("press send
+ * in WhatsApp") was never seen. Open without the feature string, drop the
+ * opener handle immediately, and only navigate when a popup blocker really
+ * refused the window.
+ */
+export function openLinkInNewTab(url: string) {
+  const win = window.open(url, '_blank');
+  if (win) {
+    win.opener = null;
+    return true;
+  }
+  window.location.assign(url);
+  return false;
+}
+
+/**
  * No-WhatsApp fallback: opens a pre-filled email draft to Jigisha.
  * A visitor on a desktop without WhatsApp Web can still leave a name and number.
  */

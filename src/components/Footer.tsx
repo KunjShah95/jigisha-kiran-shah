@@ -133,7 +133,7 @@ const Footer = () => {
                     <MessageCircle className="w-5 h-5 text-whatsapp shrink-0" aria-hidden="true" />
                     <span>WhatsApp +91 98240 25435</span>
                 </a>
-                <a href="tel:+919824025435" className="flex items-center gap-3 text-sm text-white/60 group hover:text-emerald-bright transition-colors">
+                <a href="tel:+919824025435" data-cta="footer-call" className="flex items-center gap-3 text-sm text-white/60 group hover:text-emerald-bright transition-colors">
                     <Phone className="w-5 h-5 text-emerald-bright shrink-0" />
                     <span>+91 98240 25435</span>
                 </a>

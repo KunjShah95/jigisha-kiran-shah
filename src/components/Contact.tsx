@@ -3,7 +3,7 @@ import { useSearchParams, useLocation, Link } from 'react-router-dom'
 import { Phone, MessageCircle, Mail, MapPin, Send, ChevronDown, Download } from 'lucide-react';
 import { Field, SelectField, NextSteps } from './lead-fields';
 import { INCOME_OPTIONS, INTEREST_OPTIONS, inputClass, optionLabel, leadMessage, TIME_OPTIONS } from '../lib/lead-fields';
-import { whatsappUrl, emailUrl } from '../lib/contact';
+import { whatsappUrl, emailUrl, openLinkInNewTab } from '../lib/contact';
 import { trackEvent } from '../lib/analytics';
 import { useSpotlight } from '../hooks/useSpotlight';
 import TrustStrip from './TrustStrip';
@@ -66,8 +66,7 @@ const Contact = () => {
     setIsSubmitting(true);
     trackEvent('consultation_form_submit', { form: 'contact', objective: formData.subject || 'none' })
     const url = whatsappUrl(buildMessage());
-    // Popup blockers (some in-app browsers) return null: navigate instead.
-    if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
+    openLinkInNewTab(url);
     setSent(true);
     setTimeout(() => setIsSubmitting(false), 1500);
   }
@@ -295,7 +294,7 @@ const Contact = () => {
                   className="w-full py-4 bg-midnight text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:bg-gold hover:text-white active:scale-[0.98] disabled:opacity-70 disabled:pointer-events-none transition-ui flex items-center justify-center gap-2 group overflow-hidden relative min-h-11"
                 >
                     <span className="relative z-10 flex items-center gap-2">
-                        {sent ? 'Opening WhatsApp…' : 'Send via WhatsApp'}
+                        {isSubmitting ? 'Opening WhatsApp…' : 'Send via WhatsApp'}
                          <Send size={18} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </span>
                    <div aria-hidden="true" className="absolute inset-0 bg-gold/10 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
@@ -310,7 +309,10 @@ const Contact = () => {
                 {sent && (
                   <div role="status" className="rounded-xl bg-gold/10 border border-gold/20 px-4 py-3">
                     <p className="text-sm text-gold-dark font-semibold">
-                      WhatsApp is open with your details — press send there to reach Jigisha. Prefer to talk? Call +91 98240 25435.
+                      WhatsApp is open with your details — press send there to reach Jigisha.
+                      {' '}
+                      Prefer to talk?{' '}
+                      <a href="tel:+919824025435" data-cta="contact-call">Call +91 98240 25435</a>.
                     </p>
                     <p className="text-sm text-gray-600 mt-1.5">
                       Know a family member who should hear this too?{' '}

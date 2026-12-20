@@ -4,9 +4,9 @@ import { MessageCircle, Link2, Check, Share2 } from 'lucide-react';
 /**
  * Forward-this-page row for plan/area pages. Guides and stories already carry
  * their own share rows; these pages didn't, yet they are the ones a spouse,
- * parent or business partner is most likely to be sent. The WhatsApp href
- * (`wa.me/?text=…`) is what the delegated analytics listener counts as
- * `share_whatsapp`, so forwards are measurable without any new wiring.
+ * parent or business partner is most likely to be sent. The anchor's
+ * `data-cta="share-whatsapp"` makes the delegated analytics listener count
+ * it as `share_whatsapp`, so forwards are measurable without new wiring.
  */
 export default function ShareButtons({ url, text }: { url: string; text: string }) {
   const [copied, setCopied] = useState(false);

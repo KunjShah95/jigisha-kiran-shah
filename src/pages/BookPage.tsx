@@ -5,7 +5,7 @@ import { useSEO } from '../hooks/useSEO';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { Field, SelectField, ConsentNote } from '../components/lead-fields';
 import { INTEREST_OPTIONS, inputClass, optionLabel, leadMessage, TIME_OPTIONS } from '../lib/lead-fields';
-import { whatsappUrl, emailUrl } from '../lib/contact';
+import { whatsappUrl, emailUrl, openLinkInNewTab } from '../lib/contact';
 import { trackEvent } from '../lib/analytics';
 import ConsultationTerms from '../components/ConsultationTerms';
 import TrustStrip from '../components/TrustStrip';
@@ -76,8 +76,7 @@ function WhatsAppBookingForm({ objective, from }: { objective: string; from: str
     trackEvent('booking_completed', { via: 'whatsapp', objective: d.topic || 'none' });
     trackEvent('contact_whatsapp', { cta: 'book-form' });
     const url = whatsappUrl(message);
-    // Popup blockers (some in-app browsers) return null: navigate instead.
-    if (!window.open(url, '_blank', 'noopener')) window.location.assign(url);
+    openLinkInNewTab(url);
     setSent(true);
   };
 
