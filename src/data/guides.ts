@@ -32,6 +32,9 @@ export interface Guide {
   sources?: { label: string; url: string }[];
   faqs: GuideFaq[];
   related: { label: string; to: string }[];
+  /** Content language; omitted means English. A Gujarati guide shares the
+   *  English slug and is served at /gu/guides/<slug> (hreflang pair). */
+  lang?: 'gu';
 }
 
 export const GUIDES: Guide[] = [
@@ -115,6 +118,7 @@ export const GUIDES: Guide[] = [
       { label: 'Surrendering an LIC policy', to: '/services/lic-surrender' },
       { label: 'Loan against your LIC policy', to: '/services/lic-policy-loan' },
       { label: 'Story: the lapsed policy a Satellite family revived', to: '/blog/the-lapsed-policy-a-satellite-family-revived' },
+      { label: 'Paying premium & checking policy status online', to: '/guides/lic-premium-payment-policy-status-online' },
       { label: 'Free policy review', to: '/services/policy-review-claims' },
     ],
   },
@@ -303,11 +307,11 @@ export const GUIDES: Guide[] = [
   {
     slug: 'lic-tax-benefit-80c-section-123',
     title: 'LIC and income tax in 2026–27: Section 80C, now Section 123',
-    seoTitle: 'LIC Tax Benefit 2026-27: 80C (Now Section 123) Explained',
+    seoTitle: 'LIC 80C Tax Benefit: ₹1.5 Lakh Deduction (Section 123)',
     metaDescription:
-      'From 1 April 2026, 80C is Section 123 of the Income-tax Act, 2025. Which LIC premiums qualify, the ₹1.5 lakh limit, the regime question and tax-free payouts.',
+      'Which LIC premiums qualify for the ₹1.5 lakh deduction, how 80C became Section 123 from April 2026, the old vs new regime question, and tax-free payouts.',
     date: '2026-11-08',
-    updated: '2026-11-09',
+    updated: '2026-12-20',
     readMinutes: 6,
     targetQuery: 'LIC tax benefit 80C 2026-27',
     kind: 'checklist',
@@ -529,6 +533,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
+      { label: 'Jeevan Utsav vs Jeevan Umang: which is better?', to: '/guides/jeevan-utsav-vs-jeevan-umang' },
       { label: 'Pension story: the retired teacher', to: '/blog/the-pension-that-arrived-before-the-milk' },
       { label: 'Retirement checklist for your 50s', to: '/blog/retirement-planning-ahmedabad-50s-checklist' },
       { label: 'Retirement & pension plans', to: '/services' },
@@ -611,6 +616,7 @@ export const GUIDES: Guide[] = [
     kind: 'comparison',
     intro: [
       'LIC Jeevan Utsav (Plan 771) and Jeevan Umang (Plan 745) both combine life cover with a future income, but their income and bonus rules differ. Utsav has a guaranteed income benefit of 10% of Basic Sum Assured under its terms and no bonus; Umang has an 8% survival benefit and may receive bonuses declared by LIC. Neither is a substitute for term cover sized to your family’s needs.',
+      'Short answer: there is no single better plan. Choose Jeevan Utsav if you want a shorter premium commitment and a fixed income that does not depend on bonuses. Choose Jeevan Umang if you can pay for 15–30 years and want a participating plan with possible bonus growth and a maturity benefit at age 100.',
       'The comparison below uses LIC’s current brochures for Utsav UIN 512N363V02 and Umang UIN 512N312V03, checked on 4 November 2026. Premiums, eligibility and benefits depend on age, chosen term and policy conditions. Read the latest brochure and personalized benefit illustration before applying.',
     ],
     comparison: {
@@ -621,6 +627,7 @@ export const GUIDES: Guide[] = [
         { label: 'When income starts', first: 'Start year depends on premium term: policy year 11 for 5–8 years paid, up to year 19 for a 16-year term', second: 'After the selected 15, 20, 25 or 30-year premium-paying term' },
         { label: 'How long benefits continue', first: 'Whole-life plan; no maturity benefit', second: 'Survival benefits up to the policy anniversary before age 100; maturity benefit at age 100' },
         { label: 'Premium-paying terms', first: '5 to 16 years', second: '15, 20, 25 or 30 years' },
+        { label: 'Best suited for', first: 'A shorter commitment with predictable, fixed income', second: 'A longer commitment with income plus possible bonus growth' },
       ],
     },
     sections: [
@@ -637,6 +644,18 @@ export const GUIDES: Guide[] = [
         paras: [
           'Jeevan Umang is a participating whole-life plan. Its current brochure lists 15, 20, 25 and 30-year premium terms, with an annual survival benefit of 8% of Basic Sum Assured after the premium-paying term. The policy can also receive bonuses declared by LIC; future bonus amounts are not guaranteed.',
           'Compare the cash-flow dates as well as the percentages. Utsav’s 10% benefit does not start immediately when premiums end; the start year follows LIC’s table. Umang’s 8% survival benefit runs up to the policy anniversary before age 100, with a maturity benefit at age 100. The two percentages alone do not tell you which policy provides better value.',
+        ],
+      },
+      {
+        heading: 'Quick verdict: which plan fits which situation',
+        paras: [
+          'Match the plan to the commitment you can keep for the full term, not to the percentage headline. The 10% and 8% figures start in different policy years and apply under different rules.',
+        ],
+        items: [
+          'You want to stop paying in 5–16 years and prefer a fixed income: look at Jeevan Utsav (Plan 771).',
+          'You can pay for 15–30 years and want a participating plan with a maturity benefit at 100: look at Jeevan Umang (Plan 745).',
+          'You need income to start next month from a lump sum you already hold: neither plan fits. That is an immediate annuity, such as Jeevan Akshay VII.',
+          'You have a home loan or young dependants: size term cover first. Neither savings plan substitutes for it.',
         ],
       },
       {
@@ -677,6 +696,18 @@ export const GUIDES: Guide[] = [
       {
         q: 'Does Jeevan Utsav replace term insurance?',
         a: 'No. Its life cover is modest compared with a term plan for the same premium. Families with loans or young dependants should size term cover first, then use Jeevan Utsav for a defined income goal.',
+      },
+      {
+        q: 'Jeevan Utsav vs Jeevan Umang: which gives more income?',
+        a: 'The headline rates are 10% of Basic Sum Assured for Utsav and 8% for Umang, but they begin in different policy years and Umang may add bonuses while Utsav does not. Do not compare the percentages alone: ask LIC for both benefit illustrations at the same age and Basic Sum Assured, then compare the annual income in each year.',
+      },
+      {
+        q: 'Is Jeevan Utsav or Jeevan Umang better for retirement?',
+        a: 'Neither is a pure retirement product. If you need pension income to start immediately from a corpus, an immediate annuity such as Jeevan Akshay VII fits better. If you are still earning and want whole-life income after a premium term, compare Utsav and Umang illustrations on the date you want income to start.',
+      },
+      {
+        q: 'Can I hold both Jeevan Utsav and Jeevan Umang?',
+        a: 'Multiple LIC policies can be held together, but more savings policies also mean more annual premium. Check total premium against your income, keep term cover and an emergency fund in place, and run the illustration for each before deciding.',
       },
     ],
     related: [
@@ -1132,17 +1163,17 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'lic-offices-in-ahmedabad',
-    title: 'LIC offices in Ahmedabad: Bopal, Chandkheda, Ellis Bridge — addresses and how to find your branch',
-    seoTitle: 'LIC Office Near Me in Ahmedabad: Bopal & Chandkheda Addresses',
+    title: 'LIC offices in Ahmedabad: Bopal, Chandkheda, Gota, Ellis Bridge — addresses and how to find your branch',
+    seoTitle: 'LIC Office Near Me in Ahmedabad: Bopal, Chandkheda & Gota',
     metaDescription:
-      'LIC office near me in Ahmedabad: Bopal, Chandkheda (85G) and Ellis Bridge addresses, plus how to find your servicing branch: +91 98240 25435.',
+      'LIC office near me in Ahmedabad: Bopal, Chandkheda (85G) and Gota addresses, plus how to find your servicing branch. Call +91 98240 25435.',
     date: '2026-12-16',
     updated: '2026-12-20',
     readMinutes: 4,
     targetQuery: 'LIC office near me Ahmedabad',
     kind: 'checklist',
     intro: [
-      'If you searched for the LIC office in Bopal or Chandkheda, you most likely need one of three things: to pay a premium or revive a policy, to submit a claim or maturity papers, or simply to find which branch services your policy. This page lists the offices Ahmedabad policyholders actually visit — and, just as important, how to check whether yours is the right counter.',
+      'If you searched for the LIC office in Bopal, Chandkheda or Gota, you most likely need one of three things: to pay a premium or revive a policy, to submit a claim or maturity papers, or simply to find which branch services your policy. This page lists the offices Ahmedabad policyholders actually visit — and, just as important, how to check whether yours is the right counter.',
       'LIC branch addresses change less often than phone numbers, but counters and working hours do move. Treat the addresses below as the starting point, and confirm on LIC\'s official branch locator (licindia.in/branch) before travelling.',
     ],
     sections: [
@@ -1152,8 +1183,9 @@ export const GUIDES: Guide[] = [
           'Bopal and South Bopal families usually deal with the Bopal satellite office first. Chandkheda, Motera and the New CG Road corridor are served by the Chandkheda branch office (branch code 85G).',
         ],
         items: [
-          'LIC of India, Bopal SO — Shop No. 6 to 9, Amrapali Complex, opposite S.P. Ring Road, Bopal, Ahmedabad 380058',
+          'LIC of India, Bopal SO (83ZT001) — Shop No. 6 to 9, Amrapali Complex, opposite S.P. Ring Road, Bopal, Ahmedabad 380058',
           'LIC of India, Chandkheda Branch (85G) — Madhusudan Building, 51 Shreepal Nagar, New CG Road, Chandkheda, Ahmedabad 382424',
+          'LIC of India, Gota SO (83TT002) — Shop No. 1 & 2, B-Block, Saral Residency, Satyam Vista Road, Gota, Ahmedabad 382481',
           'Ahmedabad Main Branch — Trishul, opposite Samartheshwar Temple, Law Garden, Ellis Bridge, Ahmedabad 380006',
         ],
       },
@@ -1189,7 +1221,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: 'How do I find the LIC office near me?',
-        a: 'Open LIC\'s branch locator at licindia.in/branch and allow location, or search "LIC office" on Google Maps. In Ahmedabad the main offices are Bopal (Amrapali Complex, S.P. Ring Road), Chandkheda (branch 85G, New CG Road) and the Ellis Bridge main branch. The nearest office is not always the one that services your policy — check your policy bond first.',
+        a: 'Open LIC\'s branch locator at licindia.in/branch and allow location, or search "LIC office" on Google Maps. In Ahmedabad the main offices are Bopal (Amrapali Complex, S.P. Ring Road), Chandkheda (branch 85G, New CG Road), Gota (Saral Residency, Satyam Vista Road) and the Ellis Bridge main branch. The nearest office is not always the one that services your policy — check your policy bond first.',
       },
       {
         q: 'Where is the LIC office in Bopal, Ahmedabad?',
@@ -1198,6 +1230,10 @@ export const GUIDES: Guide[] = [
       {
         q: 'Which LIC branch serves Chandkheda?',
         a: 'Chandkheda is served by LIC Branch Office 85G at Madhusudan Building, 51 Shreepal Nagar, New CG Road, Chandkheda, Ahmedabad 382424. Motera and New CG Road policyholders typically use this branch; confirm on the LIC branch locator before visiting.',
+      },
+      {
+        q: 'Where is the LIC office in Gota, Ahmedabad?',
+        a: 'LIC\'s Gota satellite office (83TT002) is listed at Shop No. 1 & 2, B-Block, Saral Residency, Satyam Vista Road, Gota, Ahmedabad 382481. Confirm current counter timings on LIC\'s branch locator (licindia.in/branch) before travelling, and check your policy bond first — servicing work usually belongs to the branch that issued your policy. Jigisha Kiran Shah, an LIC agent in Shela, can prepare the papers first: +91 98240 25435.',
       },
       {
         q: 'Can I do my policy work at any LIC branch in Ahmedabad?',
@@ -1213,14 +1249,790 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
+      { label: 'LIC office in Bopal: local advisor', to: '/areas/bopal' },
+      { label: 'LIC office in Chandkheda: local advisor', to: '/areas/chandkheda' },
+      { label: 'LIC office in Gota: local advisor', to: '/areas/gota' },
       { label: 'LIC claim documents checklist', to: '/guides/lic-claim-documents-checklist' },
       { label: 'Policy review & claim assistance', to: '/services/policy-review-claims' },
       { label: 'How to choose an LIC agent in Ahmedabad', to: '/guides/how-to-choose-lic-agent' },
       { label: 'Book a free consultation', to: '/contact' },
     ],
   },
+  {
+    slug: 'ai-layoffs-why-life-insurance-matters',
+    title: 'AI, layoffs and life insurance: why cover matters more when income is uncertain',
+    seoTitle: 'AI Layoffs & Life Insurance: Why Cover Matters More',
+    metaDescription:
+      'AI may change your job; it cannot cancel your home loan. What life insurance does and does not cover when income is uncertain, and the three numbers to check.',
+    date: '2026-12-20',
+    updated: '2026-12-20',
+    readMinutes: 7,
+    targetQuery: 'is life insurance necessary with AI layoffs',
+    kind: 'checklist',
+    intro: [
+      'Short answer: if someone depends on your income, cover matters more when that income is less certain, not less. Life insurance pays your family if you die. An emergency fund pays the bills if you are laid off. They do different jobs, and a family needs both.',
+      'AI tools are changing which jobs exist, and nobody can say how far that goes. This page stays with what a family can actually control: the loans, the school fees, the years a child still needs support, and the policies already in the drawer.',
+    ],
+    sections: [
+      {
+        heading: 'What AI and layoffs actually change for a family',
+        paras: [
+          'A job can end faster than a home loan. That is the planning fact behind all the noise. Whether the cause is a downturn, a company cutting costs or a team being restructured around new tools, the household budget does not move when the salary does.',
+          'What changes is the length of time between incomes. What does not change is that dependants still eat, school fees still fall due, and an EMI still arrives on the first of the month. Uncertainty makes the buffer more important, and makes cheap protection worth locking in early, while your age and health still price it low.',
+        ],
+      },
+      {
+        heading: 'What life insurance covers, and what it does not',
+        paras: [
+          'Term insurance pays your nominee if you die during the policy term. It does not pay you when you lose a job, and no LIC plan is an unemployment benefit. Anyone who sells a policy as protection against layoffs is describing the wrong product.',
+          'The honest split is: an emergency fund covers a gap in income, health insurance covers a hospital bill, and life insurance covers the years your family would be without your income for good. Disability or critical-illness cover sits in between and deserves its own conversation.',
+        ],
+        items: [
+          'Laid off, still alive: savings, a severance package and a new job do the work.',
+          'Laid off and hospitalised: health cover does the work.',
+          'Death while insured: the nominee gets the sum assured, which is what replaces your income for the family.',
+        ],
+      },
+      {
+        heading: 'The cover that disappears with the job',
+        paras: [
+          'Many employers provide group term life and group health cover. It is a real benefit while you are there, and it usually ends when you leave, whether you resign or are asked to go. That policy belongs to the employer.',
+          'A personal policy stays with you: your nominee, your premium, your maturity date. It survives a job change, can be revived after a lapse, and can be borrowed against or made paid-up when money gets tight. That is the difference between cover you rent from an employer and cover you own.',
+        ],
+      },
+      {
+        heading: 'Why the cheapest part is the one people delay',
+        paras: [
+          'Term insurance is priced on your age and health at the time you buy. Waiting a year costs more, and a medical event in the meantime can make cover unavailable at any price. That is the whole argument for buying it while you are employed and healthy, even if the payout feels abstract now.',
+          'Sizing it is the part that needs care: a common starting point is 10 to 15 times annual income, plus outstanding loans, minus existing cover and liquid savings. If your income has just dropped, size to the loans and the fixed years of expenses rather than the old salary.',
+        ],
+      },
+      {
+        heading: 'If your income just became uncertain: the order to do things in',
+        paras: [],
+        items: [
+          'Build the buffer first: 6 to 12 months of essential expenses. In a volatile field, push towards 18.',
+          'Keep the cover you have in force. Fixing a missed premium is cheaper than re-buying cover at a higher age.',
+          'Buy term cover while you are young and healthy, sized to loans plus income years.',
+          'Do not surrender an old policy to fund the emergency. A policy loan, a paid-up policy or a smaller premium mode usually costs less.',
+          'Update the nominee and the bank mandate on every policy while you are thinking about it.',
+          'Cut the premium mode before cutting the policy: monthly costs more in total but is easier on cash flow.',
+        ],
+      },
+      {
+        heading: 'What AI does not change',
+        paras: [
+          'AI can change which jobs exist. It cannot change the fact that people die, that dependants need money, and that loans outlive the person who signed them. A guess about the technology should not drive a decision that is really about those three things.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does life insurance cover job loss?',
+        a: 'No. Life insurance pays the nominee on death, or at maturity for savings plans. It does not pay you during unemployment. An emergency fund covers a gap in income and health insurance covers medical bills; keep them separate from life cover.',
+      },
+      {
+        q: 'Is life insurance still necessary if I might lose my job?',
+        a: 'Yes, if someone depends on your income. Cover is priced on your age and health when you buy it, so waiting until after a layoff can cost more or be refused. If cash is tight, use the grace period, a policy loan or a paid-up policy before surrendering.',
+      },
+      {
+        q: 'Should I stop paying my LIC policy after a layoff?',
+        a: 'Check the options first. There is a grace period, and after two years of premiums a policy can usually continue paid-up at a reduced sum assured. A loan against the policy keeps full cover, and a lapsed policy can usually be revived later. Surrender ends the cover permanently.',
+      },
+      {
+        q: 'Will AI replace my job?',
+        a: 'Nobody can answer that for a specific job, and anyone who claims certainty is guessing. The useful planning response works either way: keep a larger emergency buffer, hold cheap term cover while you are young and healthy, and review both when your income changes.',
+      },
+      {
+        q: 'How much life cover does my family need?',
+        a: 'A common starting point is 10 to 15 times annual income, plus outstanding loans, minus existing cover and liquid savings. Families with young children or a big home loan need more. The free protection check on this site runs those numbers in a few minutes.',
+      },
+    ],
+    related: [
+      { label: 'Laid off with an LIC policy? Your options', to: '/guides/laid-off-lic-policy-what-to-do' },
+      { label: 'Term insurance in Ahmedabad', to: '/services/term-insurance' },
+      { label: 'Revive, paid-up, loan or surrender?', to: '/guides/lic-revival-vs-surrender-vs-paid-up' },
+      { label: 'Free protection check', to: '/protection-check' },
+    ],
+  },
+  {
+    slug: 'laid-off-lic-policy-what-to-do',
+    title: 'Laid off with an LIC policy? What to do with the premium, the loan and the cover',
+    seoTitle: 'Laid Off? What to Do With Your LIC Policy | Premium Options',
+    metaDescription:
+      'Lost your job and have an LIC policy? Check the grace period, then compare paid-up, policy loan, premium mode and revival before you surrender anything.',
+    date: '2026-12-20',
+    updated: '2026-12-20',
+    readMinutes: 6,
+    targetQuery: 'what to do with LIC policy after job loss',
+    kind: 'checklist',
+    intro: [
+      'Short answer: do not surrender first. In order, check the grace period and your auto-debit, compare a paid-up policy and a policy loan, switch the premium mode if cash flow is the problem, and only then consider surrender. A lapsed policy can usually be revived later; a surrendered one cannot.',
+      'This page is the practical version for someone whose salary just stopped. An old policy is often the cheapest cover you will ever own, because it was priced at your younger age.',
+    ],
+    comparison: {
+      columns: ['Option', 'What you keep', 'What it costs'],
+      rows: [
+        { label: 'Keep paying (smaller mode)', first: 'Full cover, bonuses and the maturity date', second: 'The premium in instalments; the yearly total is a little higher' },
+        { label: 'Make it paid-up', first: 'Reduced cover to the original maturity date, plus bonuses already declared', second: 'The gap between full and reduced cover; needs at least two years of premiums' },
+        { label: 'Policy loan', first: 'Full cover and bonuses', second: 'Interest; the loan is deducted at maturity or claim' },
+        { label: 'Revive later', first: 'Everything, if revived within the window', second: 'Arrears plus interest, a health declaration, sometimes medicals' },
+        { label: 'Surrender', first: 'A one-time payment', second: 'Cover and future bonuses end for good, usually for less than the premiums paid' },
+      ],
+    },
+    sections: [
+      {
+        heading: 'The first 30 days: do not miss a premium by accident',
+        paras: [
+          'Most policies run on NACH auto-debit. If the salary account is empty, the debit fails and the policy can lapse without a notice reaching you. Find the due date, keep enough in the account, or cancel the mandate deliberately if you want to stop.',
+          'A grace period follows the due date: typically 15 days for monthly mode and 30 days for other modes. Within it the cover is still on. After it, the policy is lapsed, which is not the same as surrendered.',
+        ],
+      },
+      {
+        heading: 'Before you touch the policy, gather four things',
+        paras: [],
+        items: [
+          'The policy bond or the policy number, so the plan, premium and sum assured are known.',
+          'The last premium receipt, or a portal login, for the current status.',
+          'Any loan outstanding against the policy.',
+          'The nominee registered on it, and whether it is still the right person.',
+        ],
+      },
+      {
+        heading: 'If money is tight for a few months, not forever',
+        paras: [
+          'A policy loan is usually the cheapest way to keep full cover while cash is short. LIC lends against the surrender value of an endowment or money-back policy, the cover continues, and the loan plus interest is settled from the maturity or claim. Term plans have no surrender value, so they do not qualify.',
+          'A monthly or quarterly mode spreads the premium. It costs slightly more over a year, but keeping a policy alive on a smaller income is easier than reviving it later.',
+        ],
+      },
+      {
+        heading: 'If the gap is longer: paid-up now, revive later',
+        paras: [
+          'After two full years of premiums, a policy that stops paying usually becomes paid-up: a reduced sum assured, payable at the original maturity date, with the bonuses already declared. You keep some cover and owe nothing more.',
+          'If you find work later, revival restores the full cover, the original date and the nominee, usually within five years of the first unpaid premium and before maturity. The cost is the arrears plus interest and a health declaration. Revival is generally cheaper than buying equivalent cover at your current age.',
+        ],
+      },
+      {
+        heading: 'The employer cover you just lost',
+        paras: [
+          'Group life and health cover from an employer usually ends with the job. Ask HR when it stops and whether a conversion option exists, then check what your own policies already cover. If you have dependants and no personal term plan, that gap is the first thing to close once income returns.',
+        ],
+      },
+      {
+        heading: 'When surrender is the right answer',
+        paras: [
+          'Surrender fits when the policy genuinely does not match your life any more: the premium is large, the cover is small, and you hold better cover elsewhere. Even then, get the surrender quote and the paid-up value in writing and compare them. The branch quotes both; nobody can estimate them accurately without the policy.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I pause LIC premium payments?',
+        a: 'There is no formal pause. What exists: the grace period after each due date, a paid-up policy after two years of premiums (reduced cover, no further premiums), a policy loan, and revival if the policy lapses. Each has a different effect on cover, so compare before choosing.',
+      },
+      {
+        q: 'Will I lose my LIC policy if I stop paying?',
+        a: 'It lapses and the life cover stops. If at least two years of premiums were paid, it usually becomes paid-up with a reduced sum assured payable at maturity. A lapsed policy can usually be revived within the revival window by paying arrears with interest.',
+      },
+      {
+        q: 'Can I get a policy loan if I am unemployed?',
+        a: 'Eligibility comes from the surrender value of the policy, not your salary. An endowment, money-back or whole-life policy with a surrender value can usually be borrowed against, while term plans cannot. The exact loan amount is quoted by LIC against the policy.',
+      },
+      {
+        q: 'Does my employer’s life insurance continue after a layoff?',
+        a: 'Usually not. Group cover is a benefit of employment and typically ends on your last day, sometimes with a short conversion window. Ask HR for the exact date, then count only the policies you own when working out your family’s cover.',
+      },
+      {
+        q: 'Should I surrender my LIC policy after a layoff?',
+        a: 'It is the last option, because surrender ends the cover permanently and usually pays less than the premiums paid. Compare the surrender quote with the paid-up value and the loan amount first; a free policy review can put all three numbers side by side.',
+      },
+    ],
+    related: [
+      { label: 'AI, layoffs and why cover matters more', to: '/guides/ai-layoffs-why-life-insurance-matters' },
+      { label: 'Revive, paid-up, loan or surrender?', to: '/guides/lic-revival-vs-surrender-vs-paid-up' },
+      { label: 'Loan against an LIC policy', to: '/services/lic-policy-loan' },
+      { label: 'LIC premium payment & policy status', to: '/resources' },
+    ],
+  },
+  {
+    slug: 'term-insurance-freelancers-gig-workers',
+    title: 'No employer cover? Term insurance for freelancers and gig workers',
+    seoTitle: 'Term Insurance for Freelancers & Gig Workers in India',
+    metaDescription:
+      'No group cover from an employer? How freelancers and gig workers size term insurance on irregular income, pay the premium in lean months, and keep the policy alive.',
+    date: '2026-12-20',
+    updated: '2026-12-20',
+    readMinutes: 6,
+    targetQuery: 'term insurance freelancer india',
+    kind: 'persona',
+    intro: [
+      'Short answer: without an employer, nobody provides your family’s life cover but you. A personal term plan, sized on the years your family needs your income rather than this month’s invoice, is the cheapest protection you can buy, and it does not end when a client does.',
+      'Freelancers, contractors and gig workers in Ahmedabad and elsewhere usually have irregular income and no group cover. This page is about making the policy fit that income.',
+    ],
+    sections: [
+      {
+        heading: 'The gap: no group cover',
+        paras: [
+          'A salaried employee often gets group term cover from the employer, and loses it on leaving. If you never had an employer, you never had that cover at all. The first step is knowing what your family would actually need, not what a brochure says.',
+        ],
+      },
+      {
+        heading: 'Sizing on irregular income',
+        paras: [
+          'Use a normal year, not your best month. Take the income you could reasonably expect in an average year, multiply by 10 to 15, add personal and home loans, and subtract existing cover and savings. If income swings, size on the conservative year and add the fixed costs your family could not cut.',
+          'Business liabilities matter too. A loan in your own name is family debt; a company loan may not be. Separate the two before choosing a sum assured.',
+        ],
+      },
+      {
+        heading: 'Paying the premium in a lean month',
+        paras: [],
+        items: [
+          'Choose annual or half-yearly mode if cash flow allows: it costs less than monthly over a year.',
+          'Keep one month of premium in a separate account, not in the business.',
+          'If a month is tight, the grace period still covers you; a missed premium beyond it is what lapses the policy.',
+          'Do not auto-debit from the account that pays business expenses.',
+        ],
+      },
+      {
+        heading: 'Documents an LIC proposal may ask a self-employed person for',
+        paras: [
+          'Underwriting is individual, and LIC decides what it needs. Keep the basics ready: PAN, Aadhaar, bank statements, income tax returns or other income proof, and medical reports if age or sum assured triggers them. An advisor can tell you the current list before you apply.',
+        ],
+      },
+      {
+        heading: 'Health cover and the rest of the stack',
+        paras: [
+          'Term insurance protects your family after you. Health cover protects your savings while you are alive, and a freelancer without employer health cover is one hospital bill away from draining the business. An emergency fund of 6 to 12 months comes first, then health and life cover, then savings plans.',
+        ],
+      },
+      {
+        heading: 'Why the policy should outlast the work',
+        paras: [
+          'A client ending is like a job ending, and a personal policy survives both, provided the premium is paid. Register the nominee properly, keep the policy details with your family, and review the cover when the business grows or a loan is added.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can a freelancer buy term insurance?',
+        a: 'Yes. A term plan is bought by an individual, not by an employer, so self-employment is no barrier. LIC underwrites your age, health and income proof and decides the terms; the cover is yours whatever happens to your clients.',
+      },
+      {
+        q: 'How much term cover does a freelancer need?',
+        a: 'A common starting point is 10 to 15 times a normal year’s income, plus personal loans, minus savings and existing cover. Use the conservative year if income is irregular, and add fixed family costs you could not cut. The free protection check runs the numbers.',
+      },
+      {
+        q: 'What counts as income proof for a self-employed applicant?',
+        a: 'Usually income tax returns, bank statements and business financials. LIC decides what it needs for your sum assured and age, and may ask for medical tests. Check the current list with your advisor before applying so the proposal is not delayed.',
+      },
+      {
+        q: 'Is term insurance worth it if I have no dependants?',
+        a: 'Lower priority. With no dependants, an emergency fund and health cover come first. Revisit term cover when someone starts relying on your income, and note that buying later costs more.',
+      },
+    ],
+    related: [
+      { label: 'AI, layoffs and why cover matters more', to: '/guides/ai-layoffs-why-life-insurance-matters' },
+      { label: 'Term insurance in Ahmedabad', to: '/services/term-insurance' },
+      { label: 'Family financial protection planning', to: '/services/family-financial-protection' },
+      { label: 'Free protection check', to: '/protection-check' },
+    ],
+  },
+  {
+    slug: 'lic-premium-payment-policy-status-online',
+    title: 'Paying your LIC premium online and checking policy status',
+    seoTitle: 'LIC Premium Payment Online & Policy Status Check: Step by Step',
+    metaDescription:
+      'How to check your LIC policy status, pay a premium safely on LIC’s own site, keep the receipt, understand the grace period and what to do if a payment does not show.',
+    date: '2026-12-20',
+    updated: '2026-12-20',
+    readMinutes: 5,
+    targetQuery: 'how to pay LIC premium online',
+    kind: 'checklist',
+    intro: [
+      'Short answer: check the policy first on LIC’s own site (licindia.in), then pay there or through an authorised channel, and keep the receipt until the payment shows in the policy status. Never pay a premium through a link sent on WhatsApp or SMS, even if it looks like LIC: type the address yourself.',
+      'These are the steps I go through with policyholders in Ahmedabad when a premium is due or a payment seems to have vanished. If anything below does not match your policy, a branch or your advisor can check it with the policy number.',
+    ],
+    sections: [
+      {
+        heading: 'Check the policy before paying',
+        paras: [
+          'Have three things ready: the policy number (on the policy bond or the last receipt), the policyholder’s date of birth, and the mobile number registered with LIC.',
+        ],
+        items: [
+          'Open licindia.in and go to the customer portal / policy status, enter the policy number and date of birth, or log in if you have registered.',
+          'Check the premium amount and due date against your last receipt. A different amount is usually a rider, a changed mode or arrears from a late payment.',
+          'Check the status: in force, lapsed or paid-up. Paying a lapsed policy’s premium does not automatically restore it; revival is a separate process.',
+          'Check the nominee and bank details while you are there. Wrong nominee details are the most common surprise at claim time.',
+        ],
+      },
+      {
+        heading: 'Pay the premium safely',
+        paras: [],
+        items: [
+          'Type licindia.in into the address bar, or use the official LIC app. Bookmark the page you use so you never need to follow a link from a message.',
+          'LIC accepts payment by net banking, debit or credit card and UPI where offered, plus auto-debit / ECS, the branch counter or your agent.',
+          'Enter the policy number, confirm the policyholder’s name and the amount on the confirmation screen before you approve.',
+          'Save the receipt as a PDF and note the transaction reference. A payment is only proven by the receipt, not by the bank SMS alone.',
+        ],
+      },
+      {
+        heading: 'The grace period is the real deadline',
+        paras: [
+          'LIC allows a grace period after the due date: 15 days for policies paid monthly, and a month (at least 30 days) for other modes. Cover continues during the grace period, but if the policyholder dies before the premium is paid, LIC may deduct the unpaid premium from the claim.',
+          'After the grace period the policy lapses. A lapsed policy can usually be revived within a few years by paying arrears with interest, and often a health declaration. Reviving is normally cheaper than buying fresh cover at an older age.',
+        ],
+      },
+      {
+        heading: 'If the payment does not show up',
+        paras: [],
+        items: [
+          'Do not pay a second time. Duplicate payments are refundable, but they take weeks.',
+          'Check the status again after the payment settles: UPI and cards are usually same day, net banking can take longer.',
+          'If it still shows unpaid, take the receipt and the bank transaction reference to the servicing branch or your advisor and ask them to trace it.',
+          'If the money left your account but LIC has no record, your bank and the branch can reconcile it with the transaction ID.',
+        ],
+      },
+      {
+        heading: 'When it is better to talk to a person',
+        paras: [
+          'The online steps handle an in-force policy with a due premium. Ask for help when the policy is lapsed, the nominee is wrong, the policy was sold by an agent who has left, or a claim is involved. These are handled through forms and the branch, and going to the right one first saves months.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How can I check my LIC policy status online?',
+        a: 'Go to licindia.in, open the customer portal and enter the policy number with the policyholder’s date of birth, or log in to your registered account. You can also check at the servicing branch or through your LIC agent. The status shows whether the policy is in force, lapsed or paid-up, plus the next premium due.',
+      },
+      {
+        q: 'Can I pay my LIC premium through any app or website?',
+        a: 'Pay only through LIC’s own site or app, an authorised bank, the branch or your agent. Third-party links sent on WhatsApp or SMS are a common fraud. Type licindia.in yourself and confirm the policyholder name and amount before approving.',
+      },
+      {
+        q: 'What is the grace period for an LIC premium?',
+        a: '15 days after the due date for monthly mode, and one month (at least 30 days) for quarterly, half-yearly or yearly mode. Cover continues in that window. If a premium is missed beyond it, the policy lapses and needs revival.',
+      },
+      {
+        q: 'What happens if I miss an LIC premium?',
+        a: 'After the grace period the policy lapses, and bonuses and cover stop. It can usually be revived within the revival period by paying arrears with interest and, often, a health declaration. If the policy has run long enough, a paid-up value also exists. Compare revival, paid-up and surrender before deciding.',
+      },
+      {
+        q: 'I paid but the LIC policy still shows unpaid. What should I do?',
+        a: 'Keep the receipt, wait for the payment to settle, and check again. If it still shows unpaid, take the receipt and bank transaction reference to the servicing branch before paying again. Double payments get refunded, but slowly.',
+      },
+    ],
+    sources: [
+      { label: 'LIC India — official website and customer portal', url: 'https://licindia.in' },
+      { label: 'LIC India — FAQs on premium payment and policy servicing', url: 'https://licindia.in/faqs' },
+      { label: 'LIC India — policy conditions', url: 'https://licindia.in/policy-conditions' },
+    ],
+    related: [
+      { label: 'Revive a lapsed LIC policy', to: '/services/lic-policy-revival' },
+      { label: 'Free policy review', to: '/services/policy-review-claims' },
+      { label: 'Revive vs surrender vs paid-up', to: '/guides/lic-revival-vs-surrender-vs-paid-up' },
+      { label: 'Find a lost policy', to: '/services/lic-policy-tracing' },
+      { label: 'LIC links and resources', to: '/resources' },
+    ],
+  },
+  {
+    slug: 'lic-surrender-value-explained',
+    title: 'LIC surrender value: what you get if you stop a policy',
+    seoTitle: 'LIC Surrender Value: Guaranteed vs Special, Explained',
+    metaDescription:
+      'What LIC pays when you surrender: guaranteed vs special surrender value, when a policy has none, how to get an exact quote, and why paid-up or a loan often beats surrendering.',
+    date: '2026-12-22',
+    updated: '2026-12-22',
+    readMinutes: 5,
+    targetQuery: 'LIC surrender value',
+    kind: 'comparison',
+    intro: [
+      'Short answer: when you stop an LIC policy, LIC pays the higher of two figures, the guaranteed surrender value (a fixed percentage of the premiums you have paid, from LIC’s own table) or the special surrender value (LIC’s calculation from the paid-up value). The exact amount is quoted by LIC for your policy; nobody can give it precisely without the policy details.',
+      'I go through these numbers with families in Ahmedabad before they surrender, because surrender is the only option that ends the cover for good. Very often a paid-up policy or a loan keeps more of what they paid.',
+    ],
+    comparison: {
+      columns: ['Option', 'What you keep', 'What it costs'],
+      rows: [
+        { label: 'Surrender', first: 'A one-time payout, the higher of GSV and SSV, minus any loan', second: 'The life cover, future bonuses and the maturity amount, permanently' },
+        { label: 'Make it paid-up', first: 'Reduced life cover until the original maturity date, plus bonuses already declared', second: 'Future bonuses and the gap between the full and reduced sum assured; needs two full years of premium' },
+        { label: 'Loan against the policy', first: 'The full cover, bonuses and maturity date', second: 'Interest at LIC’s rate; the loan and interest are deducted at maturity or claim if not repaid' },
+      ],
+    },
+    sections: [
+      {
+        heading: 'The two surrender values, in plain words',
+        paras: [
+          'The guaranteed surrender value is contractual: LIC’s table sets a percentage of the premiums paid, growing with each completed policy year. The special surrender value is LIC’s own calculation, built from the paid-up value and the years left to maturity, and it is usually higher once a policy is older.',
+          'Both are low in the early years, because the first premiums mostly pay for cover and costs. That is why an early surrender so often returns much less than was paid in.',
+        ],
+      },
+      {
+        heading: 'When there is no surrender value at all',
+        paras: [],
+        items: [
+          'Term plans: pure protection has no savings component, so there is nothing to surrender.',
+          'Policies with less than two full years of premium paid.',
+          'A policy with an outstanding loan: the surrender value is reduced by the loan and its interest, and can be eaten up entirely.',
+        ],
+      },
+      {
+        heading: 'How to get the exact figure for your policy',
+        paras: [
+          'Have the policy number and the policy bond ready. LIC’s customer portal shows basic details, but the exact surrender quote usually comes from the servicing branch, your agent, or a written request. Ask for four numbers in the same visit, not just one:',
+        ],
+        items: [
+          'Surrender value today (guaranteed and special)',
+          'Paid-up sum assured if you stop paying',
+          'Loan available against the policy, and the current interest rate',
+          'Revival arrears with interest, if the policy has lapsed',
+        ],
+      },
+      {
+        heading: 'Compare before you surrender',
+        paras: [
+          'Surrender is the only one of the four options that cannot be undone. If the need is temporary, a policy loan keeps everything intact. If the premium is simply too heavy but the family still needs some cover, a paid-up policy keeps a reduced sum assured until maturity. If the policy is already lapsed and the need is real, revival is usually cheaper than buying the same cover at an older age.',
+        ],
+      },
+      {
+        heading: 'The process, if you decide to do it',
+        paras: [],
+        items: [
+          'Go to the servicing branch with the original policy bond (or apply for a duplicate if it is lost).',
+          'Fill the discharge form and the bank mandate (NEFT), with a cancelled cheque or passbook copy in the policyholder’s name.',
+          'Carry KYC and PAN. PAN matters for tax because LIC deducts TDS on the income part of some surrenders.',
+          'Check the tax effect: deductions already claimed under 80C can be reversed in the year of surrender. The tax guide below explains when proceeds are taxable.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much will I get if I surrender my LIC policy?',
+        a: 'The higher of the guaranteed surrender value and the special surrender value, minus any outstanding loan. LIC quotes the exact figure for your policy; anyone giving a precise amount without the policy details is guessing. Early surrenders return much less than the premiums paid.',
+      },
+      {
+        q: 'Is surrender value the same as paid-up value?',
+        a: 'No. Paid-up value is the reduced sum assured you keep if you stop paying but the policy stays alive until maturity, plus bonuses already declared. Surrender value is the cash LIC pays if you end the policy now. Paid-up keeps cover; surrender ends it.',
+      },
+      {
+        q: 'Can I surrender a policy in the first year?',
+        a: 'Usually not for a value: a policy normally needs at least two full years of premium before a surrender value exists. Before that, stopping payment simply lapses it, and it can be revived later within the revival period.',
+      },
+      {
+        q: 'Is surrender taxable?',
+        a: 'It can be. The gain on surrender is income in LIC’s eyes for many policies and TDS may be deducted, and 80C deductions claimed on paid premiums can be reversed in the year you surrender. Maturity of a qualifying policy is different and usually tax-free. Ask LIC for the tax statement and see the tax guide.',
+      },
+    ],
+    sources: [
+      { label: 'LIC India — policy conditions (surrender, paid-up, loans)', url: 'https://licindia.in/policy-conditions' },
+      { label: 'LIC India — FAQs', url: 'https://licindia.in/faqs' },
+    ],
+    related: [
+      { label: 'LIC policy revival', to: '/services/lic-policy-revival' },
+      { label: 'Surrendering an LIC policy (service)', to: '/services/lic-surrender' },
+      { label: 'Loan against your LIC policy', to: '/services/lic-policy-loan' },
+      { label: 'Revive vs surrender vs paid-up', to: '/guides/lic-revival-vs-surrender-vs-paid-up' },
+      { label: 'LIC and income tax in 2026–27', to: '/guides/lic-tax-benefit-80c-section-123' },
+      { label: 'Paying premium & checking status online', to: '/guides/lic-premium-payment-policy-status-online' },
+    ],
+  },
+  {
+    slug: 'jeevan-labh-vs-new-endowment',
+    title: 'Jeevan Labh vs New Endowment: which LIC savings plan fits your goal?',
+    seoTitle: 'Jeevan Labh vs New Endowment Plan: Which LIC Endowment to Choose',
+    metaDescription:
+      'Two LIC endowment plans with maturity plus bonuses. Jeevan Labh finishes premiums early over 16/21/25-year terms; New Endowment runs longer terms. How to pick.',
+    date: '2026-12-22',
+    updated: '2026-12-22',
+    readMinutes: 5,
+    targetQuery: 'jeevan labh vs new endowment',
+    kind: 'comparison',
+    intro: [
+      'Short answer: both are savings-with-cover plans that pay the sum assured plus bonuses on maturity. Jeevan Labh (table 936) is a limited-premium plan with 16, 21 or 25-year terms and premiums paid over a shorter period, so it suits a dated goal. New Endowment (table 914) offers longer terms with the premium spread across the whole term, so it suits a longer horizon and a lower yearly outgo for the same cover.',
+      'Neither is a term plan or a high-return investment. If you have no dependants’ cover yet, term insurance comes first; I explain that order on every consultation.',
+    ],
+    comparison: {
+      columns: ['', 'Jeevan Labh (936)', 'New Endowment (914)'],
+      rows: [
+        { label: 'Premium paying', first: 'Limited: 10, 15 or 16 years, whatever the policy term', second: 'Spread across the policy term' },
+        { label: 'Policy term', first: '16, 21 or 25 years', second: 'A wide range of terms, commonly 12 to 35 years' },
+        { label: 'What you get', first: 'Sum assured plus bonuses at maturity', second: 'Sum assured plus bonuses at maturity' },
+        { label: 'Best for', first: 'A milestone with a known year: a child’s college, a home down payment', second: 'A long, flexible horizon where yearly premium matters' },
+        { label: 'Life cover', first: 'Through the policy term', second: 'Through the policy term' },
+      ],
+    },
+    sections: [
+      {
+        heading: 'Where Jeevan Labh wins',
+        paras: [
+          'Labh is built for a deadline. Because premiums stop years before maturity, the policy becomes emotionally and financially lighter: you finish paying, then wait for the date. If your goal is “₹X in 2038”, a 16-year term with 10 years of premium lines up well.',
+        ],
+      },
+      {
+        heading: 'Where New Endowment wins',
+        paras: [
+          'New Endowment gives you more term for the same sum assured, which lowers the yearly premium, and it stretches the cover further into the future. For someone planning for retirement age or a very long horizon, that flexibility is worth more than an early finish.',
+        ],
+      },
+      {
+        heading: 'What neither plan does',
+        paras: [
+          'Neither replaces term insurance: for the same premium, term cover is many times larger, and it is what your family actually needs if the earner dies. Neither is a return champion either: endowments typically work out to around 5–6% a year over the full term. They are discipline instruments, not growth instruments.',
+        ],
+      },
+      {
+        heading: 'How to choose in one sitting',
+        paras: [],
+        items: [
+          'Name the goal and the year you need the money. A known year favours Jeevan Labh.',
+          'Compare the yearly premium with what you can comfortably pay for the whole paying period, not just this year.',
+          'Check the family’s term cover first. If it is thin, fix that before adding savings.',
+          'Ask for both LIC illustrations at your age and the sum assured you want, then compare the maturity amount against the goal, not just against each other.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which is better, Jeevan Labh or New Endowment?',
+        a: 'Neither is universally better. Jeevan Labh suits a dated milestone because premiums finish early; New Endowment suits a long horizon with a lower yearly premium. Decide by goal year and cash flow, and compare official LIC illustrations at your own age.',
+      },
+      {
+        q: 'Can I have both?',
+        a: 'Yes, and some families do: New Endowment for a long-term base and Jeevan Labh timed to a specific milestone. Keep the total premium affordable across both, and protect them with enough term cover.',
+      },
+      {
+        q: 'Do these plans have a premium calculator?',
+        a: 'There is no single premium figure: it depends on your age, sum assured, term and the plan. Online calculators that ignore those inputs mislead. LIC’s illustration for your exact numbers is the only reliable quote.',
+      },
+      {
+        q: 'Are endowment plans taxable?',
+        a: 'Qualifying policies are usually tax-free at maturity under the current rules, and the premiums may qualify for deduction. High-premium policies have limits. The tax guide on this site covers the 2026–27 position; confirm with your tax advisor.',
+      },
+    ],
+    sources: [
+      { label: 'LIC India — endowment plans and current brochures', url: 'https://licindia.in' },
+      { label: 'LIC India — policy conditions', url: 'https://licindia.in/policy-conditions' },
+    ],
+    related: [
+      { label: 'Savings & endowment plans in Ahmedabad', to: '/services/wealth-creation' },
+      { label: 'Jeevan Labh vs Jeevan Tarun', to: '/guides/jeevan-labh-vs-jeevan-tarun' },
+      { label: 'Term vs endowment', to: '/guides/term-vs-endowment' },
+      { label: 'LIC and income tax in 2026–27', to: '/guides/lic-tax-benefit-80c-section-123' },
+      { label: 'Free protection check', to: '/protection-check' },
+    ],
+  },
 ];
 
-export function getGuide(slug: string | undefined): Guide | undefined {
-  return GUIDES.find((g) => g.slug === slug);
+/**
+ * Gujarati-language guides. Each shares the English guide's slug and is served
+ * at /gu/guides/<slug>, with reciprocal hreflang from GuidePage. Kept out of
+ * GUIDES so the English index, RSS feed and llms.txt stay English-only.
+ * Wording on a Gujarati page should be reviewed by a native speaker before it
+ * is published as final compliance copy.
+ */
+export const GU_GUIDES: Guide[] = [
+  {
+    slug: 'lic-premium-payment-policy-status-online',
+    lang: 'gu',
+    title: 'LIC પ્રીમિયમ ઓનલાઇન ભરવું અને પોલિસી સ્ટેટસ તપાસવું',
+    seoTitle: 'LIC પ્રીમિયમ ઓનલાઇન પેમેન્ટ અને પોલિસી સ્ટેટસ ચેક: પગલા પગલા પ્રમાણે',
+    metaDescription:
+      'LIC પોલિસી સ્ટેટસ કેવી રીતે તપાસવું, LICની સત્તાવાર સાઇટ પરથી પ્રીમિયમ સુરક્ષિત રીતે ભરવું, રસીદ કેમ રાખવી, ગ્રેસ પિરિયડ શું છે અને પેમેન્ટ દેખાય નહીં તો શું કરવું.',
+    date: '2026-12-20',
+    updated: '2026-12-20',
+    readMinutes: 6,
+    targetQuery: 'LIC પ્રીમિયમ ઓનલાઇન ભરવું',
+    kind: 'checklist',
+    intro: [
+      'ટૂંકો જવાબ: પહેલાં LICની સત્તાવાર સાઇટ (licindia.in) પર પોલિસી તપાસો, પછી તે જ સાઇટ કે કોઈ અધિકૃત માધ્યમથી પ્રીમિયમ ભરો, અને પેમેન્ટ પોલિસી સ્ટેટસમાં દેખાય ત્યાં સુધી રસીદ રાખો. WhatsApp કે SMS પર આવેલી લિંક પર ક્યારેય પ્રીમિયમ ન ભરો, તે LIC જેવી દેખાય તોપણ નહીં: સરનામું જાતે ટાઇપ કરો.',
+      'અમદાવાદમાં પોલિસીધારકો સાથે, પ્રીમિયમની તારીખ ટૂંકી આવે કે પેમેન્ટ ગુમ થયું લાગે ત્યારે હું આ જ પગલાં કરું છું. નીચેનું કંઈ તમારી પોલિસી સાથે મેળ ન ખાય તો પોલિસી નંબર લઈને બ્રાન્ચ અથવા તમારા એજન્ટ પાસે ચકાસી શકાય છે.',
+    ],
+    sections: [
+      {
+        heading: 'ચૂકવતાં પહેલાં પોલિસી તપાસો',
+        paras: [
+          'ત્રણ વસ્તુ તૈયાર રાખો: પોલિસી નંબર (પોલિસી બોન્ડ અથવા છેલ્લી રસીદ પર), પોલિસીધારકની જન્મતારીખ, અને LICમાં નોંધાયેલો મોબાઇલ નંબર.',
+        ],
+        items: [
+          'licindia.in ખોલો અને ગ્રાહક પોર્ટલ / પોલિસી સ્ટેટસમાં પોલિસી નંબર અને જન્મતારીખ દાખલ કરો, અથવા નોંધણી કરી હોય તો લોગિન કરો.',
+          'પ્રીમિયમ રકમ અને ચૂકવવાની તારીખ છેલ્લી રસીદ સાથે સરખાવો. રકમ જુદી હોય તો સામાન્ય કારણ રાઇડર, બદલાયેલો મોડ કે મોડેથી ભરવાનાં વ્યાજ હોઈ શકે.',
+          'સ્ટેટસ તપાસો: ચાલુ, લેપ્સ થયેલી કે પેઇડ-અપ. લેપ્સ પોલિસીનું પ્રીમિયમ ભરવાથી તે આપોઆપ ફરી ચાલુ નથી થતી; રિવાઇવલ અલગ પ્રક્રિયા છે.',
+          'ત્યાં જ નોમિની અને બેંક વિગતો પણ તપાસો. ક્લેમ વખતે નોમિનીની ખોટી વિગતો સૌથી મોટું આશ્ચર્ય બનતી હોય છે.',
+        ],
+      },
+      {
+        heading: 'પ્રીમિયમ સુરક્ષિત રીતે ભરો',
+        paras: [],
+        items: [
+          'licindia.in સરનામાની પટ્ટીમાં જાતે ટાઇપ કરો, અથવા LICની સત્તાવાર એપ વાપરો. વારંવાર વપરાતું પાનું બુકમાર્ક કરો જેથી સંદેશમાં આવેલી લિંક પર જવાની જરૂર જ ન પડે.',
+          'LIC નેટ બેન્કિંગ, ડેબિટ કે ક્રેડિટ કાર્ડ, જ્યાં ઉપલબ્ધ હોય ત્યાં UPI દ્વારા, તેમજ ઓટો-ડેબિટ / ECS, બ્રાન્ચ કાઉન્ટર કે તમારા એજન્ટ દ્વારા પ્રીમિયમ લે છે.',
+          'પોલિસી નંબર દાખલ કરો અને મંજૂરી આપતાં પહેલાં પુષ્ટિકરણ સ્ક્રીન પર પોલિસીધારકનું નામ અને રકમ તપાસો.',
+          'રસીદ PDF તરીકે સાચવો અને ટ્રાન્ઝેક્શન રેફરન્સ નોંધો. પેમેન્ટનો પુરાવો બેંકના SMS નહીં, રસીદ છે.',
+        ],
+      },
+      {
+        heading: 'ગ્રેસ પિરિયડ એ ખરી અંતિમ તારીખ છે',
+        paras: [
+          'ચૂકવવાની તારીખ પછી LIC ગ્રેસ પિરિયડ આપે છે: માસિક મોડમાં 15 દિવસ, અને બીજા મોડમાં એક મહિનો (ઓછામાં ઓછા 30 દિવસ). આ સમય દરમિયાન કવર ચાલુ રહે છે, પણ પ્રીમિયમ ભર્યા પહેલાં પોલિસીધારકનું અવસાન થાય તો LIC બાકી પ્રીમિયમ ક્લેમમાંથી કાપી શકે છે.',
+          'ગ્રેસ પિરિયડ પછી પોલિસી લેપ્સ થાય છે. લેપ્સ પોલિસી સામાન્ય રીતે થોડાં વર્ષોમાં બાકી પ્રીમિયમ, વ્યાજ અને ઘણી વાર આરોગ્ય જાહેરાત સાથે રિવાઇવ કરી શકાય છે. ઉંમર વધ્યા પછી નવું કવર લેવા કરતાં રિવાઇવલ સામાન્ય રીતે સસ્તું પડે છે.',
+        ],
+      },
+      {
+        heading: 'પેમેન્ટ છતાં સ્ટેટસમાં ન દેખાય તો',
+        paras: [],
+        items: [
+          'બીજી વાર ચૂકવશો નહીં. બમણું પેમેન્ટ પરત મળે છે, પણ અઠવાડિયાં લાગે છે.',
+          'પેમેન્ટ સેટલ થાય પછી સ્ટેટસ ફરી તપાસો: UPI અને કાર્ડ સામાન્ય રીતે એ જ દિવસે, નેટ બેન્કિંગમાં વધુ સમય લાગી શકે.',
+          'છતાં બાકી દેખાય તો રસીદ અને બેંક ટ્રાન્ઝેક્શન રેફરન્સ સાથે સર્વિસિંગ બ્રાન્ચ કે તમારા એજન્ટ પાસે જઈને ટ્રેસ કરાવો.',
+          'પૈસા ખાતામાંથી ગયા હોય પણ LIC પાસે નોંધ ન હોય તો ટ્રાન્ઝેક્શન ID સાથે બેંક અને બ્રાન્ચ તેને મેળવી શકે છે.',
+        ],
+      },
+      {
+        heading: 'ક્યારે વ્યક્તિ સાથે વાત કરવી સારી',
+        paras: [
+          'ઓનલાઇન પગલાં ચાલુ પોલિસી અને ચૂકવવાના પ્રીમિયમ માટે પૂરતા છે. પોલિસી લેપ્સ હોય, નોમિની ખોટો હોય, પોલિસી છોડી ગયેલા એજન્ટે વેચી હોય કે ક્લેમ સંડોવાયેલો હોય ત્યારે મદદ લો. આ કામ ફોર્મ અને બ્રાન્ચ દ્વારા થાય છે, અને પહેલી જ વાર યોગ્ય જગ્યાએ જવાથી મહિનાઓ બચે છે.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'LIC પોલિસી સ્ટેટસ ઓનલાઇન કેવી રીતે તપાસવું?',
+        a: 'licindia.in પર ગ્રાહક પોર્ટલ ખોલો અને પોલિસી નંબર સાથે પોલિસીધારકની જન્મતારીખ દાખલ કરો, અથવા નોંધાયેલા ખાતામાં લોગિન કરો. સર્વિસિંગ બ્રાન્ચ કે LIC એજન્ટ પાસેથી પણ તપાસી શકાય. સ્ટેટસ દર્શાવે છે કે પોલિસી ચાલુ, લેપ્સ કે પેઇડ-અપ છે, અને આગળનું પ્રીમિયમ ક્યારે બાકી છે.',
+      },
+      {
+        q: 'LIC પ્રીમિયમ કોઈ પણ એપ કે વેબસાઇટથી ભરી શકાય?',
+        a: 'ફક્ત LICની સત્તાવાર સાઇટ કે એપ, અધિકૃત બેંક, બ્રાન્ચ અથવા તમારા એજન્ટ મારફતે ભરો. WhatsApp કે SMS પર આવતી ત્રીજા પક્ષની લિંક ઘણી વાર ઠગાઈ હોય છે. licindia.in જાતે ટાઇપ કરો અને મંજૂરી પહેલાં પોલિસીધારકનું નામ અને રકમ ચકાસો.',
+      },
+      {
+        q: 'LIC પ્રીમિયમનો ગ્રેસ પિરિયડ કેટલો છે?',
+        a: 'માસિક મોડમાં ચૂકવવાની તારીખ પછી 15 દિવસ, અને ત્રિમાસિક, અર્ધવાર્ષિક કે વાર્ષિક મોડમાં એક મહિનો (ઓછામાં ઓછા 30 દિવસ). આ સમયમાં કવર ચાલુ રહે છે. ત્યાર પછી પ્રીમિયમ ચૂકાય તો પોલિસી લેપ્સ થાય છે અને રિવાઇવલ જરૂરી બને છે.',
+      },
+      {
+        q: 'LIC પ્રીમિયમ ચૂકી જાય તો શું થાય?',
+        a: 'ગ્રેસ પિરિયડ પછી પોલિસી લેપ્સ થાય છે, અને બોનસ તથા કવર અટકે છે. રિવાઇવલ સમયગાળામાં બાકી પ્રીમિયમ અને વ્યાજ ભરીને, ઘણી વાર આરોગ્ય જાહેરાત સાથે તેને ફરી ચાલુ કરી શકાય છે. પૂરતાં વર્ષ વીત્યાં હોય તો પેઇડ-અપ વેલ્યુ પણ મળે છે. નિર્ણય પહેલાં રિવાઇવલ, પેઇડ-અપ અને સરેન્ડર સરખાવો.',
+      },
+      {
+        q: 'પ્રીમિયમ ભર્યું પણ LIC પોલિસી બાકી દેખાય છે. શું કરવું?',
+        a: 'રસીદ રાખો, પેમેન્ટ સેટલ થવા દો અને ફરી તપાસો. છતાં બાકી દેખાય તો ફરી ચૂકવતાં પહેલાં રસીદ અને બેંક ટ્રાન્ઝેક્શન રેફરન્સ સાથે સર્વિસિંગ બ્રાન્ચ પાસે જાઓ. બમણું પેમેન્ટ પરત મળે છે, પણ ધીમેથી.',
+      },
+    ],
+    sources: [
+      { label: 'LIC India — સત્તાવાર વેબસાઇટ અને ગ્રાહક પોર્ટલ', url: 'https://licindia.in' },
+      { label: 'LIC India — પ્રીમિયમ અને પોલિસી સેવા વિશે FAQs', url: 'https://licindia.in/faqs' },
+      { label: 'LIC India — પોલિસી શરતો', url: 'https://licindia.in/policy-conditions' },
+    ],
+    related: [
+      { label: 'લેપ્સ LIC પોલિસી રિવાઇવ કરો', to: '/services/lic-policy-revival' },
+      { label: 'મફત પોલિસી રિવ્યૂ', to: '/services/policy-review-claims' },
+      { label: 'આ ગાઇડ અંગ્રેજીમાં વાંચો', to: '/guides/lic-premium-payment-policy-status-online' },
+      { label: 'ગુમ થયેલી પોલિસી શોધો', to: '/services/lic-policy-tracing' },
+      { label: 'ગુજરાતીમાં LIC સલાહ', to: '/gu' },
+    ],
+  },
+  {
+    slug: 'lic-surrender-value-explained',
+    lang: 'gu',
+    title: 'LIC સરેન્ડર વેલ્યુ: પોલિસી બંધ કરો તો કેટલું મળે?',
+    seoTitle: 'LIC સરેન્ડર વેલ્યુ: ગેરંટીડ vs સ્પેશિયલ સમજો',
+    metaDescription:
+      'LIC સરેન્ડર કરો ત્યારે શું મળે: ગેરંટીડ અને સ્પેશિયલ સરેન્ડર વેલ્યુ, ક્યારે કંઈ મળતું નથી, ચોક્કસ આંકડો કેવી રીતે મેળવવો અને પેઇડ-અપ કે લોન કેમ ઘણી વાર સારી છે.',
+    date: '2026-12-22',
+    updated: '2026-12-22',
+    readMinutes: 6,
+    targetQuery: 'LIC સરેન્ડર વેલ્યુ',
+    kind: 'comparison',
+    intro: [
+      'ટૂંકો જવાબ: LIC પોલિસી બંધ કરો ત્યારે LIC બેમાંથી વધુ રકમ આપે છે: ગેરંટીડ સરેન્ડર વેલ્યુ (તમે ભરેલા પ્રીમિયમની ચોક્કસ ટકાવારી, LICના ટેબલ પ્રમાણે) અથવા સ્પેશિયલ સરેન્ડર વેલ્યુ (પેઇડ-અપ વેલ્યુ પરથી LICની ગણતરી). ચોક્કસ રકમ LIC તમારી પોલિસી માટે જ કહી શકે; પોલિસીની વિગતો વગર કોઈ ચોક્કસ આંકડો આપે તો તે અનુમાન છે.',
+      'અમદાવાદમાં પરિવારો સાથે હું સરેન્ડર પહેલાં આ આંકડા જોઉં છું, કારણ કે સરેન્ડર એ એકમાત્ર વિકલ્પ છે જે કવર કાયમ માટે બંધ કરે છે. ઘણી વાર પેઇડ-અપ પોલિસી કે લોન ભરેલા પૈસાનું વધુ મૂલ્ય રાખે છે.',
+    ],
+    comparison: {
+      columns: ['વિકલ્પ', 'શું ટકે છે', 'શું ગુમાવવું પડે'],
+      rows: [
+        { label: 'સરેન્ડર', first: 'એક વખતની રકમ, GSV અને SSVમાંથી વધુ, લોન બાદ કરીને', second: 'જીવન કવર, ભાવિ બોનસ અને મેચ્યોરિટી રકમ, કાયમ માટે' },
+        { label: 'પેઇડ-અપ કરવી', first: 'ઘટેલા સમ એશ્યોર્ડ સાથે મેચ્યોરિટી સુધી કવર, અને પહેલેથી જાહેર થયેલા બોનસ', second: 'ભાવિ બોનસ અને પૂરી રકમ વચ્ચેનો ફરક; બે વર્ષનું પ્રીમિયમ જરૂરી' },
+        { label: 'પોલિસી પર લોન', first: 'પૂરું કવર, બોનસ અને મેચ્યોરિટીની તારીખ', second: 'LICના દરે વ્યાજ; ન ચૂકવો તો મેચ્યોરિટી કે ક્લેમમાંથી કપાય' },
+      ],
+    },
+    sections: [
+      {
+        heading: 'બે સરેન્ડર વેલ્યુ, સાદી ભાષામાં',
+        paras: [
+          'ગેરંટીડ સરેન્ડર વેલ્યુ કરારથી નક્કી છે: LICનું ટેબલ ભરેલા પ્રીમિયમની ટકાવારી નક્કી કરે છે, જે દર વર્ષે વધે છે. સ્પેશિયલ સરેન્ડર વેલ્યુ LICની પોતાની ગણતરી છે, જે પેઇડ-અપ વેલ્યુ અને બાકી વર્ષો પરથી બને છે, અને પોલિસી જૂની થાય તેમ સામાન્ય રીતે વધુ હોય છે.',
+          'શરૂઆતનાં વર્ષોમાં બંને ઓછી રકમ હોય છે, કારણ કે મોટું પ્રીમિયમ કવર અને ખર્ચમાં જાય છે. એટલે જ વહેલું સરેન્ડર ભરેલા કરતાં ઘણું ઓછું પરત આપે છે.',
+        ],
+      },
+      {
+        heading: 'ક્યારે સરેન્ડર વેલ્યુ જ હોતી નથી',
+        paras: [],
+        items: [
+          'ટર્મ પ્લાન: માત્ર સંરક્ષણમાં બચતનો ભાગ નથી, એટલે સરેન્ડર કરવા જેવું કંઈ નથી.',
+          'બે પૂરાં વર્ષનું પ્રીમિયમ ન ભરાયું હોય તેવી પોલિસી.',
+          'લોન બાકી હોય તેવી પોલિસી: લોન અને વ્યાજ બાદ કરાય, અને સરેન્ડર વેલ્યુ પૂરી ખતમ થઈ શકે.',
+        ],
+      },
+      {
+        heading: 'તમારી પોલિસીનો ચોક્કસ આંકડો કેમ મેળવવો',
+        paras: [
+          'પોલિસી નંબર અને પોલિસી બોન્ડ તૈયાર રાખો. LICનું ગ્રાહક પોર્ટલ મૂળભૂત વિગતો દેખાડે છે, પણ ચોક્કસ સરેન્ડર ક્વોટ સામાન્ય રીતે સર્વિસિંગ બ્રાન્ચ, એજન્ટ કે લેખિત વિનંતીથી મળે. એક જ મુલાકાતમાં એક નહીં, ચાર આંકડા માંગો:',
+        ],
+        items: [
+          'આજની સરેન્ડર વેલ્યુ (ગેરંટીડ અને સ્પેશિયલ)',
+          'પ્રીમિયમ બંધ કરો તો પેઇડ-અપ સમ એશ્યોર્ડ',
+          'પોલિસી પર ઉપલબ્ધ લોન અને હાલનો વ્યાજનો દર',
+          'લેપ્સ હોય તો વ્યાજ સાથે રિવાઇવલના બાકી પૈસા',
+        ],
+      },
+      {
+        heading: 'સરેન્ડર કરતાં પહેલાં સરખાવો',
+        paras: [
+          'ચારમાંથી ફક્ત સરેન્ડર પાછું ફેરવી શકાતું નથી. જરૂર કામચલાઉ હોય તો પોલિસી લોન બધું જેમ છે તેમ રાખે. પ્રીમિયમ પરખાય નહીં પણ પરિવારને કવરની જરૂર હોય તો પેઇડ-અપ પોલિસી મેચ્યોરિટી સુધી ઘટેલી રકમ ટકાવે. પોલિસી લેપ્સ હોય અને જરૂર ખરી હોય તો ઉંમર વધ્યા પછી નવું કવર લેવા કરતાં રિવાઇવલ સામાન્ય રીતે સસ્તું છે.',
+        ],
+      },
+      {
+        heading: 'નિર્ણય થાય તો પ્રક્રિયા',
+        paras: [],
+        items: [
+          'મૂળ પોલિસી બોન્ડ સાથે સર્વિસિંગ બ્રાન્ચ પર જાઓ (બોન્ડ ગુમ હોય તો ડુપ્લિકેટ માટે અરજી કરો).',
+          'ડિસ્ચાર્જ ફોર્મ અને બેંક મેન્ડેટ (NEFT) ભરો, પોલિસીધારકના નામની કેન્સલ ચેક કે પાસબુક કોપી સાથે.',
+          'KYC અને PAN સાથે રાખો. કર માટે PAN જરૂરી છે, કારણ કે LIC કેટલાક સરેન્ડરમાં ટેક્સ (TDS) કાપે છે.',
+          'કરની અસર જુઓ: 80C હેઠળ લીધેલી કપાત સરેન્ડરના વર્ષમાં ઉલટાવી શકાય છે. કઈ રકમ કરપાત્ર છે તેની વિગત નીચેની ટેક્સ ગાઇડમાં છે.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'LIC પોલિસી સરેન્ડર કરું તો કેટલા પૈસા મળે?',
+        a: 'ગેરંટીડ સરેન્ડર વેલ્યુ અને સ્પેશિયલ સરેન્ડર વેલ્યુમાંથી વધુ રકમ, બાકી લોન બાદ કરીને. ચોક્કસ આંકડો LIC તમારી પોલિસી માટે જ કહે છે; પોલિસીની વિગતો વગર ચોક્કસ રકમ કહેનાર અનુમાન કરે છે. વહેલા સરેન્ડરમાં ભરેલા કરતાં ઘણું ઓછું પરત મળે છે.',
+      },
+      {
+        q: 'સરેન્ડર વેલ્યુ અને પેઇડ-અપ વેલ્યુ એક જ છે?',
+        a: 'ના. પેઇડ-અપ વેલ્યુ એ ઘટેલા સમ એશ્યોર્ડ છે જે પ્રીમિયમ બંધ કરો તો પણ પોલિસી મેચ્યોરિટી સુધી ચાલુ રહે, પહેલેથી જાહેર થયેલા બોનસ સાથે. સરેન્ડર વેલ્યુ એ રોકડ છે જે LIC પોલિસી બંધ કરો ત્યારે આપે. પેઇડ-અપ કવર ટકાવે; સરેન્ડર કવર પૂરું કરે.',
+      },
+      {
+        q: 'પહેલા વર્ષમાં પોલિસી સરેન્ડર કરી શકાય?',
+        a: 'સામાન્ય રીતે વેલ્યુ મળે નહીં: સરેન્ડર વેલ્યુ માટે સામાન્ય રીતે બે પૂરાં વર્ષનું પ્રીમિયમ જરૂરી છે. ત્યાં સુધી પ્રીમિયમ બંધ કરવા એ પોલિસી લેપ્સ કરવા સમાન છે, અને રિવાઇવલ સમયગાળામાં પાછળથી ફરી ચાલુ કરી શકાય છે.',
+      },
+      {
+        q: 'સરેન્ડર પર ટેક્સ લાગે?',
+        a: 'લાગી શકે. ઘણી પોલિસીમાં નફાના ભાગ પર LIC ટેક્સ (TDS) કાપે છે, અને ભરેલા પ્રીમિયમ પર 80C હેઠળ લીધેલી કપાત સરેન્ડરના વર્ષમાં ઉલટાવી શકાય છે. લાયક પોલિસીની મેચ્યોરિટી અલગ છે અને સામાન્ય રીતે કરમુક્ત. LIC પાસેથી ટેક્સ સ્ટેટમેન્ટ માંગો અને ટેક્સ ગાઇડ જુઓ.',
+      },
+    ],
+    sources: [
+      { label: 'LIC India — પોલિસી શરતો (સરેન્ડર, પેઇડ-અપ, લોન)', url: 'https://licindia.in/policy-conditions' },
+      { label: 'LIC India — FAQs', url: 'https://licindia.in/faqs' },
+    ],
+    related: [
+      { label: 'લેપ્સ LIC પોલિસી રિવાઇવ કરો', to: '/services/lic-policy-revival' },
+      { label: 'LIC પોલિસી સરેન્ડર કરવી (સેવા)', to: '/services/lic-surrender' },
+      { label: 'પોલિસી પર લોન લો', to: '/services/lic-policy-loan' },
+      { label: 'રિવાઇવ, સરેન્ડર કે પેઇડ-અપ?', to: '/guides/lic-revival-vs-surrender-vs-paid-up' },
+      { label: 'આ ગાઇડ અંગ્રેજીમાં વાંચો', to: '/guides/lic-surrender-value-explained' },
+      { label: 'ગુજરાતીમાં LIC સલાહ', to: '/gu' },
+    ],
+  },
+];
+
+/** English and Gujarati guides together — ROUTES derives both URL forms. */
+export const ALL_GUIDES: Guide[] = [...GUIDES, ...GU_GUIDES];
+
+export function getGuide(slug: string | undefined, lang: 'en' | 'gu' = 'en'): Guide | undefined {
+  return ALL_GUIDES.find((g) => g.slug === slug && (g.lang ?? 'en') === lang);
 }

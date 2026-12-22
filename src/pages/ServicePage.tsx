@@ -97,8 +97,6 @@ export default function ServicePage() {
             serviceType: meta.targetQuery,
             description: meta.description,
             url: `${SITE_URL}/services/${meta.slug}`,
-            dateModified: pageUpdated,
-            author: { '@id': `${SITE_URL}/#person` },
             provider: { '@id': `${SITE_URL}/#business` },
             areaServed: { '@type': 'City', name: 'Ahmedabad' },
             offers: {
@@ -107,6 +105,20 @@ export default function ServicePage() {
               priceCurrency: 'INR',
               description: 'Free initial consultation',
             },
+          },
+          // `author` and `dateModified` are WebPage (CreativeWork) properties;
+          // Service does not define them, so they live on their own node.
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            '@id': `${SITE_URL}/services/${meta.slug}#webpage`,
+            url: `${SITE_URL}/services/${meta.slug}`,
+            name: meta.title,
+            inLanguage: 'en-IN',
+            dateModified: pageUpdated,
+            author: { '@id': `${SITE_URL}/#person` },
+            about: { '@id': `${SITE_URL}/services/${meta.slug}#service` },
+            isPartOf: { '@id': `${SITE_URL}/#website` },
           },
         ]
       : [],

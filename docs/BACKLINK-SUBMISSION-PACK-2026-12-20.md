@@ -22,7 +22,7 @@ self-canonical pages); the missing signal is off-page citations.
 
 ```
 JIGISHA KIRAN SHAH Life Insurance Advisor
-Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058
+Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057
 +91 98240 25435
 jkshahlic@gmail.com
 https://www.jigishakiranshah.in

@@ -331,7 +331,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
   },
   {
     slug: 'health-insurance',
-    title: 'Health Insurance in Ahmedabad | LIC Health & Cancer Cover',
+    title: 'Health Insurance in Ahmedabad | Compare LIC & Mediclaim',
     description:
       'Compare LIC Health Shield (Plan 907) and New Cancer Cover (Plan 908) in Ahmedabad by eligibility, benefits and exclusions — free advice: +91 98240 25435.',
     keywords:
@@ -1214,14 +1214,14 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
 
   {
     slug: 'lic-address-name-change',
-    title: 'LIC Address, Name & Minor-to-Major Updates | Ahmedabad',
+    title: 'LIC Address Change & Name Correction | Ahmedabad',
     description:
-      'Change your address, correct your name, or convert a minor’s LIC policy at 18 — what the servicing branch needs and why skipping it delays claims: +91 98240 25435.',
+      'Change your address or correct your name on any LIC policy, or convert a minor’s policy at 18. What you need, and why skipping it delays claims: +91 98240 25435.',
     keywords:
       'LIC address change, LIC name change after marriage, LIC minor to major conversion, update LIC mobile number, LIC KYC update, LIC policy servicing Ahmedabad',
     targetQuery: 'LIC address change',
     h1: 'LIC Address, Name & Minor-to-Major Changes',
-    updated: '2026-10-26',
+    updated: '2026-12-20',
     answer:
       'Keep your address, mobile, email, bank mandate and PAN up to date with the servicing branch, so that notices and payouts reach you. A minor’s policy is converted when the life assured turns 18.',
     intro: [

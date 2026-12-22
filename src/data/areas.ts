@@ -1,6 +1,9 @@
 export interface Area {
   slug: string;
   name: string;
+  /** Optional H1 override. Use when the page targets a more specific query
+   *  than "LIC advisor in {name}" (e.g. the office-address searches). */
+  h1?: string;
   seoTitle?: string;
   seoDescription?: string;
   mapQuery: string;
@@ -14,7 +17,7 @@ export const AREAS: Area[] = [
   {
     slug: 'shela',
     name: 'Shela',
-    mapQuery: 'Applewoods Township, Shela, Ahmedabad 380058',
+    mapQuery: 'Applewoods Township, Shela, Ahmedabad 380057',
     intro:
       'Jigisha Kiran Shah is based in Shela itself — office at Orchid Legacy, D3-1303, Applewoods Township. Families in Shela, Applewoods, and nearby townships get in-person consultations at home or office, plus phone and WhatsApp support for policy servicing and claims.',
     landmarks: ['Applewoods Township', 'Orchid Legacy', 'Shela village centre', 'SP Ring Road connectivity'],
@@ -22,7 +25,7 @@ export const AREAS: Area[] = [
     faqs: [
       {
         q: 'Is there an LIC advisor in Shela, Ahmedabad?',
-        a: 'Yes. Jigisha Kiran Shah is based at Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad 380058, serving Shela families since 2004 with term, pension, child education and endowment plans. Call +91 98240 25435.',
+        a: 'Yes. Jigisha Kiran Shah is based at Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad 380057, serving Shela families since 2004 with term, pension, child education and endowment plans. Call +91 98240 25435.',
       },
       {
         q: 'Do you offer home visits in Shela?',
@@ -93,12 +96,13 @@ export const AREAS: Area[] = [
   {
     slug: 'bopal',
     name: 'Bopal',
-    seoTitle: 'LIC Agent near Bopal | Policy Work Without a Branch Visit',
+    h1: 'LIC Office in Bopal: Branch Address & Local LIC Agent',
+    seoTitle: 'LIC Office in Bopal: Address & Local Agent',
     seoDescription:
-      'LIC help in Bopal: Jigisha Kiran Shah, LIC agent in neighbouring Shela, handles new policies, nominee changes, revival and claims. Call +91 98240 25435.',
+      'LIC office in Bopal, Ahmedabad: the Bopal satellite branch address, plus an LIC agent in nearby Shela for policies, nominee changes, revival and claims. Call +91 98240 25435.',
     mapQuery: 'Bopal, Ahmedabad, Gujarat',
     intro:
-      'Bopal’s mix of long-settled families and new township residents makes it a core service area. Jigisha Kiran Shah helps Bopal families with money-back plans for milestones, Jeevan Labh endowment for wealth creation, current LIC health plans (Health Shield and New Cancer Cover), and policy servicing.',
+      'Looking for the LIC office in Bopal? LIC’s Bopal satellite office (branch code 83ZT001) is at Shop No. 6–9, Amrapali Complex, opposite S.P. Ring Road, Bopal, Ahmedabad 380058; confirm counter timings on LIC’s branch locator before travelling. Jigisha Kiran Shah, an LIC agent based in neighbouring Shela, also helps Bopal families with money-back plans for milestones, Jeevan Labh endowment for wealth creation, current LIC health plans (Health Shield and New Cancer Cover), and policy servicing.',
     landmarks: ['Bopal crossroads', 'Bopal–Ghuma corridor', 'Sterling City area', 'Ambli–Bopal Road'],
     commute: 'Bopal is adjacent to Shela — most areas are 10–20 minutes from the Orchid Legacy office. Home visits in Bopal can be arranged.',
     faqs: [
@@ -225,18 +229,19 @@ export const AREAS: Area[] = [
   {
     slug: 'gota',
     name: 'Gota',
-    seoTitle: 'LIC Advisor for Gota | Policy Work Without a Branch Visit',
+    h1: 'LIC Office in Gota: Branch Address & Local LIC Agent',
+    seoTitle: 'LIC Office in Gota, Ahmedabad | Local Agent',
     seoDescription:
-      'LIC help in Gota without a branch visit: term and home-loan cover, nominee changes, revival and claims by phone or WhatsApp. Call +91 98240 25435.',
+      'LIC office in Gota, Ahmedabad: the Gota satellite office address, plus term and home-loan cover, nominee changes, revival and claims help. Call +91 98240 25435.',
     mapQuery: 'Gota, Ahmedabad, Gujarat',
     intro:
-      'Families in Gota and Ognaj can review term cover against a home loan and income, plan child-education savings, or get help with an existing LIC policy. Jigisha Kiran Shah offers phone and WhatsApp consultations from her Shela office, with in-person meetings by arrangement.',
+      'Looking for the LIC office in Gota? LIC’s Gota satellite office (branch code 83TT002) is listed at Shop No. 1 & 2, B-Block, Saral Residency, Satyam Vista Road, Gota, Ahmedabad 382481; confirm counter timings on LIC’s branch locator before travelling. Families in Gota and Ognaj can also review term cover against a home loan and income, plan child-education savings, or get help with an existing LIC policy. Jigisha Kiran Shah offers phone and WhatsApp consultations from her Shela office, with in-person meetings by arrangement.',
     landmarks: ['Gota Crossroads', 'Narmada Canal Road', 'Bhagwat Vidyapith', 'Ognaj corridor'],
     commute: 'Gota is roughly 30–40 minutes from Shela via Sola and the SP Ring Road. Consultations start on phone/WhatsApp with in-person meetings as needed.',
     faqs: [
       {
         q: 'Is this the LIC office in Gota?',
-        a: 'No. This is the office of Jigisha Kiran Shah, an LIC agent based in Shela who serves Gota by phone, WhatsApp and visits, not an LIC branch. To find a branch, use the branch locator on licindia.in. Most branch errands, such as premium receipts, nominee changes, revival, policy loans and maturity or claim papers, can be prepared through her first, so a branch visit is needed only where LIC requires one. Call +91 98240 25435.',
+        a: 'LIC’s Gota satellite office (83TT002) is listed at Shop No. 1 & 2, B-Block, Saral Residency, Satyam Vista Road, Gota, Ahmedabad 382481. This website’s office is different: Jigisha Kiran Shah is an LIC agent based in Shela, serving Gota by phone, WhatsApp and visits. For branch errands such as premium receipts, nominee changes, revival, policy loans and maturity or claim papers, she can prepare the file first, so a branch visit is needed only where LIC requires one. Call +91 98240 25435.',
       },
       {
         q: 'I just bought a flat in Gota. How much term insurance do I need?',
@@ -251,9 +256,10 @@ export const AREAS: Area[] = [
   {
     slug: 'chandkheda',
     name: 'Chandkheda',
-    seoTitle: 'LIC Advisor for Chandkheda | No Branch Visit Needed',
+    h1: 'LIC Office in Chandkheda (85G): Branch Address & Local LIC Agent',
+    seoTitle: 'LIC Office in Chandkheda 85G | Local Agent',
     seoDescription:
-      'LIC help in Chandkheda without a branch visit: pension, term cover, nominee changes, revival and claims by phone or WhatsApp. Call +91 98240 25435.',
+      'LIC office in Chandkheda (branch 85G), Ahmedabad: address, plus an LIC agent for pension, term cover, nominee changes, revival and claims. Call +91 98240 25435.',
     mapQuery: 'Chandkheda, Ahmedabad, Gujarat',
     intro:
       'Chandkheda\u2019s ONGC colony, bank townships, and highway-corridor professionals value guaranteed, no-surprise products. Jigisha Kiran Shah serves Chandkheda with pension annuities (Jeevan Akshay VII), endowment savings (Jeevan Labh, Bima Shree), and term cover — consultations by phone, WhatsApp, and scheduled visits.',
@@ -266,7 +272,7 @@ export const AREAS: Area[] = [
       },
       {
         q: 'What is the LIC Chandkheda branch contact number?',
-        a: 'Branch addresses and phone numbers are listed on LIC’s official branch locator at licindia.in, which is kept up to date. For help preparing a servicing request before you go, call or WhatsApp Jigisha Kiran Shah on +91 98240 25435.',
+        a: 'The Chandkheda branch office (85G) is at Madhusudan Building, 51 Shreepal Nagar, New CG Road, Chandkheda, Ahmedabad 382424. Branch addresses and phone numbers are listed on LIC’s official branch locator at licindia.in, which is kept up to date. For help preparing a servicing request before you go, call or WhatsApp Jigisha Kiran Shah on +91 98240 25435.',
       },
       {
         q: 'Do you serve Chandkheda, Ahmedabad for LIC pension plans?',

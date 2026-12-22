@@ -17,7 +17,7 @@ export const LIC_SAATHI_URL = 'https://saathi.licindia.co.in/s/jigisha-kiran-sha
 /** IRDAI's public agent locator — the regulator's own lookup. */
 export const IRDAI_AGENT_LOCATOR = 'https://agencyportal.irdai.gov.in/PublicAccess/AgentLocator.aspx';
 export const LIC_AGENT_CODE = '01379839';
-export const ADDRESS = 'Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058';
+export const ADDRESS = 'Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057';
 export const HOURS = 'Monday–Saturday, 9:00 AM–6:00 PM IST';
 
 /**
@@ -75,7 +75,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'Where is the office of Jigisha Kiran Shah, LIC advisor?',
-    a: 'Office at Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058. Call +91 98240 25435 or WhatsApp for appointments. Open Monday to Saturday, 9 AM to 6 PM. Get directions via Google Business profile.',
+    a: 'Office at Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057. Call +91 98240 25435 or WhatsApp for appointments. Open Monday to Saturday, 9 AM to 6 PM. Get directions via Google Business profile.',
   },
   {
     q: 'What LIC plans does Jigisha Kiran Shah offer?',
@@ -142,7 +142,10 @@ export function faqJsonLd(items: FAQItem[] = FAQS) {
 export function localBusinessJsonLd() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'ProfessionalService', 'FinancialService', 'InsuranceAgency'],
+    // Organization is listed explicitly: LocalBusiness is an Organization
+    // subtype, but validators and AI engines look for the literal type when
+    // they check that the publisher of an Article is a real organization.
+    '@type': ['Organization', 'LocalBusiness', 'ProfessionalService', 'FinancialService', 'InsuranceAgency'],
     '@id': `${SITE_URL}/#business`,
     name: 'Jigisha Kiran Shah - LIC Advisor',
     // First entry is the live Google Maps listing name (verified 15 Dec 2026:
@@ -162,7 +165,7 @@ export function localBusinessJsonLd() {
       streetAddress: 'Orchid Legacy, D3-1303, Applewoods Township, Shela',
       addressLocality: 'Ahmedabad',
       addressRegion: 'Gujarat',
-      postalCode: '380058',
+      postalCode: '380057',
       addressCountry: 'IN',
     },
     // Pin of the Google Maps listing for the Orchid Legacy office. The old

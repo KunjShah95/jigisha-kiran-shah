@@ -45,8 +45,11 @@ export default function BlogPostPage() {
             },
             publisher: { '@id': `${SITE_URL}/#business` },
             inLanguage: 'en-IN',
-            about: post.targetQuery,
-            mentions: ['LIC of India', 'Ahmedabad'],
+            about: { '@type': 'Thing', name: post.targetQuery },
+            mentions: [
+              { '@type': 'Organization', name: 'LIC of India', url: 'https://licindia.in/' },
+              { '@type': 'City', name: 'Ahmedabad' },
+            ],
           },
           faqJsonLd(post.faqs),
         ]

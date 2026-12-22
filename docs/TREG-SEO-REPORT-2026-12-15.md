@@ -71,7 +71,7 @@ top-20/7 lists.**
 
 **Read:** the local pack is decided by Google Business Profile presence + review count/rating in
 the query's area. Rivals carry 15–176 reviews; the site's own claim ("5.0★") needs the GBP itself
-to be claimed, correctly addressed (Orchid Legacy, Shela 380058 — as in schema), and review-fed.
+to be claimed, correctly addressed (Orchid Legacy, Shela 380057 — as in schema), and review-fed.
 No website change substitutes for this. See `docs/CITATIONS.md` GBP checklist.
 
 ## 4. AI visibility — Google AI Overview + AI Mode (Litescrape, `gl=in`, Ahmedabad)
@@ -179,7 +179,7 @@ Follow-up treg calls: Maps place lookup (routed, $0.00028, call
   (queries were centred on Ahmedabad; the pin is in Shela), not a missing/weak profile.
 - **Two listing errors** (owner confirmed 15 Dec that the website is right on both):
   hours show Mon–Sat 9–9 + Sun 9–2 (correct: **Mon–Sat 9–6, closed Sun**) and PIN shows
-  **380057** (correct: **380058**). Locality also reads "Sarkhej" in Google's address line.
+  **380057** (owner-confirmed 20 Dec 2026). Locality also reads "Sarkhej" in Google's address line.
 - **JustDial** confirmed: old Maninagar address, 9–9 hours, **83 reviews** — edit the existing
   listing, never duplicate it. **IDBF** likewise still shows the Maninagar (Kalgi Apartments)
   address. LinkedIn profile is live and consistent.

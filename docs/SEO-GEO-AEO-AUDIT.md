@@ -122,7 +122,7 @@ copy-pasted page is far more likely to inherit the previous page's canonical tha
 | Google Fonts are render-blocking | ✅ done | — | Self-hosted `/fonts/*.woff2` with `font-display: swap`; deliberately not preloaded because preloading raced the hero for bandwidth |
 | 317 KB main JS bundle | Low-medium | 1 day | Route splitting is in place; the rest is component weight. Not urgent at this traffic level. |
 | `hreflang` | ✅ done | — | `/gu` and `/hi` shipped, so the reciprocal `en-IN` / `gu-IN` / `hi-IN` + `x-default` set is now required and present on all three |
-| No FAQ on `/areas` hub | ✅ done | — | Hub now emits `FAQPage`; `/services` hub is the one still missing it |
+| No FAQ on `/areas` hub | ✅ done | — | Hub now emits `FAQPage`; `/services` also emits it (verified in `src/pages/ServicesPage.tsx`) |
 
 ---
 
@@ -312,7 +312,7 @@ citations, thin review/GBP signal), plus a conversion problem once visitors do a
    (people search them), but each page should open with a one-line plain explanation before the term.
 3. **A plain-English glossary page** ("What does sum assured / maturity / nominee / lapsed mean?"): strong
    long-tail and AI-citation target, and it removes the need for jargon explanations everywhere else.
-4. **Gujarati guides** (two or three) rather than more landing pages.
+4. **Gujarati guides** (two or three) rather than more landing pages. Started: `/gu/guides/lic-premium-payment-policy-status-online` and `/gu/guides/lic-surrender-value-explained` (same slug as the English guide, reciprocal hreflang). Native-speaker review of the wording before it is treated as final compliance copy.
 5. Measure: GBP "message" clicks and WhatsApp chats per week are now the lead metric. Vercel events
    `header-whatsapp`, `hero-whatsapp`, `process-whatsapp`, `whyus-whatsapp`, `contact-whatsapp-primary` and
    `services-whatsapp` replace the old `*-book` events.

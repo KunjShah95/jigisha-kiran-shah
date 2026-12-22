@@ -12,7 +12,7 @@
  */
 import { AREAS } from '../data/areas';
 import { GLOSSARY, GLOSSARY_TERMS } from '../data/glossary';
-import { GUIDES } from '../data/guides';
+import { ALL_GUIDES } from '../data/guides';
 import { POSTS } from '../data/posts';
 import { SERVICE_PAGES } from '../data/servicePages';
 import { services } from '../data/services';
@@ -20,6 +20,8 @@ import { FAQS, SITE_URL, PHONE_DISPLAY, EMAIL, ADDRESS, HOURS, REVIEW_URL, OFFER
 
 const abs = (path: string) => `${SITE_URL}${path}`;
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
+/** Gujarati guides share the English slug and live under /gu/guides. */
+const guidePath = (g: { slug: string; lang?: 'gu' }) => `${g.lang === 'gu' ? '/gu' : ''}/guides/${g.slug}`;
 
 /** Generated from AREAS so a new area page can never be missing from the summary. */
 const AREA_NAMES = AREAS.map((a) => a.name).join(', ');
@@ -35,8 +37,8 @@ export function buildLlmsTxt(today: string): string {
     (a) => `- [LIC advisor in ${a.name}](${abs(`/areas/${a.slug}`)}): ${oneLine(a.intro)}`,
   ).join('\n');
 
-  const guideLines = GUIDES.map(
-    (g) => `- [${g.seoTitle}](${abs(`/guides/${g.slug}`)}): ${oneLine(g.metaDescription)}`,
+  const guideLines = ALL_GUIDES.map(
+    (g) => `- [${g.seoTitle}](${abs(guidePath(g))}): ${oneLine(g.metaDescription)}`,
   ).join('\n');
 
   const postLines = POSTS.map(
@@ -141,8 +143,8 @@ export function buildLlmsFullTxt(today: string): string {
     (a) => `- ${a.name} — ${abs(`/areas/${a.slug}`)}\n  ${oneLine(a.intro)}`,
   ).join('\n');
 
-  const guideBlock = GUIDES.map(
-    (g) => `- ${g.seoTitle} — ${abs(`/guides/${g.slug}`)}\n  Target question: ${g.targetQuery}\n  ${oneLine(g.metaDescription)}\n  Updated ${g.updated}.`,
+  const guideBlock = ALL_GUIDES.map(
+    (g) => `- ${g.seoTitle} — ${abs(guidePath(g))}\n  Target question: ${g.targetQuery}\n  ${oneLine(g.metaDescription)}\n  Updated ${g.updated}.`,
   ).join('\n');
 
   const postBlock = POSTS.map(
@@ -192,7 +194,7 @@ export function buildLlmsFullTxt(today: string): string {
     ...AREAS.map((a) => `${abs(`/areas/${a.slug}`)} — LIC advisor in ${a.name}`),
     '',
     '# Comparison and persona guides',
-    ...GUIDES.map((g) => `${abs(`/guides/${g.slug}`)} — ${oneLine(g.seoTitle)}`),
+    ...ALL_GUIDES.map((g) => `${abs(guidePath(g))} — ${oneLine(g.seoTitle)}`),
     '',
     '# Client stories',
     ...POSTS.map((p) => `${abs(`/blog/${p.slug}`)} — ${oneLine(p.seoTitle)}`),

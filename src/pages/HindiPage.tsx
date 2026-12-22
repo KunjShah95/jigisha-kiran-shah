@@ -176,7 +176,7 @@ export default function HindiPage() {
             WhatsApp या मुलाकात से सलाह मिलती है।
           </p>
           <p className="text-sm text-white/65 mb-6">
-            पता: Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058। सोमवार से शनिवार, सुबह 9 से शाम 6 बजे।
+            पता: Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057। सोमवार से शनिवार, सुबह 9 से शाम 6 बजे।
           </p>
           <Link to="/book" className="inline-flex items-center gap-2 rounded-xl bg-white text-midnight px-5 py-3 font-semibold hover:bg-gold hover:text-white transition-colors min-h-11">
             मुफ़्त सलाह का समय चुनें <ArrowRight size={16} aria-hidden="true" />

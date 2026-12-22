@@ -13,7 +13,7 @@ import App from './App'
 import { ssrHead, type PageHead } from './hooks/useSEO'
 import { AREAS } from './data/areas'
 import { POSTS } from './data/posts'
-import { GUIDES } from './data/guides'
+import { GUIDES, ALL_GUIDES } from './data/guides'
 import { SERVICE_PAGES } from './data/servicePages'
 import { buildLlmsTxt, buildLlmsFullTxt } from './lib/llms'
 import { STATIC_ROUTES, AREA_UPDATED, serviceUpdated } from './lib/pageDates'
@@ -40,7 +40,7 @@ export const ROUTES: RouteInfo[] = [
     priority: 0.9,
   })),
   ...AREAS.map((a) => ({ path: `/areas/${a.slug}`, updated: AREA_UPDATED, priority: 0.8 })),
-  ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, updated: g.updated, priority: 0.8 })),
+  ...ALL_GUIDES.map((g) => ({ path: `${g.lang === 'gu' ? '/gu' : ''}/guides/${g.slug}`, updated: g.updated, priority: 0.8 })),
   ...POSTS.map((p) => ({ path: `/blog/${p.slug}`, updated: p.updated, priority: 0.7 })),
 ]
 

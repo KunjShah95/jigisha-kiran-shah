@@ -65,6 +65,8 @@ export default function GujaratiPage() {
             <Link className="text-gold-dark hover:text-midnight" to="/services/policy-review-claims">હાલની LIC પોલિસીનું રિવ્યૂ <ArrowRight className="inline" size={14} /></Link>
             <Link className="text-gold-dark hover:text-midnight" to="/services/lic-policy-revival">લેપ્સ પોલિસી ફરી ચાલુ કરવી <ArrowRight className="inline" size={14} /></Link>
             <Link className="text-gold-dark hover:text-midnight" to="/guides/lic-claim-documents-checklist">ક્લેમ દસ્તાવેજોની યાદી <ArrowRight className="inline" size={14} /></Link>
+            <Link className="text-gold-dark hover:text-midnight" to="/gu/guides/lic-premium-payment-policy-status-online">પ્રીમિયમ ઓનલાઇન ભરવું અને સ્ટેટસ તપાસવું <ArrowRight className="inline" size={14} /></Link>
+            <Link className="text-gold-dark hover:text-midnight" to="/gu/guides/lic-surrender-value-explained">પોલિસી સરેન્ડર કરો તો કેટલું મળે? <ArrowRight className="inline" size={14} /></Link>
             <Link className="text-gold-dark hover:text-midnight" to="/resources">LICના સત્તાવાર ફોર્મ અને લિંક્સ <ArrowRight className="inline" size={14} /></Link>
           </div>
         </section>
@@ -83,7 +85,7 @@ export default function GujaratiPage() {
           <p className="text-xs uppercase tracking-[.16em] text-gold mb-3">શેલા, અમદાવાદ</p>
           <h2 className="text-2xl md:text-3xl font-display font-semibold mb-4">તમારી પોલિસી અને પ્રશ્નો સાથે વાત શરૂ કરો</h2>
           <p className="text-white/75 leading-relaxed mb-6">જિગિષા કિરણ શાહ 2004થી LIC સલાહકાર છે, 2023 અને 2024માં MDRT પ્રાપ્ત કર્યું છે અને 2,700થી વધુ પરિવારોને સેવા આપી છે. ઓફિસ મુલાકાત માટે પહેલાં સમય નક્કી કરો. શેલા ઉપરાંત સાઉથ બોપલ, બોપલ, સેટેલાઇટ, SG હાઇવે, વસ્ત્રાપુર, અંબાવાડી, મણિનગર, નારણપુરા, ગોટા અને ચાંદખેડા સહિતના અમદાવાદ વિસ્તારોમાં ફોન, WhatsApp અથવા મુલાકાતથી સલાહ ઉપલબ્ધ છે.</p>
-          <p className="text-sm text-white/65 mb-6">સરનામું: Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058. સોમવારથી શનિવાર, સવારે 9થી સાંજે 6 (IST).</p>
+          <p className="text-sm text-white/65 mb-6">સરનામું: Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057. સોમવારથી શનિવાર, સવારે 9થી સાંજે 6 (IST).</p>
           <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl bg-white text-midnight px-5 py-3 font-semibold hover:bg-gold hover:text-white transition-colors">સંપર્ક વિગતો અને સમય <ArrowRight size={16} aria-hidden="true" /></Link>
         </section>
         <p className="flex gap-2 items-start text-xs text-gray-500 leading-relaxed"><BookOpen className="shrink-0 mt-0.5" size={15} aria-hidden="true" />આ વેબસાઇટ LIC એજન્ટ જિગિષા કિરણ શાહની છે, LICની સત્તાવાર વેબસાઇટ નથી. યોજનાઓના લાભ, પાત્રતા, પ્રીમિયમ અને ચુકવણી પોલિસી દસ્તાવેજ તથા LICના નિયમો પર આધારિત છે. <a className="underline" href="https://licindia.in/" target="_blank" rel="noopener noreferrer">સત્તાવાર LIC વેબસાઇટ</a> અને <a className="underline" href="https://irdai.gov.in/" target="_blank" rel="noopener noreferrer">IRDAI</a> જુઓ.</p>

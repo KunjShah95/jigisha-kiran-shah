@@ -61,8 +61,6 @@ export default function AreaPage() {
             serviceType: `LIC agent and life insurance advisory in ${area.name}`,
             url: `${SITE_URL}/areas/${area.slug}`,
             description: area.intro,
-            dateModified: AREA_UPDATED,
-            author: { '@id': `${SITE_URL}/#person` },
             provider: { '@id': `${SITE_URL}/#business` },
             areaServed: { '@type': 'Place', name: `${area.name}, Ahmedabad` },
             offers: {
@@ -71,6 +69,20 @@ export default function AreaPage() {
               priceCurrency: 'INR',
               description: 'Free first consultation',
             },
+          },
+          // `author` and `dateModified` belong to the WebPage (a
+          // CreativeWork), not to Service, which has neither property.
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            '@id': `${SITE_URL}/areas/${area.slug}#webpage`,
+            url: `${SITE_URL}/areas/${area.slug}`,
+            name: `LIC advisor in ${area.name}, Ahmedabad`,
+            inLanguage: 'en-IN',
+            dateModified: AREA_UPDATED,
+            author: { '@id': `${SITE_URL}/#person` },
+            about: { '@id': `${SITE_URL}/areas/${area.slug}#service` },
+            isPartOf: { '@id': `${SITE_URL}/#website` },
           },
         ]
       : [],
@@ -103,7 +115,7 @@ export default function AreaPage() {
             <span aria-current="page">{area.name}</span>
           </nav>
           <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
-            LIC Advisor in {area.name}, Ahmedabad
+            {area.h1 ?? `LIC Advisor in ${area.name}, Ahmedabad`}
           </h1>
           <p className="text-sm text-gray-500 mb-4">
             By <Link rel="author" to="/about" className="font-semibold text-gold-dark underline underline-offset-2">Jigisha Kiran Shah</Link>, LIC advisor since 2004
@@ -204,11 +216,11 @@ export default function AreaPage() {
           </div>
           <div>
             <h2 className="text-2xl font-display font-bold text-midnight mb-4">
-              Visit the {area.name}-side office
+              Office &amp; directions
             </h2>
             <div className="rounded-2xl overflow-hidden border border-border shadow-sm">
               <iframe
-                title={`Map — office serving ${area.name}, Ahmedabad`}
+                title={`Map of ${area.name}, Ahmedabad`}
                 src={`https://www.google.com/maps?q=${encodeURIComponent(area.mapQuery)}&output=embed`}
                 width="100%"
                 height="320"
@@ -233,6 +245,16 @@ export default function AreaPage() {
                 Get directions & read Google reviews →
               </a>
             </div>
+            <p className="mt-4 text-sm text-gray-600">
+              Need the LIC branch instead?{' '}
+              <Link
+                to="/guides/lic-offices-in-ahmedabad"
+                className="font-bold text-gold-dark hover:underline underline-offset-2"
+              >
+                LIC office in {area.name}
+              </Link>{' '}
+              — address and how to find your servicing branch.
+            </p>
           </div>
         </div>
       </section>

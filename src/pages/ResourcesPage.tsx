@@ -32,6 +32,7 @@ const TASKS: { label: string; href: string; note: string; to: string }[] = [
   { label: 'Pay or renew a LIC premium', href: 'https://licindia.in/premium-payment', note: 'Pay before the grace period ends and the policy stays in force.', to: '/services/lic-policy-revival' },
   { label: 'Check LIC policy status', href: 'https://licindia.in/', note: 'In force, lapsed, paid-up, surrendered or matured.', to: '/guides/lic-revival-vs-surrender-vs-paid-up' },
   { label: 'Change the nominee', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'One form, registered at the servicing branch.', to: '/services/nominee-change' },
+  { label: 'Update your address, name or mobile', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'Keep the address and bank details current so claim notices reach you.', to: '/services/lic-address-name-change' },
   { label: 'Check a claim status', href: 'https://licindia.in/', note: 'Portal, branch reference number, or an advisor.', to: '/services/policy-review-claims' },
   { label: 'Find an LIC office in Ahmedabad', href: 'https://licindia.in/branch', note: 'Bopal and Chandkheda branch addresses, plus how to find your servicing branch.', to: '/guides/lic-offices-in-ahmedabad' },
   { label: 'File a maturity claim', href: 'https://licindia.in/Bottom-Links/Download-Forms', note: 'Form 3825 plus NEFT details.', to: '/guides/lic-maturity-claim-process' },

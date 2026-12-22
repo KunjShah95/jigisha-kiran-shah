@@ -95,7 +95,7 @@ number; fix any stale listing the same day.
 ### 3a. Kaam.com / directory WhatsApp (short version)
 
 > Namaste, please add/claim my free listing: JIGISHA KIRAN SHAH Life Insurance
-> Advisor, Orchid Legacy D3-1303, Applewoods Township, Shela, Ahmedabad 380058.
+> Advisor, Orchid Legacy D3-1303, Applewoods Township, Shela, Ahmedabad 380057.
 > Phone/WhatsApp +91 98240 25435, website https://www.jigishakiranshah.in,
 > hours Mon–Sat 9–6. Category: Insurance agency. LIC advisor since 2004,
 > 2-time MDRT (2023, 2024). Thank you — Jigisha Kiran Shah

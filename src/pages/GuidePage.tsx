@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import { Phone, MessageCircle, Calendar, Clock, Linkedin, Link2, Share2, Check, Plus } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -6,25 +6,85 @@ import ScrollProgress from '../components/ScrollProgress';
 import { useSpotlight } from '../hooks/useSpotlight';
 import { useSEO } from '../hooks/useSEO';
 import { SITE_URL, OG_IMAGE, PHONE_DISPLAY, REVIEW_URL } from '../lib/seo';
-import { getGuide, GUIDES } from '../data/guides';
+import { getGuide, ALL_GUIDES } from '../data/guides';
 import { whatsappUrl } from '../lib/contact';
 
-const fmt = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmt = (iso: string, locale = 'en-IN') =>
+  new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 
 // Freshness signal (AEO): LLMs and readers weight "Month Year" recency over
 // an exact day when judging whether advice on a comparison/checklist is current.
-const fmtMonthYear = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+const fmtMonthYear = (iso: string, locale = 'en-IN') =>
+  new Date(iso).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
 
 export default function GuidePage() {
   const { slug } = useParams<{ slug: string }>();
-  const guide = getGuide(slug);
+  const { pathname } = useLocation();
+  // Gujarati guides live at /gu/guides/<slug> with the same slug as the
+  // English guide, so the two are a reciprocal hreflang pair.
+  const isGu = pathname.startsWith('/gu/');
+  const locale = isGu ? 'gu-IN' : 'en-IN';
+  const guide = getGuide(slug, isGu ? 'gu' : 'en');
+  const base = isGu ? '/gu/guides' : '/guides';
+  const guVersion = ALL_GUIDES.some((g) => g.slug === slug && g.lang === 'gu');
   const [copied, setCopied] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const onMove = useSpotlight();
 
-  const pageUrl = guide ? `${SITE_URL}/guides/${guide.slug}` : SITE_URL;
+  const pageUrl = guide ? `${SITE_URL}${base}/${guide.slug}` : SITE_URL;
+
+  // UI chrome in the guide's language; the guide body itself is data-driven.
+  const L = isGu
+    ? {
+        home: 'હોમ',
+        guidesCrumb: 'માર્ગદર્શિકા',
+        notFoundH1: 'ગાઇડ મળી નથી',
+        notFoundP: 'આ ગાઇડ અસ્તિત્વમાં નથી અથવા ખસેડાઈ છે.',
+        allGuides: 'બધી સરખામણી અને માર્ગદર્શિકા',
+        by: 'લેખક:',
+        byline: 'અમદાવાદમાં 2004થી LIC સલાહકાર · MDRT 2023 અને 2024',
+        published: 'પ્રકાશિત',
+        updated: 'અપડેટ',
+        minRead: 'મિનિટ વાંચન',
+        share: 'શેર કરો',
+        copied: 'કોપી થયું!',
+        copyLink: 'લિંક કોપી કરો',
+        faq: 'વારંવાર પૂછાતા પ્રશ્નો',
+        ctaH2: 'મફતમાં સલાહકાર સાથે વાત કરો',
+        ctaP: 'દરેક સલાહ એક કાગળ અને પ્રામાણિક ગણતરી છે. શેલા, સાઉથ બોપલ, બોપલ, સેટેલાઇટ, SG હાઇવે અને આખા અમદાવાદમાં સેવા.',
+        reviews: '5.0★ Google સમીક્ષાઓ',
+        disclaimer:
+          'અહીં દર્શાવેલા પ્રીમિયમ, પેઆઉટ અને ઉદાહરણો નમૂના છે, ભાવપત્રક નથી; ખરી રકમ ઉંમર, આરોગ્ય અને પ્લાનની શરતો પર આધારિત હોય છે. ઉલ્લેખિત પ્લાન LIC ઓફ ઇન્ડિયાના ઉત્પાદનો છે; આ પાનું સ્વતંત્ર સલાહકારની ટીકા છે, LICનો સત્તાવાર સંદેશ નથી.',
+        sourcesH2: 'સત્તાવાર પ્લાન દસ્તાવેજો',
+        checkedOn: 'ઉત્પાદનની વિગતો આ તારીખે ચકાસાઈ:',
+        keepReading: 'આગળ વાંચો',
+        moreGuides: 'વધુ ગાઇડ',
+      }
+    : {
+        home: 'Home',
+        guidesCrumb: 'Comparisons & Guides',
+        notFoundH1: 'Guide not found',
+        notFoundP: 'That guide does not exist or was moved.',
+        allGuides: 'All comparisons & guides',
+        by: 'By',
+        byline: 'LIC Advisor in Ahmedabad since 2004 · MDRT 2023 & 2024',
+        published: 'Published',
+        updated: 'Updated',
+        minRead: 'min read',
+        share: 'Share',
+        copied: 'Copied!',
+        copyLink: 'Copy link',
+        faq: 'Frequently asked questions',
+        ctaH2: 'Talk to an advisor, free of charge',
+        ctaP: 'Every consultation is a sheet of paper and honest arithmetic. Serving Shela, South Bopal, Bopal, Satellite, SG Highway & all Ahmedabad.',
+        reviews: '5.0★ Google Reviews',
+        disclaimer:
+          'Premiums, payouts and illustrations mentioned are examples, not quotations; actual figures depend on age, health and plan terms. Plans referenced are LIC of India products; this page is an independent advisor’s commentary and not an official LIC communication.',
+        sourcesH2: 'Official plan documents',
+        checkedOn: 'Product details checked on',
+        keepReading: 'Keep reading',
+        moreGuides: 'More guides',
+      };
   const shareText = guide ? `${guide.title} — by Jigisha Kiran Shah` : '';
   const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
   const whatsAppUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${pageUrl}`)}`;
@@ -42,17 +102,27 @@ export default function GuidePage() {
   useSEO({
     title: guide ? guide.seoTitle : 'Guide not found',
     description: guide ? guide.metaDescription : 'The requested guide does not exist.',
-    path: guide ? `/guides/${guide.slug}` : '/guides',
+    path: guide ? `${base}/${guide.slug}` : base,
     keywords: guide ? `${guide.targetQuery}, LIC advisor Jigisha Kiran Shah` : undefined,
     breadcrumbLabel: guide ? guide.title : undefined,
     noindex: !guide,
+    htmlLang: locale,
+    // Reciprocal pair only when both language versions exist.
+    alternateLanguages:
+      guide && guVersion
+        ? {
+            'en-IN': `/guides/${guide.slug}`,
+            'gu-IN': `/gu/guides/${guide.slug}`,
+            'x-default': `/guides/${guide.slug}`,
+          }
+        : undefined,
     jsonLd: guide
       ? [
           {
             '@context': 'https://schema.org',
             '@type': 'Article',
-            '@id': `${SITE_URL}/guides/${guide.slug}#article`,
-            mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/guides/${guide.slug}` },
+            '@id': `${pageUrl}#article`,
+            mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
             headline: guide.title,
             description: guide.metaDescription,
             image: OG_IMAGE,
@@ -68,14 +138,17 @@ export default function GuidePage() {
               url: `${SITE_URL}/about`,
             },
             publisher: { '@id': `${SITE_URL}/#business` },
-            inLanguage: 'en-IN',
-            about: guide.targetQuery,
-            mentions: ['LIC of India', 'Ahmedabad'],
+            inLanguage: locale,
+            about: { '@type': 'Thing', name: guide.targetQuery },
+            mentions: [
+              { '@type': 'Organization', name: 'LIC of India', url: 'https://licindia.in/' },
+              { '@type': 'City', name: 'Ahmedabad' },
+            ],
           },
           {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
-            '@id': `${SITE_URL}/guides/${guide.slug}#faq`,
+            '@id': `${pageUrl}#faq`,
             mainEntity: guide.faqs.map((f) => ({
               '@type': 'Question',
               name: f.q,
@@ -91,24 +164,26 @@ export default function GuidePage() {
     return (
       <main className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream">
         <div className="container relative z-10 max-w-xl mx-auto text-center">
-          <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Guide not found</h1>
-          <p className="text-base text-gray-600 font-light mb-8">That guide does not exist or was moved.</p>
-          <Link to="/guides" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">All comparisons & guides</Link>
+          <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4">{L.notFoundH1}</h1>
+          <p className="text-base text-gray-600 font-light mb-8">{L.notFoundP}</p>
+          <Link to={isGu ? '/gu' : '/guides'} className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">{L.allGuides}</Link>
         </div>
       </main>
     );
   }
 
-  const others = GUIDES.filter((g) => g.slug !== guide.slug);
+  const others = ALL_GUIDES.filter(
+    (g) => g.slug !== guide.slug && (g.lang ?? 'en') === (guide.lang ?? 'en'),
+  );
 
   return (
-    <article className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
+    <article lang={isGu ? 'gu' : undefined} className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <ScrollProgress />
       <div className="container relative z-10 max-w-3xl">
         <nav aria-label="Breadcrumb" className="text-xs text-gray-500 mb-6">
-          <Link to="/" className="hover:text-gold-dark">Home</Link>
+          <Link to={isGu ? '/gu' : '/'} className="hover:text-gold-dark">{L.home}</Link>
           {' · '}
-          <Link to="/guides" className="hover:text-gold-dark">Comparisons & Guides</Link>
+          <Link to="/guides" className="hover:text-gold-dark">{L.guidesCrumb}</Link>
           {' · '}
           <span aria-current="page" className="line-clamp-1">{guide.title}</span>
         </nav>
@@ -119,23 +194,23 @@ export default function GuidePage() {
           </h1>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-500">
             <span>
-              By{' '}
+              {L.by}{' '}
               <Link to="/about" rel="author" className="font-bold text-midnight underline-offset-4 hover:underline hover:text-gold-dark">
                 Jigisha Kiran Shah
               </Link>
             </span>
-            <span className="text-gray-400">LIC Advisor in Ahmedabad since 2004 · MDRT 2023 &amp; 2024</span>
+            <span className="text-gray-400">{L.byline}</span>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-gold-dark" aria-hidden="true" />
-              Published <time dateTime={guide.date}>{fmt(guide.date)}</time> · <span className="text-gray-400">Updated <time dateTime={guide.updated}>{fmtMonthYear(guide.updated)}</time></span>
+              {L.published} <time dateTime={guide.date}>{fmt(guide.date, locale)}</time> · <span className="text-gray-400">{L.updated} <time dateTime={guide.updated}>{fmtMonthYear(guide.updated, locale)}</time></span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-gold-dark" aria-hidden="true" /> {guide.readMinutes} min read
+              <Clock className="w-4 h-4 text-gold-dark" aria-hidden="true" /> {guide.readMinutes} {L.minRead}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2 mt-5">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase tracking-widest mr-1">
-              <Share2 className="w-4 h-4" aria-hidden="true" /> Share
+              <Share2 className="w-4 h-4" aria-hidden="true" /> {L.share}
             </span>
             <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-[#0A66C2] text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <Linkedin className="w-4 h-4" aria-hidden="true" /> LinkedIn
@@ -145,7 +220,7 @@ export default function GuidePage() {
             </a>
             <button type="button" onClick={copyLink} aria-label="Copy link" title="Copy link" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-white border border-border text-midnight hover:border-gold/50 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               {copied ? <Check className="w-4 h-4 text-green-600" aria-hidden="true" /> : <Link2 className="w-4 h-4" aria-hidden="true" />}
-              {copied ? 'Copied!' : 'Copy link'}
+              {copied ? L.copied : L.copyLink}
             </button>
           </div>
         </header>
@@ -226,7 +301,7 @@ export default function GuidePage() {
 
         <section aria-labelledby="guide-faq-heading" className="mb-10">
           <h2 id="guide-faq-heading" className="text-2xl font-display font-bold text-midnight mb-4">
-            Frequently asked questions
+            {L.faq}
           </h2>
           <div className="space-y-3">
             {guide.faqs.map((f, i) => {
@@ -264,33 +339,31 @@ export default function GuidePage() {
         </section>
 
         <div className="rounded-2xl bg-midnight text-white p-7 md:p-8 my-10">
-          <h2 className="text-xl font-display font-bold mb-2">Talk to an advisor, free of charge</h2>
+          <h2 className="text-xl font-display font-bold mb-2">{L.ctaH2}</h2>
           <p className="text-sm text-white/70 font-light mb-5 leading-relaxed">
-            Every consultation is a sheet of paper and honest arithmetic. Serving Shela, South Bopal, Bopal, Satellite, SG Highway &amp; all Ahmedabad.
+            {L.ctaP}
           </p>
           <div className="flex flex-wrap gap-3">
             <a href="tel:+919824025435" className="inline-flex items-center gap-2 bg-gold text-midnight font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-gold-light active:scale-[0.98] transition-ui min-h-11">
               <Phone className="w-4 h-4" aria-hidden="true" /> {PHONE_DISPLAY}
             </a>
-            <a href={whatsappUrl(`Hi Jigisha ben, I read your guide "${guide.title}" and have a question.`)} data-cta="guide-whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-ui min-h-11">
+            <a href={whatsappUrl(isGu ? `નમસ્તે જિગિષા બેન, મેં તમારી ગાઇડ "${guide.title}" વાંચી અને એક પ્રશ્ન છે.` : `Hi Jigisha ben, I read your guide "${guide.title}" and have a question.`)} data-cta="guide-whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-ui min-h-11">
               <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
             </a>
             <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-white/10 text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-white/20 active:scale-[0.98] transition-ui min-h-11">
-              5.0★ Google Reviews
+              {L.reviews}
             </a>
           </div>
         </div>
 
         <p className="text-xs text-gray-400 leading-relaxed mb-10">
-          Premiums, payouts and illustrations mentioned are examples, not quotations; actual figures depend on age, health
-          and plan terms. Plans referenced are LIC of India products; this page is an independent advisor&rsquo;s
-          commentary and not an official LIC communication.
+          {L.disclaimer}
         </p>
 
         {guide.sources && guide.sources.length > 0 && (
           <section aria-labelledby="guide-sources-heading" className="border-t border-border pt-7 mt-8">
-            <h2 id="guide-sources-heading" className="text-lg font-display font-bold text-midnight mb-3">Official plan documents</h2>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">Product details checked on {fmt(guide.updated)}. LIC may revise brochures and plan terms; use the latest document for a purchase decision.</p>
+            <h2 id="guide-sources-heading" className="text-lg font-display font-bold text-midnight mb-3">{L.sourcesH2}</h2>
+            <p className="text-sm text-gray-600 leading-relaxed mb-3">{L.checkedOn} {fmt(guide.updated, locale)}. LIC may revise brochures and plan terms; use the latest document for a purchase decision.</p>
             <ul className="space-y-2">
               {guide.sources.map((source) => (
                 <li key={source.url}>
@@ -303,7 +376,7 @@ export default function GuidePage() {
 
         {guide.related.length > 0 && (
           <div className="border-t border-border pt-8">
-            <h2 className="text-lg font-display font-bold text-midnight mb-4">Keep reading</h2>
+            <h2 className="text-lg font-display font-bold text-midnight mb-4">{L.keepReading}</h2>
             <div className="flex flex-col gap-3">
               {guide.related.map((r) => (
                 <Link
@@ -322,12 +395,12 @@ export default function GuidePage() {
 
         {others.length > 0 && (
           <div className="border-t border-border pt-8 mt-8">
-            <h2 className="text-lg font-display font-bold text-midnight mb-4">More guides</h2>
+            <h2 className="text-lg font-display font-bold text-midnight mb-4">{L.moreGuides}</h2>
             <div className="flex flex-col gap-3">
               {others.map((p) => (
                 <Link
                   key={p.slug}
-                  to={`/guides/${p.slug}`}
+                  to={`${base}/${p.slug}`}
                   onMouseMove={onMove}
                   className="spotlight-card group flex items-center justify-between gap-4 p-4 bg-white rounded-xl border border-border hover:border-gold/40 transition-colors relative overflow-hidden"
                 >

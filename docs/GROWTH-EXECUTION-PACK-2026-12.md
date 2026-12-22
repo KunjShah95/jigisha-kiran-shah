@@ -4,7 +4,7 @@
 
 > **Correction (later on 15 Dec, live Maps lookup in `GBP-FIX-PACKET-2026-12-15.md`):** the Google
 > profile's website field is **already correct** (bare domain). The real GBP errors are hours
-> (shows 9–9 + Sunday 9–2; should be Mon–Sat 9–6, Sunday closed), PIN 380057 (should be 380058),
+> (shows 9–9 + Sunday 9–2; should be Mon–Sat 9–6, Sunday closed), PIN 380057 (owner-confirmed 20 Dec 2026),
 > JustDial/IDBF still showing the old Maninagar address, and missing services/photos/description.
 > §A1's UTM-tagged website URL is optional, for measurement only.
 
@@ -86,11 +86,11 @@ npx vercel --prod   # redeploy so the IDs are baked in
 
 ## B. This week — identity fixes (30–60 min total)
 
-Same NAP everywhere: `JIGISHA KIRAN SHAH Life Insurance Advisor · Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058 · +91 98240 25435 · jkshahlic@gmail.com · https://www.jigishakiranshah.in`
+Same NAP everywhere: `JIGISHA KIRAN SHAH Life Insurance Advisor · Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057 · +91 98240 25435 · jkshahlic@gmail.com · https://www.jigishakiranshah.in`
 
 1. **LocalEye** (still shows Maninagar): email contact@localeye.in —
    "Please correct the address on the listing 'JIGISHA KIRAN SHAH Life Insurance Advisor, Ahmedabad' to
-   Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380058, phone +91 98240 25435,
+   Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057, phone +91 98240 25435,
    website https://www.jigishakiranshah.in. The Maninagar address is old. Thank you."
 2. **Justdial:** search 9824025435 → claim listing → replace any Maninagar address with the NAP above.
 3. **LinkedIn:** add the website to Contact info + Featured section; location Shela, Ahmedabad.

@@ -16,7 +16,7 @@ confirmation and the "one tap to finish" step never appeared. (1) needs owner lo
 | Organic search baseline | ~16 clicks / ~430 impressions per 28 days, ~86 % branded ("jigisha") | Search Console reports in repo (`GROWTH-PLAYBOOK.md` §1a) |
 | URLs "Discovered – currently not indexed" | 28 | Search Console (reported by owner) |
 | Google Business Profile hours | shows **9 AM–9 PM** and **Sunday 9–2** (real: Mon–Sat 9–6, Sunday closed) | Maps mirror, 5 Nov 2026 |
-| Google Business Profile PIN | **380057** (office is 380058) | Maps mirror |
+| Google Business Profile PIN | **380057** (owner-confirmed 20 Dec 2026) | Maps mirror |
 | Google reviews | 73, 5.0★ | Google Maps |
 
 **Reading:** with ~8 page views a day, even a perfect conversion rate produces almost no
@@ -67,7 +67,7 @@ tell you *which* button a visitor pressed, and the forms pushed visitors off the
 
 ## Owner actions that actually move calls (needs her logins)
 
-1. **Google Business Profile** (10 min): hours Mon–Sat 9–6, Sunday closed; PIN 380058;
+1. **Google Business Profile** (10 min): hours Mon–Sat 9–6, Sunday closed;
    add services and 3–5 photos; website = `https://www.jigishakiranshah.in/`. The full
    field-by-field packet is `docs/GBP-FIX-PACKET-2026-12-15.md`.
 2. **Search Console** (10 min): URL Inspection → Request indexing for the priority URLs

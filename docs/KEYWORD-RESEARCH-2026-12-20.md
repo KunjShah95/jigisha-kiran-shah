@@ -247,3 +247,18 @@ under-measures, and they are already judged by the map pack.
   surrendering it?".
 - Keyword lists extended on term, money-back, child-education, health, loan, revival and NRI pages.
 - Homepage keyword list extended with `lic advisor`, `lic advisor near me` and `insurance advisor near me`.
+
+---
+
+## 6. Three new guides (20 Dec 2026)
+
+Written on request around AI, layoffs and protection. They are topic-led, not volume-led: no search
+volumes are claimed for them, and none were measured.
+
+| URL | What it answers |
+|---|---|
+| `/guides/ai-layoffs-why-life-insurance-matters` | What AI and layoffs actually change for a family; what life, health and emergency-fund money each covers; why employer cover disappears; the order to do things in when income becomes uncertain |
+| `/guides/laid-off-lic-policy-what-to-do` | Laid off with an LIC policy: grace period and auto-debit, paid-up, policy loan, premium mode, revival, employer cover, when surrender is right |
+| `/guides/term-insurance-freelancers-gig-workers` | No group cover: sizing term on irregular income, paying in lean months, income proof, health cover and the rest of the stack |
+
+They link to each other and to the existing term, revival, loan and protection-check pages.

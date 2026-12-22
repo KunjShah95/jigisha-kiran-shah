@@ -83,6 +83,7 @@ function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/gu" element={<GujaratiPage />} />
+        <Route path="/gu/guides/:slug" element={<GuidePage />} />
         <Route path="/hi" element={<HindiPage />} />
         <Route path="/policy-card" element={<PolicyCardPage />} />
         <Route path="/services" element={<ServicesPage />} />

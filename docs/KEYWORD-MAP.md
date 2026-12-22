@@ -164,7 +164,7 @@ in a sentence an engine can lift without context. See `docs/SEO-GEO-AEO-AUDIT.md
 | 5 | NRI LIC servicing | `/services/nri-lic-services` | NRI LIC policy | ✅ live |
 | 6 | Policy loan | `/services/lic-policy-loan` | loan against LIC policy | ✅ live |
 | 7 | Address / name / minor-to-major | `/services/lic-address-name-change` | LIC address change | ✅ live |
-| 8 | Gujarati landing page | `/gu` | LIC એજન્ટ અમદાવાદ | ⬜ not built — needs a native Gujarati writer |
+| 8 | Gujarati landing page | `/gu` | LIC એજન્ટ અમદાવાદ | ✅ live (hreflang with `/` and `/hi`); Gujarati guides now under `/gu/guides/*` — native-speaker review of wording still advised |
 
 **Why `/gu` is still open:** it is the single highest-upside page left, and the only one that cannot be produced by
 an English writer with a translation tool. Insurance compliance wording translated badly is a regulatory risk, not

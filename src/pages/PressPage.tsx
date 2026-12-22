@@ -9,6 +9,7 @@ import {
   HOURS,
   LIC_AGENT_CODE,
   LIC_SAATHI_URL,
+  OG_IMAGE,
   PHONE,
   PHONE_DISPLAY,
   REVIEW_URL,
@@ -16,6 +17,7 @@ import {
   SITE_URL,
   personJsonLd,
 } from '../lib/seo'
+import { PAGE_UPDATED } from '../lib/pageDates'
 
 const FACTS: Array<[string, string]> = [
   ['Name', 'Jigisha Kiran Shah'],
@@ -68,7 +70,33 @@ export default function PressPage() {
       'Jigisha Kiran Shah press, LIC advisor Ahmedabad media kit, LIC agent Shela contact, MDRT Ahmedabad advisor bio',
     path: '/press',
     breadcrumbLabel: 'Press & Media Kit',
-    jsonLd: [personJsonLd()],
+    jsonLd: [
+      personJsonLd(),
+      // The page renders as an <article>, so it declares itself one: a press
+      // kit with a headline, an author and a modification date is what
+      // journalists and AI engines quote.
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        '@id': `${SITE_URL}/press#article`,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/press` },
+        headline: 'Press & media kit: Jigisha Kiran Shah, LIC Advisor Ahmedabad',
+        description:
+          'Verified facts, bio, contact details and official profiles for citing Jigisha Kiran Shah, LIC advisor in Shela, Ahmedabad since 2004.',
+        image: OG_IMAGE,
+        datePublished: '2026-12-15',
+        dateModified: PAGE_UPDATED['/press'],
+        author: {
+          '@type': 'Person',
+          '@id': `${SITE_URL}/#person`,
+          name: 'Jigisha Kiran Shah',
+          url: `${SITE_URL}/about`,
+        },
+        publisher: { '@id': `${SITE_URL}/#business` },
+        inLanguage: 'en-IN',
+        about: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Jigisha Kiran Shah' },
+      },
+    ],
   })
 
   return (
