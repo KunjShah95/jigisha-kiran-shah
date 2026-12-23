@@ -119,7 +119,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'Does Jigisha Kiran Shah help with LIC claims?',
-    a: 'Yes. She has supported 1,000+ claims to settlement — intimation, paperwork, hospital/branch coordination and follow-up until LIC decides the claim. Help is available for existing policyholders too, even if another agent sold the policy.',
+    a: 'Yes. She supports claims through to settlement — intimation, paperwork, hospital/branch coordination and follow-up until LIC decides the claim. Help is available for existing policyholders too, even if another agent sold the policy.',
   },
   {
     q: 'Can Jigisha Kiran Shah review LIC policies I already have?',
@@ -268,7 +268,7 @@ export function personJsonLd() {
     jobTitle: 'LIC Advisor',
     hasOccupation: { '@type': 'Occupation', name: 'Life insurance agent', occupationLocation: { '@type': 'City', name: 'Ahmedabad' } },
     description:
-      'Senior LIC advisor in Ahmedabad since 2004. 2-time MDRT achiever (2023 & 2024). 2,700+ families served, 1,000+ claims supported to settlement.',
+      'Senior LIC advisor in Ahmedabad since 2004. 2-time MDRT achiever (2023 & 2024). 2,700+ families served.',
     url: `${SITE_URL}/about`,
     telephone: PHONE,
     email: EMAIL,

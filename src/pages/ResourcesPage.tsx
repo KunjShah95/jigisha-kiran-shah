@@ -120,8 +120,8 @@ export default function ResourcesPage() {
         </h1>
         <p className="text-base lg:text-lg text-gray-600 mb-8 leading-relaxed font-light max-w-3xl mx-auto text-center">
           <strong className="text-midnight font-semibold">Jigisha Kiran Shah, LIC advisor in Shela, Ahmedabad, maintains this page as a single place for the links and forms LIC policyholders need most.</strong>{' '}
-          It covers premium payment, nomination, revival, claims, and grievances — and she has personally guided
-          1,000+ claims to settlement, so she can also handle any of these with you directly; just call or WhatsApp.
+          It covers premium payment, nomination, revival, claims, and grievances — and she personally guides
+          families through claims, so she can also handle any of these with you directly; just call or WhatsApp.
         </p>
         <div className="-mt-4 mb-6">
           <ShareButtons

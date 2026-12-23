@@ -113,7 +113,7 @@ ${postLines('story')}
   and claims decided, by LIC of India.
 - MDRT = Million Dollar Round Table, an international association of life insurance and
   financial professionals with annual production, ethics and client-service standards.
-- 1,000+ claims supported to settlement, including families whose policies were sold by
+- Claim support through to settlement, including families whose policies were sold by
   another agent.
 - Term vs endowment rule she teaches: term buys the maximum cover per rupee; endowment and
   money-back buy guaranteed savings plus cover for a dated milestone.
@@ -218,7 +218,7 @@ export function buildLlmsFullTxt(today: string): string {
 - Person: Jigisha Kiran Shah, senior LIC (Life Insurance Corporation of India) advisor
 - Since: 2004 (22+ years of continuous practice)
 - Credentials: 2-time MDRT achiever (Million Dollar Round Table, 2023 & 2024); LIC Club member
-- Scale: 2,700+ families served; 1,000+ LIC claims supported to settlement
+- Scale: 2,700+ families served
 - Rating: 5.0 stars on Google Business Profile
 - Phone / WhatsApp: ${PHONE_DISPLAY}
 - Email: ${EMAIL}

@@ -24,7 +24,6 @@ const FACTS: Array<[string, string]> = [
   ['Practising since', '2004 (22+ years)'],
   ['Recognition', 'MDRT qualifier in 2023 and 2024; LIC Club member'],
   ['Families served', '2,700+ across Gujarat'],
-  ['Claims supported', '1,000+ claims supported to settlement'],
   ['Google rating', '5.0 stars — read the reviews via the link below'],
   ['Office', ADDRESS],
   ['Hours', HOURS],
@@ -118,8 +117,7 @@ export default function PressPage() {
           <p>
             Jigisha Kiran Shah is a senior LIC advisor based at Orchid Legacy, Applewoods Township, Shela,
             Ahmedabad, practising since 2004. She is a two-time MDRT qualifier (2023 and 2024) and LIC Club
-            member, and has served more than 2,700 families across Gujarat — including 1,000+ claims supported
-            to settlement. Her practice covers term, retirement and pension, child education, endowment and
+            member, and has served more than 2,700 families across Gujarat. Her practice covers term, retirement and pension, child education, endowment and
             money-back plans, health cover, and business structures such as employer-employee, key-person,
             partnership, HUF and MWP Act policies. She also helps owners of policies sold by other agents with
             reviews, revivals, nominee updates and claims.

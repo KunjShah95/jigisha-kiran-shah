@@ -75,7 +75,7 @@ const STORIES: Post[] = [
         heading: 'The policy bought after the funeral',
         paras: [
           'Two weeks after the last claim was settled, Rekha came back with her husband’s younger brother. He was 38, in the same trade, with a wife, a daughter and a home loan of his own. He did not want a story like his brother’s. We sized his cover the same way and he took ₹1.5 crore of LIC term cover to age 70, at about ₹26,000 a year. His wife is the nominee, the policy details are on one sheet of paper in their kitchen drawer, and a photo of that sheet is on both their phones.',
-          'In 22 years since 2004, I have helped families through over 1,000 claims to settlement, and the pattern does not change. A claim becomes a nightmare when the family does not know the policy exists, when the nominee is missing, or when the cover was never big enough to begin with. All three are fixed before the claim, never after.',
+          'In 22 years since 2004, I have helped families through their claims, and the pattern does not change. A claim becomes a nightmare when the family does not know the policy exists, when the nominee is missing, or when the cover was never big enough to begin with. All three are fixed before the claim, never after.',
         ],
         takeaway: [
           'Mistake 1: no nominee. Registering one is free, takes one form, and turned a four-month claim into a nineteen-day one.',
