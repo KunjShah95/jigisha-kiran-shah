@@ -25,7 +25,7 @@ const PILLARS = [
 const WhyUs = () => (
   <section aria-labelledby="whyus-heading" className="bg-white pb-16 pt-16 lg:pb-28 lg:pt-28">
     <div className="container">
-      <h2 id="whyus-heading" className="max-w-4xl font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-ink lg:text-6xl">
+      <h2 id="whyus-heading" className="mx-auto max-w-4xl text-center font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-ink lg:text-6xl">
         22 years of LIC experience, one person to talk to.
       </h2>
 
@@ -42,16 +42,16 @@ const WhyUs = () => (
           decoding="async"
           className="aspect-[4/3] w-full rounded-2xl object-cover object-[38%_50%] sm:aspect-[2/1] sm:object-[50%_72%]"
         />
-        <figcaption className="mt-3 text-sm text-ink/65">
+        <figcaption className="mt-3 text-center text-sm text-ink/65">
           LIC&rsquo;s felicitation programme for MDRT 2023 qualifiers, Ahmedabad. Jigisha is third from left, with the bouquet.
         </figcaption>
       </figure>
 
-      <dl className="mt-10 grid gap-x-16 sm:grid-cols-2 lg:mt-14">
+      <dl className="mt-10 grid gap-x-12 text-center sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
         {PILLARS.map((p) => (
           <div key={p.id} className="border-t border-ink/15 py-6">
             <dt className="font-display text-xl font-bold tracking-tight text-ink lg:text-2xl">{p.title}</dt>
-            <dd className="mt-2 max-w-lg text-[15px] leading-relaxed text-ink/70 lg:text-base">{p.description}</dd>
+            <dd className="mx-auto mt-2 max-w-lg text-[15px] leading-relaxed text-ink/70 lg:text-base">{p.description}</dd>
           </div>
         ))}
       </dl>

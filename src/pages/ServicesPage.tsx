@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import Services from '../components/Services'
+import LifeMoments from '../components/LifeMoments'
 import FAQ from '../components/FAQ'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useSEO } from '../hooks/useSEO'
@@ -13,15 +13,15 @@ import { SERVICE_PAGES } from '../data/servicePages'
 export default function ServicesPage() {
   const onMove = useSpotlight()
   useSEO({
-    title: 'LIC Plans in Ahmedabad | Term, Pension, Child, Health',
+    title: 'Life Insurance Advice in Ahmedabad | Family Goals Explained',
     description:
-      'Every LIC plan and service Jigisha Kiran Shah offers in Ahmedabad: family protection, pension, child education, savings, health, business cover, and help with claims.',
+      'Kanyadaan, college fees, family cover, pension and savings, explained in plain words by Jigisha Kiran Shah, LIC advisor in Ahmedabad. Free first chat.',
     ogTitle: 'LIC Insurance Plans & Services Ahmedabad',
     ogDescription:
       'Term life, retirement, ULIP, pension, child education & health insurance in Ahmedabad. Compare LIC plans with expert advisor Jigisha Kiran Shah. Free consultation.',
     path: '/services',
     keywords:
-      'LIC plans Ahmedabad, term insurance Ahmedabad, LIC Tech Term, Jeevan Amar, Jeevan Labh, Jeevan Umang, Jeevan Akshay, Jeevan Tarun, pension plans Ahmedabad, child education plans LIC, ULIP Ahmedabad',
+      'life insurance advice Ahmedabad, kanyadaan planning, child education planning, pension planning, term insurance Ahmedabad',
     breadcrumbLabel: 'Services',
     jsonLd: [
       faqJsonLd(FAQS.slice(0, 5)),
@@ -42,7 +42,7 @@ export default function ServicesPage() {
 
   return (
     <>
-      <Services />
+      <LifeMoments page />
 
       {/* Servicing work for policies already owned. Kept separate from the plan
           cards above because the visitor is not shopping for a product —
@@ -87,7 +87,7 @@ export default function ServicesPage() {
             <p className="mt-3 max-w-xl text-base text-white/75">Tell Jigisha about your family in a message. She will point you to the right plan, or tell you if you don’t need one.</p>
           </div>
           <a
-            href={whatsappUrl('Hi Jigisha ben, I saw your plans but I am not sure which one I need. Can you help?')}
+            href={whatsappUrl('Hi Jigisha ben, I am not sure which cover my family needs. Can you help?')}
             target="_blank"
             rel="noopener noreferrer"
             data-cta="services-whatsapp"

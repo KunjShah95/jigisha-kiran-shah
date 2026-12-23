@@ -34,7 +34,7 @@ const START_HERE: PageLink[] = [
   { label: 'Reviews', to: '/reviews', note: '5.0 stars on Google — read client reviews and watch video testimonials.' },
   { label: 'Gallery', to: '/gallery', note: 'Recognition, events and certificates.' },
   { label: 'ગુજરાતી માર્ગદર્શન', to: '/gu', note: 'LIC guidance in Gujarati for Ahmedabad and Gujarat families.' },
-  { label: 'हिंदी में सलाह', to: '/hi', note: 'LIC term insurance advice in Hindi — cover size, Tech Term, Jeevan Amar, nominee.' },
+  { label: 'हिंदी में सलाह', to: '/hi', note: 'LIC term insurance advice in Hindi — cover size, family goals, nominee.' },
   { label: 'Privacy policy', to: '/privacy', note: 'What this website does and does not store. Forms open WhatsApp; nothing is saved here.' },
   { label: 'Press & media kit', to: '/press', note: 'Facts, bio, contact details and verified profiles for journalists, society editors and directory owners.' },
 ];
@@ -79,10 +79,10 @@ const GROUPS: Array<{ heading: string; intro: string; links: PageLink[] }> = [
     ],
   },
   {
-    heading: 'Client stories',
-    intro: 'Real cases from 22 years of practice, with the numbers shown.',
+    heading: 'Stories and articles',
+    intro: 'Client cases with names changed, and detailed articles on claims, nominees, loans and policy papers.',
     links: [
-      { label: 'All client stories', to: '/blog', note: 'The full index of stories, with reading time on each.' },
+      { label: 'All stories and articles', to: '/blog', note: 'The full index, with reading time on each.' },
       ...POSTS.map((p) => ({
         label: p.title,
         to: `/blog/${p.slug}`,
@@ -146,10 +146,10 @@ export default function SiteMapPage() {
           <span aria-current="page">Browse all pages</span>
         </nav>
 
-        <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4 max-w-3xl">
+        <h1 className="mx-auto text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4 max-w-3xl">
           Browse every page on this website
         </h1>
-        <p className="text-base lg:text-lg text-gray-600 mb-6 leading-relaxed font-light max-w-3xl">
+        <p className="text-base lg:text-lg text-gray-600 mb-6 leading-relaxed font-light max-w-3xl mx-auto text-center">
           Every other page on this website — {GROUPED_PAGES} LIC plans, policy-servicing help,
           guides, client stories and area pages, grouped below, plus the homepage above. Type a
           word or two to narrow the list, or start with one of the quick actions.

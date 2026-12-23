@@ -8,15 +8,14 @@ import { AREA_UPDATED, formatPageDate } from '../lib/pageDates';
 import { AREAS, getArea } from '../data/areas';
 import { whatsappUrl } from '../lib/contact';
 import CallbackCard from '../components/CallbackCard';
-import { AREA_PLANS } from '../data/areaPlans';
 import ShareButtons from '../components/ShareButtons';
 
 const SERVICES = [
-  'Term Life Insurance (Tech Term, Jeevan Amar)',
-  'Retirement & Pension (Jeevan Akshay VII, Jeevan Umang)',
-  'Child Education (Jeevan Tarun, Children\u2019s Money Back)',
-  'Endowment & Money-Back (Jeevan Labh, Bima Shree)',
-  'Health & Cancer Cover (Health Shield 907, New Cancer Cover 908)',
+  'Term Life Insurance',
+  'Retirement & Pension',
+  'Child Education',
+  'Endowment & Money-Back',
+  'Health & Cancer Cover',
   'Claims assistance & policy servicing',
 ];
 
@@ -180,28 +179,8 @@ export default function AreaPage() {
               to="/services"
               className="group/link inline-flex items-center gap-2 mt-6 text-sm font-bold text-gold-dark"
             >
-              Compare all LIC plans <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
+              See family goals explained <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
             </Link>
-            {AREA_PLANS[area.slug]?.length ? (
-              <>
-                <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mt-10 mb-4">
-                  What {area.name} families ask about most
-                </h2>
-                <ul className="space-y-4">
-                  {AREA_PLANS[area.slug].map((plan) => (
-                    <li key={plan.label} className="flex items-start gap-3 text-gray-600">
-                      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0" />
-                      <span>
-                        <Link to={plan.to} className="font-bold text-midnight hover:text-gold-dark underline-offset-2 hover:underline">
-                          {plan.label}
-                        </Link>{' '}
-                        — <span className="font-light">{plan.why}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
             <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mt-10 mb-4">
               {area.name}: nearby landmarks & reach
             </h2>

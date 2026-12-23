@@ -1,4 +1,6 @@
 import type { FAQItem } from '../lib/seo';
+import { ARTICLES } from './articles';
+import { postMeta, type PostMeta } from './postIndex';
 
 export interface PostSection {
   heading?: string;
@@ -7,36 +9,33 @@ export interface PostSection {
   /** Worked figures shown as a compact table under the section. */
   numbers?: { label: string; value: string }[];
   takeaway?: string[];
+  /** Bulleted list rendered after the paragraphs. */
+  items?: string[];
+  /** Comparison table; every row has one cell per column. */
+  table?: { columns: string[]; rows: string[][] };
 }
 
-export interface Post {
-  slug: string;
-  title: string;
+export interface Post extends PostMeta {
   /** Keyword-first <title> for SERP CTR; `title` stays as the on-page H1. */
   seoTitle: string;
   metaDescription: string;
-  date: string; // ISO
   updated: string; // ISO
-  readMinutes: number;
-  targetQuery: string;
   /** A concise, answer-first summary for readers who want the practical takeaway before the story. */
   answerSummary?: string;
   sections: PostSection[];
   related?: { label: string; to: string }[];
+  /** Pages the legal and regulatory statements were checked against. */
+  sources?: { label: string; url: string }[];
   faqs: FAQItem[];
 }
 
-export const POSTS: Post[] = [
+const STORIES: Post[] = [
   {
-    slug: 'the-policy-he-bought-after-the-funeral',
-    title: 'The policy a Shela family bought after the funeral',
+    ...postMeta('the-policy-he-bought-after-the-funeral'),
     seoTitle: 'Term Insurance in Ahmedabad: 5 Nominee Mistakes to Avoid',
     metaDescription:
       'Term insurance in Ahmedabad: a family needed ₹1.36 Cr of cover and received ₹13.7 lakh. 5 nominee and cover mistakes to avoid. Free review: +91 98240 25435.',
-    date: '2024-08-21',
     updated: '2026-11-04',
-    readMinutes: 6,
-    targetQuery: 'term insurance Ahmedabad',
     answerSummary:
       'This Ahmedabad case shows why a policy review should check both the amount of cover and the nominee details. Three policies paid about ₹13.7 lakh against an estimated ₹1.36 crore family need. The names and identifying details are changed; figures describe this case.',
     sections: [
@@ -115,15 +114,11 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: 'the-pension-that-arrived-before-the-milk',
-    title: "The pension that arrived before the milkman's bell",
+    ...postMeta('the-pension-that-arrived-before-the-milk'),
     seoTitle: 'LIC Pension Plans in Ahmedabad: Jeevan Akshay VII Guide',
     metaDescription:
       'LIC pension plans in Ahmedabad: how a retired teacher turned a ₹1.10 Cr corpus into a ₹22,000 monthly pension with Jeevan Akshay VII. Free review: +91 98240 25435.',
-    date: '2024-07-30',
     updated: '2026-11-04',
-    readMinutes: 6,
-    targetQuery: 'LIC pension plans Ahmedabad',
     answerSummary:
       'This retirement example starts with a ₹20,000 monthly gap between expenses and existing income. The family used part of its ₹1.10 crore corpus for an LIC annuity, while keeping separate money for emergencies. The figures are from the case and are not a current quote.',
     sections: [
@@ -195,17 +190,13 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: 'jeevan-labh-or-the-alarm-clock',
-    title: 'Jeevan Labh and the alarm clock: why your child’s education plan must fail to tempt you',
-    seoTitle: 'LIC Jeevan Labh for Child Education in Ahmedabad',
+    ...postMeta('jeevan-labh-or-the-alarm-clock'),
+    seoTitle: 'Child Education Savings: A South Bopal Father’s Story',
     metaDescription:
-      'LIC Jeevan Labh for child education in Ahmedabad: how a South Bopal father built a ₹35 lakh college fund and ₹1.2 Cr of family cover. Free consultation: +91 98240 25435.',
-    date: '2024-06-14',
-    updated: '2026-11-04',
-    readMinutes: 5,
-    targetQuery: 'LIC Jeevan Labh child education Ahmedabad',
+      'How a South Bopal father planned a ₹33–36 lakh college fund and ₹1.2 Cr of family cover. Free consultation: +91 98240 25435.',
+    updated: '2026-12-23',
     answerSummary:
-      'This case pairs a dated education savings goal with separate term cover for the earning parent. The Jeevan Labh maturity figure is a projection, while future bonuses and education costs can differ. Use a current LIC illustration and your own expense estimate.',
+      'This case pairs a dated education savings goal with separate term cover for the earning parent. The maturity figure is a projection, while future bonuses and education costs can differ. Use a current LIC illustration and your own expense estimate.',
     sections: [
       {
         paras: [
@@ -216,8 +207,8 @@ export const POSTS: Post[] = [
       {
         heading: 'What an endowment plan really does',
         paras: [
-          'An endowment plan like LIC Jeevan Labh is not the highest-returning place for a rupee, and I will never sell it as one. Over the full term it typically works out to around 5–6% a year. What it buys you is a promise with a deadline: you pay the premium for a fixed number of years, and on a fixed future date the sum assured plus bonuses is paid out. Once the auto-debit is set, there is no easy way to "borrow" from it for stock.',
-          'For Hitesh bhai, that was the point. We took Jeevan Labh with ₹20 lakh sum assured, a 16-year term and premiums for only 10 years, about ₹1.38 lakh a year. He paid the last premium in January 2026. The policy matures in 2032, when his daughter is 20.',
+          'An endowment plan is not the highest-returning place for a rupee, and I will never sell it as one. Over the full term it typically works out to around 5–6% a year. What it buys you is a promise with a deadline: you pay the premium for a fixed number of years, and on a fixed future date the sum assured plus bonuses is paid out. Once the auto-debit is set, there is no easy way to "borrow" from it for stock.',
+          'For Hitesh bhai, that was the point. We took an LIC endowment with ₹20 lakh sum assured, a 16-year term and premiums for only 10 years, about ₹1.38 lakh a year. He paid the last premium in January 2026. The policy matures in 2032, when his daughter is 20.',
           'The second half of the plan mattered just as much. A ₹20 lakh endowment does not protect a family that depends on ₹12 lakh a year of shop income. So we added ₹1 crore of LIC term cover to age 60, at about ₹14,000 a year. If anything happens to Hitesh bhai, the family receives ₹1.2 crore and the education money is still there.',
         ],
         quote: {
@@ -225,7 +216,7 @@ export const POSTS: Post[] = [
           by: 'Hitesh bhai (name changed), merchant, South Bopal',
         },
         numbers: [
-          { label: 'Jeevan Labh premium, 10 years (2016–2026)', value: '≈ ₹1.38 L/year · ₹13.8 L total' },
+          { label: 'Endowment premium, 10 years (2016–2026)', value: '≈ ₹1.38 L/year · ₹13.8 L total' },
           { label: 'Projected maturity in 2032 (₹20 L sum assured + bonuses)', value: '≈ ₹33–36 L' },
           { label: 'LIC term cover to age 60', value: '₹1 Cr · ≈ ₹14,000/year' },
           { label: 'Family protected if he dies before 2032', value: '≈ ₹1.2 Cr+' },
@@ -246,7 +237,7 @@ export const POSTS: Post[] = [
           'If money in your account keeps "forgetting" it belongs to your child’s future: (1) pick the milestone year first, then the maturity date, not the other way round; (2) pay the premium by auto-debit; (3) register the nominee; (4) put term cover on the earner, usually ₹1 crore or more, because the endowment’s own cover is too small to replace an income; (5) size the plan to a share of the projected cost at 8–10% education inflation. For a quote based on your child’s age and your income, call or WhatsApp +91 98240 25435. Free consultation at the Shela office, Monday to Saturday.',
         ],
         takeaway: [
-          'Endowments like Jeevan Labh are discipline tools, not return champions (about 5–6% a year).',
+          'Endowments are discipline tools, not return champions (about 5–6% a year).',
           'Match the maturity year to the milestone year: 18 for an undergraduate degree, 22 for postgraduate.',
           'Size the plan to a defined share of education cost, assuming 8–10% education inflation.',
           'Pair it with term cover of ₹1 crore or more on the earner, the cheapest part of the plan.',
@@ -261,28 +252,24 @@ export const POSTS: Post[] = [
     faqs: [
       {
         q: 'What LIC plan did Hitesh bhai use for his daughter\'s education fund?',
-        a: 'He took LIC Jeevan Labh with a ₹20 lakh sum assured, a 16-year term and premiums payable for only 10 years, about ₹1.38 lakh a year. It matures in 2032, projected at ₹33–36 lakh, when his daughter turns 20.',
+        a: 'He took an LIC endowment with a ₹20 lakh sum assured, a 16-year term and premiums payable for only 10 years, about ₹1.38 lakh a year. It matures in 2032, projected at ₹33–36 lakh, when his daughter turns 20.',
       },
       {
         q: 'Why did he also add term insurance alongside the endowment plan?',
         a: 'A ₹20 lakh endowment alone could not protect a family depending on his ₹12 lakh annual shop income. He added ₹1 crore of LIC term cover to age 60 at about ₹14,000 a year, so the family receives ₹1.2 crore-plus if he dies, with the education fund still intact.',
       },
       {
-        q: 'What return does an endowment plan like Jeevan Labh typically offer?',
+        q: 'What return does an endowment plan typically offer?',
         a: 'Over the full term it typically works out to around 5–6% a year, not the highest-returning option available. Its real value is as a discipline tool: once the auto-debit premium is set, the money cannot be easily borrowed back for other needs.',
       },
     ],
   },
   {
-    slug: 'retirement-planning-ahmedabad-50s-checklist',
-    title: 'Retirement planning at 50: the Satellite engineer who ran the numbers twice',
+    ...postMeta('retirement-planning-ahmedabad-50s-checklist'),
     seoTitle: 'Retirement Planning in Ahmedabad: 5-Step 50s Checklist',
     metaDescription:
       'Retirement planning in Ahmedabad: how a retired engineer split a ₹1.23 Cr corpus into pension, SCSS and reserves. The 5-number checklist. Free review: +91 98240 25435.',
-    date: '2024-09-23',
     updated: '2026-11-04',
-    readMinutes: 6,
-    targetQuery: 'retirement planning Ahmedabad',
     answerSummary:
       'Before choosing a retirement product, list real monthly expenses, guaranteed income and the gap between them. This Ahmedabad case found that the household’s costs were higher than first estimated, then divided the corpus between income and liquid reserves.',
     sections: [
@@ -355,15 +342,11 @@ export const POSTS: Post[] = [
     ],
   },
   {
-    slug: 'the-lapsed-policy-a-satellite-family-revived',
-    title: 'The lapsed policy a Satellite family revived — and what it cost',
+    ...postMeta('the-lapsed-policy-a-satellite-family-revived'),
     seoTitle: 'Lapsed LIC Policy Revival in Ahmedabad: Arrears & Interest',
     metaDescription:
       'Lapsed LIC policy revival in Ahmedabad: a Satellite family revived a 2016 Jeevan Anand policy after 4 years. Worked arrears, interest and GST. Revival steps, windows and limits. Free help: +91 98240 25435.',
-    date: '2024-09-12',
     updated: '2026-11-04',
-    readMinutes: 7,
-    targetQuery: 'revive lapsed LIC policy Ahmedabad',
     answerSummary:
       'A lapsed LIC policy may be eligible for revival, depending on the plan, the first unpaid premium date and LIC’s current rules. This case reviews the arrears and documents for one policy; request a written revival quote from LIC before paying.',
     sections: [
@@ -480,6 +463,10 @@ export const POSTS: Post[] = [
     ],
   },
 ];
+
+/** Every post, newest first. */
+export const POSTS: Post[] = [...ARTICLES, ...STORIES].sort((a, b) => b.date.localeCompare(a.date));
+
 export function getPost(slug: string | undefined): Post | undefined {
   return POSTS.find((p) => p.slug === slug);
 }

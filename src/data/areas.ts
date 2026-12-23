@@ -39,7 +39,7 @@ export const AREAS: Area[] = [
     seoTitle: 'LIC Advisor in South Bopal, Ahmedabad | Term Plans',
     mapQuery: 'South Bopal, Ahmedabad, Gujarat',
     intro:
-      'South Bopal families — many in new apartments along the SP Ring Road corridor — consult Jigisha Kiran Shah for term cover, retirement planning with Jeevan Akshay VII, and child education plans like Jeevan Tarun. The Shela office is a short drive away, and most first meetings happen over phone or WhatsApp.',
+      'South Bopal families — many in new apartments along the SP Ring Road corridor — consult Jigisha Kiran Shah for term cover, retirement planning, and child education planning. The Shela office is a short drive away, and most first meetings happen over phone or WhatsApp.',
     landmarks: ['South Bopal lake area', 'SP Ring Road', 'Bopal–Shela corridor', 'New residential towers'],
     commute: 'Shela office is typically 10–20 minutes from most South Bopal societies via the Bopal–Shela road. In-person and video consultations both available.',
     faqs: [
@@ -59,7 +59,7 @@ export const AREAS: Area[] = [
     seoTitle: 'LIC Advisor in Satellite, Ahmedabad | Pension Plans',
     mapQuery: 'Satellite, Ahmedabad, Gujarat',
     intro:
-      'Satellite is one of Ahmedabad\u2019s most established residential areas, with many working professionals and business families planning retirement and children\u2019s education. Jigisha Kiran Shah advises Satellite clients on pension plans, Jeevan Umang whole-life cover, and term insurance top-ups, with consultations by phone, WhatsApp, or in-person visits.',
+      'Satellite is one of Ahmedabad\u2019s most established residential areas, with many working professionals and business families planning retirement and children\u2019s education. Jigisha Kiran Shah advises Satellite clients on pension planning, whole-life cover, and term insurance top-ups, with consultations by phone, WhatsApp, or in-person visits.',
     landmarks: ['Jodhpur Cross Roads', 'Stadium–Commerce Six Roads belt', 'IIM-A vicinity', 'Prahladnagar connection'],
     commute: 'Satellite is about 25–35 minutes from the Shela office by road. Most Satellite clients prefer phone/WhatsApp consultations with scheduled in-person reviews.',
     faqs: [
@@ -79,7 +79,7 @@ export const AREAS: Area[] = [
     seoTitle: 'LIC Advisor in SG Highway, Ahmedabad | Term & Business',
     mapQuery: 'SG Highway, Ahmedabad, Gujarat',
     intro:
-      'Professionals and business owners along SG Highway — from Thaltej to Vaishnodevi — work with Jigisha Kiran Shah on high-value term cover (Tech Term, Jeevan Amar), employer-employee insurance, HUF policies, and retirement annuities. Consultations fit around working hours, including WhatsApp-first discussions.',
+      'Professionals and business owners along SG Highway — from Thaltej to Vaishnodevi — work with Jigisha Kiran Shah on high-value term cover, employer-employee insurance, HUF policies, and retirement annuities. Consultations fit around working hours, including WhatsApp-first discussions.',
     landmarks: ['Thaltej', 'Vaishnodevi Circle', 'GIFT City corridor', 'Corporate parks along SG Highway'],
     commute: 'SG Highway locations are typically 25–40 minutes from Shela. Working clients usually start on phone/WhatsApp and meet in person for final documentation.',
     faqs: [
@@ -102,7 +102,7 @@ export const AREAS: Area[] = [
       'LIC office in Bopal, Ahmedabad: the Bopal satellite branch address, plus an LIC agent in nearby Shela for policies, nominee changes, revival and claims. Call +91 98240 25435.',
     mapQuery: 'Bopal, Ahmedabad, Gujarat',
     intro:
-      'Looking for the LIC office in Bopal? LIC’s Bopal satellite office (branch code 83ZT001) is at Shop No. 6–9, Amrapali Complex, opposite S.P. Ring Road, Bopal, Ahmedabad 380058; confirm counter timings on LIC’s branch locator before travelling. Jigisha Kiran Shah, an LIC agent based in neighbouring Shela, also helps Bopal families with money-back plans for milestones, Jeevan Labh endowment for wealth creation, current LIC health plans (Health Shield and New Cancer Cover), and policy servicing.',
+      'Looking for the LIC office in Bopal? LIC’s Bopal satellite office (branch code 83ZT001) is at Shop No. 6–9, Amrapali Complex, opposite S.P. Ring Road, Bopal, Ahmedabad 380058; confirm counter timings on LIC’s branch locator before travelling. Jigisha Kiran Shah, an LIC agent based in neighbouring Shela, also helps Bopal families with money-back plans for milestones, disciplined long-term savings, current LIC health plans, and policy servicing.',
     landmarks: ['Bopal crossroads', 'Bopal–Ghuma corridor', 'Sterling City area', 'Ambli–Bopal Road'],
     commute: 'Bopal is adjacent to Shela — most areas are 10–20 minutes from the Orchid Legacy office. Home visits in Bopal can be arranged.',
     faqs: [
@@ -126,17 +126,17 @@ export const AREAS: Area[] = [
     seoTitle: 'LIC Advisor in Science City, Ahmedabad | Child Plans',
     mapQuery: 'Science City, Ahmedabad, Gujarat',
     intro:
-      'Young families around Science City, Sola, and Gota plan early for children\u2019s education and home-loan protection. Jigisha Kiran Shah advises on Jeevan Tarun and New Children\u2019s Money Back plans with premium-waiver benefits, plus term cover sized to outstanding liabilities.',
+      'Young families around Science City, Sola, and Gota plan early for children\u2019s education and home-loan protection. Jigisha Kiran Shah advises on child education planning with premium-waiver benefits, plus term cover sized to outstanding liabilities.',
     landmarks: ['Science City', 'Sola', 'Gota', 'Hebatpur Road'],
     commute: 'Science City area is roughly 30–40 minutes from Shela. First consultations happen over phone/WhatsApp, with in-person meetings scheduled as needed.',
     faqs: [
       {
         q: 'Which LIC child education plans suit young families near Science City?',
-        a: 'Jeevan Tarun (payouts at ages 20/22/24/25) and the New Children\u2019s Money Back plan are popular, both with premium-waiver protection. A free consultation maps the right sum assured to projected education costs.',
+        a: 'Work backwards from the year college starts, and ask for a premium waiver so the fund can continue if a parent dies. A free consultation maps the right sum assured to projected education costs.',
       },
       {
         q: 'How much term cover should a home-loan borrower take?',
-        a: 'A common rule is 10–15x annual income plus outstanding loans. Share your age, income, and loan details on +91 98240 25435 for a personalised Tech Term or Jeevan Amar illustration.',
+        a: 'A common rule is 10–15x annual income plus outstanding loans. Share your age, income, and loan details on +91 98240 25435 for a personalised term cover illustration.',
       },
     ],
   },
@@ -146,13 +146,13 @@ export const AREAS: Area[] = [
     seoTitle: 'LIC Advisor in Vastrapur, Ahmedabad | Retirement Plans',
     mapQuery: 'Vastrapur, Ahmedabad, Gujarat',
     intro:
-      'Vastrapur\u2019s mix of professors, doctors, and long-settled business families makes it a natural fit for planned insurance. Jigisha Kiran Shah advises Vastrapur clients on retirement annuities (Jeevan Akshay VII), Jeevan Umang whole-life cover, and term top-ups — mostly over phone and WhatsApp, with scheduled in-person reviews.',
+      'Vastrapur\u2019s mix of professors, doctors, and long-settled business families makes it a natural fit for planned insurance. Jigisha Kiran Shah advises Vastrapur clients on retirement income, whole-life cover, and term top-ups — mostly over phone and WhatsApp, with scheduled in-person reviews.',
     landmarks: ['Vastrapur Lake', 'IIM Ahmedabad', 'Sola–Vastrapur corridor', 'Judges Bungalow Road'],
     commute: 'Vastrapur is about 30–40 minutes from the Shela office. Most clients start on phone/WhatsApp and meet in person for documentation and annual reviews.',
     faqs: [
       {
         q: 'Do you serve Vastrapur, Ahmedabad for LIC retirement planning?',
-        a: 'Yes. Vastrapur clients get pension-gap calculations, Jeevan Akshay VII illustrations, and annuity comparisons by phone or video call, with in-person meetings scheduled as needed. Call +91 98240 25435.',
+        a: 'Yes. Vastrapur clients get pension-gap calculations, pension illustrations, and annuity comparisons by phone or video call, with in-person meetings scheduled as needed. Call +91 98240 25435.',
       },
       {
         q: 'Can you service LIC policies bought years ago in Vastrapur?',
@@ -166,7 +166,7 @@ export const AREAS: Area[] = [
     seoTitle: 'LIC Advisor in Ambawadi, Ahmedabad | Term & Pension',
     mapQuery: 'Ambawadi, Ahmedabad, Gujarat',
     intro:
-      'Central Ahmedabad professionals around Ambawadi, Commerce Six Roads, and H.L. College work tight schedules — so consultations run WhatsApp-first. Jigisha Kiran Shah structures term cover (Tech Term, Jeevan Amar), endowment savings (Jeevan Labh), and pension plans for Ambawadi families without office visits.',
+      'Central Ahmedabad professionals around Ambawadi, Commerce Six Roads, and H.L. College work tight schedules — so consultations run WhatsApp-first. Jigisha Kiran Shah structures term cover, endowment savings, and pension plans for Ambawadi families without office visits.',
     landmarks: ['Commerce Six Roads', 'H.L. College', 'Parimal Garden', 'ATMA House'],
     commute: 'Ambawadi is roughly 25–35 minutes from Shela. Working clients usually complete the full advice process on phone/WhatsApp and meet once for documentation.',
     faqs: [
@@ -196,7 +196,7 @@ export const AREAS: Area[] = [
       },
       {
         q: 'Can I buy a new LIC pension or term plan from Maninagar?',
-        a: 'Yes. Consultations happen over phone/WhatsApp with illustrations for Jeevan Akshay VII, Tech Term, and Jeevan Tarun, followed by assisted documentation as per LIC process.',
+        a: 'Yes. Consultations happen over phone/WhatsApp with illustrations for pension, term cover and child education, followed by assisted documentation as per LIC process.',
       },
     ],
   },
@@ -208,7 +208,7 @@ export const AREAS: Area[] = [
       'LIC help in Naranpura without a branch visit: term cover, child plans, nominee changes, revival and claims by phone or WhatsApp. Call +91 98240 25435.',
     mapQuery: 'Naranpura, Ahmedabad, Gujarat',
     intro:
-      'Naranpura\u2019s established residential societies hold many dual-income families balancing home loans with children\u2019s education goals. Jigisha Kiran Shah advises Naranpura clients on term cover sized to liabilities, Jeevan Labh endowment for milestones, and Jeevan Tarun for education — with phone-first consultations.',
+      'Naranpura\u2019s established residential societies hold many dual-income families balancing home loans with children\u2019s education goals. Jigisha Kiran Shah advises Naranpura clients on term cover sized to liabilities, savings for milestones, and a fund for education — with phone-first consultations.',
     landmarks: ['Naranpura Crossroads', 'Sardar Patel Stadium area', 'Riverfront West Bank', 'Sola Road connection'],
     commute: 'Naranpura is about 30–40 minutes from the Shela office. First meetings run on phone/WhatsApp; in-person reviews are scheduled around your availability.',
     faqs: [
@@ -218,7 +218,7 @@ export const AREAS: Area[] = [
       },
       {
         q: 'Which LIC plans suit a dual-income family in Naranpura with a home loan?',
-        a: 'Term cover of 10–15x income plus the outstanding loan (Tech Term, Jeevan Amar), paired with Jeevan Labh or money-back plans for education milestones. A free consultation sizes both precisely.',
+        a: 'Term cover of 10–15x income plus the outstanding loan, paired with savings timed to education milestones. A free consultation sizes both precisely.',
       },
       {
         q: 'Do you offer evening consultations for Naranpura working couples?',
@@ -245,11 +245,11 @@ export const AREAS: Area[] = [
       },
       {
         q: 'I just bought a flat in Gota. How much term insurance do I need?',
-        a: 'Cover the outstanding home loan plus 10–15x annual income, so EMIs and family expenses both survive you. Share loan and income details on +91 98240 25435 for an exact Tech Term illustration.',
+        a: 'Cover the outstanding home loan plus 10–15x annual income, so EMIs and family expenses both survive you. Share loan and income details on +91 98240 25435 for an exact term cover illustration.',
       },
       {
         q: 'Which child plans work for young Gota families?',
-        a: 'Jeevan Tarun and the New Children\u2019s Money Back plan, both with premium-waiver benefit — if anything happens to you, premiums stop but payouts continue. Maturities can be timed to ages 18–25.',
+        a: 'Look for a plan with a premium-waiver benefit: if anything happens to you, premiums can stop while the plan continues. Payouts can be timed to the college years.',
       },
     ],
   },
@@ -262,7 +262,7 @@ export const AREAS: Area[] = [
       'LIC office in Chandkheda (branch 85G), Ahmedabad: address, plus an LIC agent for pension, term cover, nominee changes, revival and claims. Call +91 98240 25435.',
     mapQuery: 'Chandkheda, Ahmedabad, Gujarat',
     intro:
-      'Chandkheda\u2019s ONGC colony, bank townships, and highway-corridor professionals value guaranteed, no-surprise products. Jigisha Kiran Shah serves Chandkheda with pension annuities (Jeevan Akshay VII), endowment savings (Jeevan Labh, Bima Shree), and term cover — consultations by phone, WhatsApp, and scheduled visits.',
+      'Chandkheda\u2019s ONGC colony, bank townships, and highway-corridor professionals value guaranteed, no-surprise products. Jigisha Kiran Shah serves Chandkheda with pension annuities, endowment savings, and term cover — consultations by phone, WhatsApp, and scheduled visits.',
     landmarks: ['ONGC Colony', 'Visat–Gandhinagar Highway', 'Chandkheda Village Centre', 'Sughad corridor'],
     commute: 'Chandkheda is about 35–45 minutes from Shela. North Ahmedabad clients typically consult over phone/WhatsApp with in-person meetings for documentation.',
     faqs: [
@@ -276,7 +276,7 @@ export const AREAS: Area[] = [
       },
       {
         q: 'Do you serve Chandkheda, Ahmedabad for LIC pension plans?',
-        a: 'Yes. Jeevan Akshay VII annuity illustrations, pension-gap math, and joint-life options for Chandkheda retirees and pre-retirees — free consultation on +91 98240 25435.',
+        a: 'Yes. Pension illustrations, pension-gap math, and joint-life options for Chandkheda retirees and pre-retirees — free consultation on +91 98240 25435.',
       },
       {
         q: 'Can salaried professionals in Chandkheda get 80C tax-saving LIC plans?',

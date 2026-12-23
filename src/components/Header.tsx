@@ -4,13 +4,12 @@ import { MessageCircle, Search } from 'lucide-react'
 import { pageWhatsAppText, whatsappUrl } from '../lib/contact'
 
 /**
- * Primary navigation — six links (incl. Book, previously linked from almost
+ * Primary navigation — five links (incl. Book, previously linked from almost
  * nowhere) plus the WhatsApp CTA, single line at lg.
  * Secondary destinations live in the drawer and footer.
  */
 const navLinks = [
-  { to: '/services', label: 'Services' },
-  { to: '/guides', label: 'Guides' },
+  { to: '/services', label: 'Family goals' },
   { to: '/about', label: 'About' },
   { to: '/reviews', label: 'Reviews' },
   { to: '/book', label: 'Book a call' },

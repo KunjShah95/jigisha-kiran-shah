@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { trackEvent } from '../lib/analytics';
-import { Phone, MessageCircle, ArrowRight, CheckCircle2, Star, ExternalLink, FileText } from 'lucide-react';
+import { Phone, MessageCircle, ArrowRight, CheckCircle2, Star, ExternalLink, } from 'lucide-react';
 import { pageWhatsAppText, whatsappUrl } from '../lib/contact';
 import { NextSteps } from '../components/lead-fields';
 import ScrollProgress from '../components/ScrollProgress';
@@ -13,6 +13,7 @@ import { SITE_URL, PHONE_DISPLAY, REVIEW_URL } from '../lib/seo';
 import { serviceUpdated, formatPageDate } from '../lib/pageDates';
 import { services } from '../data/services';
 import { SERVICE_PAGES, getServicePage } from '../data/servicePages';
+import { MOMENTS } from '../data/moments';
 
 const OFFICIAL_SOURCES = [
   { label: 'LIC of India — plans & brochures', href: 'https://licindia.in/' },
@@ -36,6 +37,7 @@ const OG_BY_SLUG: Record<string, string> = {
 
 /** Service slug → contact-form objective, so "Book" preselects the right goal. */
 const CONTACT_OBJECTIVE: Record<string, string> = {
+  kanyadaan: 'child',
   'life-insurance': 'term',
   'family-financial-protection': 'review',
   'term-insurance': 'term',
@@ -141,47 +143,46 @@ export default function ServicePage() {
   }
 
   const others = SERVICE_PAGES.filter((s) => s.slug !== meta.slug);
-  const Icon = service?.icon ?? FileText;
+  const moment = MOMENTS.find((m) => m.to === `/services/${meta.slug}`);
 
   return (
     <>
       <ScrollProgress />
-      <section className="pt-20 lg:pt-24 pb-10 lg:pb-14 bg-cream relative overflow-hidden">
-        <div className="container relative z-10">
-          <nav aria-label="Breadcrumb" className="text-xs text-gray-500 mb-4">
+      <section className="pt-24 lg:pt-32 pb-14 lg:pb-20 bg-paper relative overflow-hidden">
+        <div className="container relative z-10 text-center">
+          <nav aria-label="Breadcrumb" className="text-xs text-gray-500 mb-6">
             <Link to="/" className="hover:text-gold-dark">Home</Link>
             {' · '}
             <Link to="/services" className="hover:text-gold-dark">Services</Link>
             {' · '}
             <span aria-current="page">{meta.h1}</span>
           </nav>
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-12 h-12 rounded-2xl bg-gold/10 flex items-center justify-center shrink-0">
-              <Icon className="w-6 h-6 text-gold-dark" aria-hidden="true" />
-            </span>
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-dark">
-              {meta.tagline ?? service?.tagline ?? 'Policy servicing'}
-            </span>
-          </div>
-          <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
+          <p className="mb-3 text-center text-base font-medium text-emerald">
+            {moment ? (
+              <span lang="gu" className="block text-5xl font-bold leading-[1.3] lg:text-7xl">{moment.gu}</span>
+            ) : (
+              meta.tagline ?? service?.tagline ?? 'Policy servicing'
+            )}
+          </p>
+          <h1 className="mx-auto mb-5 max-w-5xl text-balance text-center font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.03em] text-ink lg:text-6xl">
             {meta.h1}
           </h1>
-          <p className="text-sm text-gray-500 mb-4">
+          <p className="mb-8 text-center text-sm text-gray-500">
             By <Link rel="author" to="/about" className="font-semibold text-gold-dark underline underline-offset-2">Jigisha Kiran Shah</Link>, LIC advisor since 2004
             {pageUpdated && <> · Updated <time dateTime={pageUpdated}>{formatPageDate(pageUpdated)}</time></>}
           </p>
-          {meta.answer && (
-            <div className="mb-6 rounded-2xl border-l-4 border-gold bg-white px-5 py-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-dark mb-1">Short answer</p>
-              <p className="prose-justify text-base lg:text-lg text-midnight leading-relaxed">{meta.answer}</p>
-            </div>
-          )}
           {meta.intro.map((p, i) => (
-            <p key={i} className="prose-justify text-base lg:text-lg text-gray-600 leading-relaxed font-light mb-4">
+            <p key={i} className={`mx-auto mb-4 max-w-3xl text-center leading-relaxed ${i === 0 ? 'text-xl font-medium text-ink lg:text-2xl' : 'text-base text-ink/75 lg:text-lg'}`}>
               {p}
             </p>
           ))}
-          <div className="flex flex-wrap gap-3 mt-6">
+          {meta.answer && (
+            <div className="mx-auto mt-8 max-w-4xl rounded-3xl bg-white px-6 py-6 lg:px-10">
+              <h2 className="mb-1 text-center text-sm font-bold text-emerald">In short</h2>
+              <p className="text-center text-base leading-relaxed text-ink lg:text-lg">{meta.answer}</p>
+            </div>
+          )}
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a
               href="tel:+919824025435"
               data-cta="service-call"
@@ -207,27 +208,20 @@ export default function ServicePage() {
               <Star className="w-5 h-5 text-gold-dark" aria-hidden="true" /> 5.0★ Google Reviews
             </a>
           </div>
-          <ShareButtons
-            url={`${SITE_URL}/services/${meta.slug}`}
-            text={`${meta.h1} — Jigisha Kiran Shah, LIC advisor in Ahmedabad:`}
-          />
+          <div className="flex justify-center">
+            <ShareButtons
+              url={`${SITE_URL}/services/${meta.slug}`}
+              text={`${meta.h1} — Jigisha Kiran Shah, LIC advisor in Ahmedabad:`}
+            />
+          </div>
         </div>
       </section>
 
-      <section className="py-8 lg:py-10 bg-white">
-        <div className="container max-w-4xl">
-          <CallbackCard
-            objective={CONTACT_OBJECTIVE[meta.slug]}
-            context={`${meta.h1} — /services/${meta.slug}`}
-          />
-        </div>
-      </section>
-
-      {service && (
+      {service && service.id === 'policy-review-claims' && (
         <section className="py-10 lg:py-14 bg-white">
           <div className="container max-w-4xl">
             <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-6">
-              {service.id === 'policy-review-claims' ? 'What the review & claim help includes' : `${service.title} plans compared`}
+              What the review &amp; claim help includes
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
               {service.products.map((p) => (
@@ -274,17 +268,17 @@ export default function ServicePage() {
           they have no plan cards to show, so they use these blocks instead. */}
       {meta.sections?.length ? (
         <section className="py-10 lg:py-14 bg-white">
-          <div className="container max-w-3xl space-y-10">
+          <div className="container max-w-3xl space-y-14">
             {meta.sections.map((sec) => (
               <div key={sec.heading}>
-                <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-3">{sec.heading}</h2>
+                <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-4 text-center">{sec.heading}</h2>
                 {sec.intro && (
-                  <p className="prose-justify text-base text-gray-600 leading-relaxed mb-4">{sec.intro}</p>
+                  <p className="mx-auto mb-4 max-w-3xl text-center text-base leading-relaxed text-ink/75 lg:text-lg">{sec.intro}</p>
                 )}
                 {sec.items && (
-                  <ul className="space-y-3">
+                  <ul className={meta.slug === 'kanyadaan' ? 'grid gap-3 md:grid-cols-3' : 'mx-auto max-w-3xl space-y-3'}>
                     {sec.items.map((item, i) => (
-                      <li key={item} className="flex items-start gap-3 text-sm text-gray-700 leading-relaxed">
+                      <li key={item} className={meta.slug === 'kanyadaan' ? 'flex flex-col items-center gap-4 rounded-3xl bg-paper px-6 py-8 text-center text-base leading-relaxed text-ink' : 'flex items-start gap-3 text-sm text-gray-700 leading-relaxed'}>
                         <span className="shrink-0 w-6 h-6 rounded-full bg-gold/10 text-gold-dark text-xs font-bold flex items-center justify-center mt-0.5">
                           {sec.numbered ? i + 1 : '·'}
                         </span>
@@ -318,10 +312,41 @@ export default function ServicePage() {
         </section>
       ) : null}
 
+      {(moment || service) && service?.id !== 'policy-review-claims' && (
+        <section className="on-forest bg-forest py-14 text-white lg:py-20">
+          <div className="container text-center">
+            <h2 className="mx-auto max-w-3xl text-center font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] lg:text-5xl">
+              Which plan fits you? That depends on three things.
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-center text-base text-white/80 lg:text-lg">
+              Your age, the amount and the year you need it. Send them to Jigisha and get a clear answer, with the official plan document to read.
+            </p>
+            <a
+              href={whatsappUrl(`Hi Jigisha ben, I read about "${meta.h1}" on your website. My age is __, I need about ₹__ and I need it by the year __. Which plan fits me?`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="service-which-plan"
+              className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-whatsapp px-7 text-sm font-bold transition-ui hover:bg-whatsapp-dark active:scale-[0.98]"
+            >
+              <MessageCircle className="h-5 w-5 fill-current" aria-hidden="true" /> Ask which plan fits me
+            </a>
+          </div>
+        </section>
+      )}
+
+      <section className="py-8 lg:py-10 bg-white">
+        <div className="container max-w-4xl">
+          <CallbackCard
+            objective={CONTACT_OBJECTIVE[meta.slug]}
+            context={`${meta.h1} — /services/${meta.slug}`}
+          />
+        </div>
+      </section>
+
       <section className="py-10 lg:py-14 bg-cream">
         <div className="container max-w-3xl">
-          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-6">
-            {meta.h1} — common questions
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-6 text-center">
+            Common questions
           </h2>
           <div className="space-y-4">
             {meta.faqs.map((f) => (
@@ -377,8 +402,8 @@ export default function ServicePage() {
               </ul>
             </div>
           </div>
-          <h2 className="text-xl font-display font-bold text-midnight mt-10 mb-4">Other LIC plans & services</h2>
-          <div className="flex flex-wrap gap-2">
+          <h2 className="text-xl font-display font-bold text-midnight mt-10 mb-4 text-center">More ways Jigisha can help</h2>
+          <div className="flex flex-wrap justify-center gap-2">
             {others.map((o) => (
               <Link
                 key={o.slug}

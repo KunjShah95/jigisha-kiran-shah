@@ -18,9 +18,9 @@ export default function FAQ({ compact = false, searchable = false }: { compact?:
 
   return (
     <section aria-labelledby="faq-heading" className="py-16 lg:py-28 bg-paper border-t border-border">
-      <div className="container grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 id="faq-heading" className="font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-ink lg:text-6xl">
+      <div className="container max-w-4xl grid gap-8">
+        <div className="mx-auto w-full max-w-2xl text-center">
+          <h2 id="faq-heading" className="text-center font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-ink lg:text-6xl">
             Frequently asked <span className="text-emerald">questions.</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-ink/60">

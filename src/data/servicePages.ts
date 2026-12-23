@@ -48,6 +48,35 @@ export interface ServicePageMeta {
 }
 
 export const SERVICE_PAGES: ServicePageMeta[] = [
+  {
+    slug: 'kanyadaan',
+    title: 'Kanyadaan Planning for Your Daughter | Ahmedabad',
+    description: 'How to plan for your daughter’s wedding or studies: the date, the amount and what happens if you are not there. Free advice from Jigisha Kiran Shah.',
+    tagline: 'For your daughter',
+    keywords: 'kanyadaan planning Ahmedabad, daughter marriage planning, saving for daughter wedding, LIC advisor Ahmedabad',
+    targetQuery: 'kanyadaan planning Ahmedabad',
+    h1: 'Kanyadaan: her day should not need a loan',
+    answer: 'Kanyadaan planning means saving from a daughter’s childhood towards a fixed year, with life cover so the money still arrives if a parent dies. Kanyadaan is a family goal, and LIC’s official plan names are different.',
+    intro: [
+      'Most parents start counting when the wedding date is fixed. By then the choices are a loan, the gold or the fixed deposit.',
+      'Start when she is small and the same amount becomes a monthly habit. She can use it for her wedding, a degree or a business of her own.',
+    ],
+    sections: [
+      { heading: 'Three numbers decide everything', numbered: true, items: [
+        'The year. If she is 4 today and you want the money ready at 22, you have 18 years.',
+        'The cost by then. Something that costs ₹10 lakh today would cost about ₹28.5 lakh in 18 years if prices rise 6% a year.',
+        'What you can pay every month without missing one.',
+      ] },
+      { heading: 'What if you are not there?', intro: 'A bank deposit stops growing when the deposits stop. A life insurance plan with a premium waiver can carry on: future premiums are waived after the parent’s death, and the plan pays on its due date. Terms differ between plans, so ask to see this in writing.' },
+      { heading: 'Is there an LIC policy called Kanyadaan?', intro: 'People use the word for a goal, and some sellers use it as a label. Ask any agent for the official LIC plan name and the plan document. Jigisha will show you both before you sign.' },
+    ],
+    updated: '2026-12-23',
+    faqs: [
+      { q: 'When should I start planning for my daughter?', a: 'As early as you can manage the payment. More years means a smaller monthly amount for the same goal.' },
+      { q: 'Can the money be used for her studies instead of a wedding?', a: 'Yes. Maturity money is paid to the policyholder, who decides how to use it. Choose the year to match whichever need comes first.' },
+      { q: 'How much should I save every month?', a: 'It depends on her age, the amount you want and your own age. Send Jigisha those three on WhatsApp and she will work it out with you, free.' },
+    ],
+  },
   // ---- Hub pages: broad "life insurance advisor" and "family protection" intent ----
   {
     slug: 'life-insurance',
@@ -183,28 +212,24 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
   },
   {
     slug: 'term-insurance',
-    title: 'LIC Term Insurance in Ahmedabad | Tech Term & Jeevan Amar',
-    description:
-      'Compare LIC Tech Term and Jeevan Amar with an Ahmedabad advisor. Estimate cover using income, loans and existing policies, then review nominee details. Free consultation.',
+    title: 'Term Insurance in Ahmedabad | How Much Cover Is Enough?',
+    description: 'Term insurance explained in plain words: what it pays, how to size cover from your income and loans, and what to check first. Free advice in Ahmedabad.',
     keywords:
-      'term insurance Ahmedabad, LIC term insurance plan, LIC term insurance, LIC term plan, LIC Tech Term, LIC tech term, LIC tech term plan, LIC Jeevan Amar, lic jeevan amar, best term plan Gujarat, 1 crore term insurance Ahmedabad',
+      'term insurance Ahmedabad, LIC term insurance plan, LIC term insurance, LIC term plan, best term plan Gujarat, 1 crore term insurance Ahmedabad',
     targetQuery: 'term insurance Ahmedabad',
     h1: 'Term Insurance in Ahmedabad',
     answer:
       'Term insurance pays your family the full sum assured if you die during the term, and nothing if you survive it, which is why it gives the most cover for the lowest premium. A common starting point is 10 to 15 times your yearly income, plus outstanding loans.',
     intro: [
-      'Term insurance is the cheapest way to buy the largest protection: a Rs 1 crore cover for the price of a monthly pizza. Plans like LIC Tech Term and Jeevan Amar pay your family the full sum assured if anything happens to you during the term — nothing more, nothing less.',
-      'Jigisha Kiran Shah sizes cover by a simple rule — 10 to 15 times your annual income plus outstanding loans — and documents the nominee registration that decides whether claims settle in 19 days or 4 months.',
+      'Your family’s monthly bills will not stop if your salary does. Term insurance is a large sum, bought for a small premium, that pays those bills in your place.',
+      'It pays only if you die during the term. That is why it costs far less than a policy that also saves money for you.',
+      'The hard part is the amount. Jigisha adds up your income, loans and existing policies, then shows you the plan that fits.',
     ],
     updated: '2026-12-20',
     faqs: [
       {
         q: 'How much term insurance cover do I need in Ahmedabad?',
         a: 'Take 10–15 times your annual income and add outstanding home or business loans. A 35-year-old earning Rs 12 lakh with a Rs 40 lakh loan needs roughly Rs 1.5–2.2 crore. A free consultation produces the exact number for your age and health.',
-      },
-      {
-        q: 'LIC Tech Term vs Jeevan Amar — which is better?',
-        a: 'Tech Term is LIC\u2019s pure online term plan with the lowest premiums; Jeevan Amar offers regular-premium flexibility with level or increasing cover and special rates for women. Both pay identical death benefits — the choice is about payment mode and riders, mapped in one sitting.',
       },
       {
         q: 'What delays LIC term insurance claims the most?',
@@ -215,18 +240,17 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
   },
   {
     slug: 'retirement',
-    title: 'LIC Retirement Plan & Pension Planning in Ahmedabad',
-    description:
-      'Retirement planning in Ahmedabad: convert your corpus into guaranteed monthly pension with LIC Jeevan Akshay VII & Jeevan Umang. Free gap calculation: +91 98240 25435.',
+    title: 'Retirement & Pension Planning in Ahmedabad | Jigisha Shah',
+    description: 'How a pension turns savings into monthly income for life, explained simply. Find out how much you need with Jigisha Kiran Shah in Ahmedabad. Free first call.',
     keywords:
-      'LIC retirement plan, retirement planning Ahmedabad, LIC pension plans, pension plan LIC, LIC pension plan, LIC annuity plan, LIC pension yojana, LIC pension plan for senior citizens, Jeevan Akshay VII, jeevan akshay, jeevan akshay vii, LIC Jeevan Umang, Jeevan Umang, LIC Jeevan Shanti, annuity plans Gujarat, pension for senior citizens Ahmedabad',
+      'LIC retirement plan, retirement planning Ahmedabad, LIC pension plans, pension plan LIC, LIC pension plan, LIC annuity plan, LIC pension yojana, LIC pension plan for senior citizens, annuity plans Gujarat, pension for senior citizens Ahmedabad',
     targetQuery: 'retirement planning Ahmedabad',
     h1: 'Retirement Planning & Pension Plans in Ahmedabad',
-    answer:
-      'Retirement planning turns the money you have into an income that cannot run out. LIC Jeevan Akshay VII starts a pension for life from a lump sum, at a rate fixed on the day you buy.',
+    answer: 'Retirement planning turns the money you have saved into a monthly income that lasts as long as you live. The amount you need depends on your monthly expenses, your age and whether your spouse should keep receiving it.',
     intro: [
-      'A lump sum in a fixed deposit is not income — it is a countdown. Retirement planning converts money you have into a monthly payment that cannot run out: LIC Jeevan Akshay VII starts pension the very next month at a rate locked on day one, for as long as you live.',
-      'Every engagement starts with the same five numbers — true monthly expense, years to fund, guaranteed income already coming, the gap, and the corpus the gap demands — worked out free on one sheet of paper before any product is discussed.',
+      'A salary arrives on the first of the month. After sixty, something else has to.',
+      'A pension takes a lump sum and pays you back every month for life. You choose when it starts and whether your husband or wife continues to receive it after you.',
+      'Those choices change the amount you get. Jigisha works them out with you before you commit any money.',
     ],
     updated: '2026-12-20',
     faqs: [
@@ -235,45 +259,28 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         a: 'Subtract guaranteed income (EPF pension, rent) from true monthly expenses to get the gap, then multiply the annual gap by roughly 16–18 at current annuity rates. A Rs 20,000 monthly gap needs about Rs 40 lakh in an annuity — exact quotes come from LIC\u2019s calculator, free.',
       },
       {
-        q: 'FD vs LIC pension plan — which is better after retirement?',
-        a: 'An FD pays interest from a pile that shrinks with every withdrawal and every rate cut. An annuity like Jeevan Akshay VII pays a contractually fixed amount for life, immune to market and rate movements. The standard architecture: pension for fixed expenses, FD for 6–12 months of emergency liquidity.',
-      },
-      {
         q: 'What are joint-life and return-of-premium options?',
         a: 'Joint-life continues the pension to your spouse after you; return-of-premium refunds the purchase price to nominees at the end. Both cost a small reduction in monthly payout and are usually worth it — modelled side-by-side in your illustration.',
-      },
-      {
-        q: 'Jeevan Akshay VII or Jeevan Shanti?',
-        a: 'Jeevan Akshay VII is an immediate annuity: a lump sum now, pension from next month. Jeevan Shanti is built around a deferred pension, where you choose a later start date and LIC quotes a rate for the wait. Take Akshay if you need income now; consider Shanti if you are still earning and want to lock a rate for future income. LIC\u2019s illustration for your age and option shows both.',
-      },
-      {
-        q: 'Is there an LIC Jeevan Akshay VII calculator?',
-        a: 'The corpus calculators on this website start from the monthly pension you want: at about 6%, every ₹1,000 a month needs roughly ₹2 lakh of single premium, so ₹25,000 a month needs about ₹50 lakh. The exact Jeevan Akshay VII single premium depends on your age at purchase and the option you choose, and only LIC’s illustration quotes it precisely — WhatsApp your age and the monthly pension you want for an exact figure, free.',
       },
     ],
     relatedPost: { label: 'The 5-number retirement checklist', to: '/blog/retirement-planning-ahmedabad-50s-checklist' },
   },
   {
     slug: 'child-education',
-    title: 'Child Education Plans in Ahmedabad | LIC Jeevan Tarun',
-    description:
-      'Child education plans in Ahmedabad: LIC Jeevan Tarun & Children\u2019s Money Back timed to ages 18–25 with premium waiver. Free sizing consultation: +91 98240 25435.',
+    title: 'Child Education Planning in Ahmedabad | Jigisha Shah',
+    description: 'Plan for college fees by working backwards from the admission year. How a child’s fund works, and how a waiver protects it. Free advice in Ahmedabad.',
     keywords:
-      'child education plan Ahmedabad, LIC Jeevan Tarun, LIC education plan, LIC children plan, children money back plan, education planning Gujarat, premium waiver plans',
+      'child education plan Ahmedabad, LIC education plan, LIC children plan, education planning Gujarat, premium waiver plans',
     targetQuery: 'child education plan Ahmedabad',
     h1: 'Child Education Plans in Ahmedabad',
-    answer:
-      'Child education plans time their payouts to the years college fees fall due, so the money arrives when it is needed. LIC Jeevan Tarun and the New Children’s Money Back Plan pay out between the child’s ages of 18 and 25.',
+    answer: 'A child education plan times its payouts to the years college fees fall due. With a premium waiver, the plan can continue even if the parent dies, so the child’s fund still arrives.',
     intro: [
-      'Education inflation in India runs near 10% a year — a degree costing Rs 10 lakh today is quoted at Rs 15 lakh-plus in Gujarat cities within a few years. LIC Jeevan Tarun and the New Children\u2019s Money Back Plan lock a guaranteed share of that bill to payout ages 18 through 25.',
-      'The critical feature is premium waiver: if anything happens to the earning parent, future premiums stop but every payout continues. Maturity year is matched to the milestone year first — 18 for undergraduate, 22 for postgraduate.',
+      'You already know the year your child turns 18. That is the year the money has to be ready.',
+      'A child’s fund works backwards from that date: what the course may cost by then, and what to put away each month from now.',
+      'A premium waiver matters as much as the savings. If a parent dies, future premiums can be waived and the plan carries on. Jigisha will show you which plans include it.',
     ],
     updated: '2026-12-20',
     faqs: [
-      {
-        q: 'Which LIC plan is best for my child\u2019s education?',
-        a: 'Jeevan Tarun pays at ages 20, 22, 24 with maturity at 25; the New Children\u2019s Money Back Plan pays at 18, 20, 22 with final payment at 25. Both carry premium-waiver protection. The right pick depends on your child\u2019s current age and the milestone year.',
-      },
       {
         q: 'How much should I save for my child\u2019s education in Ahmedabad?',
         a: 'Project the course cost at 10% annual education inflation to the milestone year, then size the sum assured to cover a defined share — typically half — with the rest from earnings, scholarships, or loans. A consultation runs your exact numbers free.',
@@ -282,67 +289,44 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         q: 'What happens to the child plan if the parent dies?',
         a: 'With premium-waiver benefit, all future premiums are waived and every scheduled payout still arrives on time, plus the life cover is paid immediately. This is why waiver-backed plans beat plain savings for education goals.',
       },
-      {
-        q: 'Is there a Jeevan Tarun premium calculator?',
-        a: 'Jeevan Tarun premiums depend on the child’s current age, the term you choose and the sum assured, so no single rate applies — LIC quotes the exact premium only on an illustration for your numbers. The child-education calculator on this website first sizes the future course cost and the monthly saving to close the gap; WhatsApp the child’s date of birth and the amount you want at each milestone for an exact Jeevan Tarun premium, free.',
-      },
     ],
-    relatedPost: { label: 'Jeevan Labh for education savings', to: '/blog/jeevan-labh-or-the-alarm-clock' },
   },
   {
     slug: 'wealth-creation',
-    title: 'LIC Jeevan Labh & New Endowment Plans in Ahmedabad',
-    description:
-      'Endowment & wealth plans in Ahmedabad: LIC Jeevan Labh with guaranteed maturity plus bonuses. Disciplined savings for milestones. Free advice: +91 98240 25435.',
+    title: 'Savings & Endowment Planning in Ahmedabad | Jigisha Shah',
+    description: 'Endowment savings explained: a fixed goal, a fixed date and life cover on the way. See if it suits you with Jigisha Kiran Shah, Ahmedabad. Free first call.',
     keywords:
-      'endowment plans Ahmedabad, LIC Jeevan Labh, LIC jeevan labh, jeevan labh LIC, jeevan labh, LIC endowment plan, LIC endowment policy, LIC new endowment plan, new endowment plan LIC, LIC Jeevan Anand, lic jeevan anand, LIC ULIP, lic ulip, wealth creation LIC, guaranteed savings plans Gujarat',
-    targetQuery: 'LIC Jeevan Labh Ahmedabad',
+      'endowment plans Ahmedabad, LIC endowment plan, LIC endowment policy, LIC new endowment plan, new endowment plan LIC, LIC ULIP, lic ulip, wealth creation LIC, guaranteed savings plans Gujarat',
+    targetQuery: 'savings plans Ahmedabad',
     h1: 'Endowment & Wealth Plans in Ahmedabad',
-    answer:
-      'An endowment plan like LIC Jeevan Labh pays a guaranteed maturity amount plus bonuses on a fixed date, with life cover running throughout. It suits a dated goal and disciplined saving, not the highest return.',
+    answer: 'An endowment pays a maturity amount on a fixed date, with life cover running throughout. It suits a dated goal and disciplined saving, and other investments may return more.',
     intro: [
-      'An endowment plan like LIC Jeevan Labh is not the highest-returning place for a rupee — it is the most disciplined one. You pay premiums for a fixed term, and on a fixed future date a guaranteed maturity amount plus vested bonuses is paid to you, with life cover running throughout.',
-      'For Ahmedabad families, endowments fund the predictable milestones: a daughter\u2019s age-18 education corpus, a 15-year business expansion reserve, a retirement top-up. Auto-debit does the discipline; the contract does the rest.',
+      'Most savings get spent on something else first. An endowment puts the money out of reach until the date you chose.',
+      'You pay for a set number of years. On the end date you receive the maturity amount, and your family is covered along the way. Bonuses are declared by LIC and are not guaranteed.',
+      'It is a poor choice for money you may need next year. Jigisha will tell you if it does not suit you.',
     ],
     updated: '2026-12-20',
     faqs: [
       {
-        q: 'Is LIC Jeevan Labh a good investment?',
-        a: 'Judge it correctly: Jeevan Labh is a discipline instrument with guaranteed maturity plus bonuses and built-in life cover — not a return champion. If your money keeps getting diverted from goals, its forced structure beats higher-return options you never stay invested in.',
-      },
-      {
-        q: 'How does Jeevan Labh pay at maturity?',
-        a: 'You pay premiums for 16, 21, or 25 years; at maturity you receive the Basic Sum Assured plus vested simple reversionary bonuses and a Final Additional Bonus. Life cover runs the full term, and loans are available after three policy years.',
-      },
-      {
         q: 'Endowment vs term insurance — which should I buy first?',
         a: 'Buy term first for protection (cheapest cover per rupee), then endowment for savings goals. Most Ahmedabad families need both: term sized to income-plus-loans, endowment sized to a dated milestone. A consultation maps the split to your budget.',
-      },
-      {
-        q: 'Jeevan Labh or Jeevan Anand — which fits?',
-        a: 'They do different jobs. Jeevan Labh is an endowment: limited premiums for 16, 21 or 25 years, a maturity amount at a fixed date, and life cover during the term. Jeevan Anand pays at maturity and keeps a whole-life cover afterwards, so the family still gets a death benefit later. Choose Labh for money on a date, Anand if you want cover to continue after maturity.',
-      },
-      {
-        q: 'Is there a Jeevan Labh premium calculator?',
-        a: 'Jeevan Labh premiums are quoted by LIC for your age, the term (16, 21 or 25 years) and sum assured you choose — there is no single premium for the plan. Online “premium calculator” results that ignore those three numbers will mislead you. WhatsApp your age, term and the maturity amount you want, and an exact Jeevan Labh illustration will be worked out free; compare it with the premium chart in the current LIC brochure before deciding.',
       },
     ],
     relatedPost: { label: 'The alarm-clock savings method', to: '/blog/jeevan-labh-or-the-alarm-clock' },
   },
   {
     slug: 'health-insurance',
-    title: 'Health Insurance in Ahmedabad | Compare LIC & Mediclaim',
-    description:
-      'Compare LIC Health Shield (Plan 907) and New Cancer Cover (Plan 908) in Ahmedabad by eligibility, benefits and exclusions — free advice: +91 98240 25435.',
+    title: 'Health Cover in Ahmedabad | LIC Cover and Mediclaim Explained',
+    description: 'How LIC health cover differs from a family mediclaim, and what to check before buying either. Plain advice from Jigisha Kiran Shah, Ahmedabad.',
     keywords:
-      'health insurance Ahmedabad, LIC Health Shield 907, LIC health shield, LIC New Cancer Cover 908, LIC cancer cover, health insurance Gujarat, hospitalisation cover',
+      'health insurance Ahmedabad, LIC cancer cover, health insurance Gujarat, hospitalisation cover',
     targetQuery: 'LIC health insurance Ahmedabad',
     h1: 'Health Insurance in Ahmedabad',
-    answer:
-      'LIC currently offers Health Shield (Plan 907) and New Cancer Cover (Plan 908); they are LIC’s own health plans, not mediclaim from a general insurer. Compare their policy wording with any family mediclaim you already have before applying.',
+    answer: 'A mediclaim generally pays hospital bills up to a limit. LIC’s health cover has its own benefit structure, so check what each policy pays, and what it excludes, before you rely on it.',
     intro: [
-      'LIC currently lists Health Shield (Plan 907, UIN 512N369V01) and New Cancer Cover (Plan 908, UIN 512N370V01). Both became available on 19 October 2026. They cover different health-related risks, so compare their policy wording, eligibility, covered events, limits and exclusions before applying.',
-      'A plan name or brochure summary cannot tell you whether a policy fits your existing cover. Review the current benefit schedule alongside your mediclaim and ask for the official policy wording before making a decision.',
+      'A hospital stay creates two bills. One is from the hospital. The other is the income you lose while you recover.',
+      'Mediclaim from a general insurer deals mainly with the first. LIC’s own health cover works differently, and many families look at it alongside a mediclaim.',
+      'Bring your current health policy. Jigisha will go through what it covers and where the gaps are. She does not sell mediclaim.',
     ],
     updated: '2026-12-20',
     sections: [
@@ -358,52 +342,22 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         ],
       },
     ],
-    officialSources: [
-      { label: 'LIC Health Shield — Plan 907, UIN 512N369V01', url: 'https://www.licindia.in/web/guest/lic-s-health-shield' },
-      { label: 'LIC New Cancer Cover — Plan 908, UIN 512N370V01', url: 'https://www.licindia.in/web/guest/lic-s-new-cancer-cover' },
-      { label: 'LIC health insurance plans', url: 'https://web.licindia.in/web/guest/health-insurance-plans' },
-    ],
     faqs: [
-      {
-        q: 'What is the best health insurance in Ahmedabad?',
-        a: 'There is no single best plan — it depends on what you already hold. A general-insurer mediclaim gives cashless hospitalisation at network hospitals; LIC\'s Health Shield (907) and New Cancer Cover (908) are LIC\'s own health plans with their own benefit structure. Many families hold a mediclaim first and use LIC cover alongside it. Compare limits, waiting periods and exclusions in the current policy wording of each, and review your existing mediclaim before buying anything additional.',
-      },
-      {
-        q: 'How can I buy LIC Health Shield in Ahmedabad?',
-        a: 'Through an LIC agent or LIC\'s official channels, subject to the eligibility, age limits and medical requirements in the current Health Shield brochure and policy document. Jigisha Kiran Shah can walk you through the benefit schedule against your existing mediclaim first, so you do not pay twice for the same risk. Call or WhatsApp +91 98240 25435 to start.',
-      },
-      {
-        q: 'Do you sell mediclaim or family floater health insurance?',
-        a: 'No. Jigisha Kiran Shah is an individual LIC agent, so she offers LIC’s health plans — currently Health Shield (Plan 907) and New Cancer Cover (Plan 908) — not mediclaim policies from general or health insurers. LIC’s plans can sit alongside a family mediclaim, and she can review how the two fit together.',
-      },
-      {
-        q: 'Which LIC health plans are currently listed?',
-        a: 'LIC lists Health Shield (Plan 907, UIN 512N369V01) and New Cancer Cover (Plan 908, UIN 512N370V01). LIC states both were available from 19 October 2026. Check each current brochure and policy document for benefits and eligibility.',
-      },
-      {
-        q: 'Can LIC Health Shield replace my existing health insurance?',
-        a: 'Check the Health Shield policy wording against your current policy before deciding. Compare covered events, payout limits, exclusions, waiting periods and claim conditions; do not assume one plan replaces another based on its name.',
-      },
-      {
-        q: 'Where can I read the official policy details?',
-        a: 'Use LIC’s official Health Shield and New Cancer Cover product pages linked below. Read the current sales brochure, policy document and customer information sheet, including eligibility, definitions, exclusions and claims conditions.',
-      },
     ],
   },
   {
     slug: 'money-back',
-    title: 'LIC Money Back Plan in Ahmedabad | Bima Shree',
-    description:
-      'Money back plans in Ahmedabad: periodic payouts plus life cover with LIC Bima Shree & New Money Back 25 years. Milestone funding: +91 98240 25435.',
+    title: 'Money Back Planning in Ahmedabad | Payouts Along the Way',
+    description: 'How money back policies work: part of your money returns at set intervals while life cover continues. Free advice from Jigisha Kiran Shah, Ahmedabad.',
     keywords:
-      'money back policy Ahmedabad, LIC money back plan, LIC new money back plan, LIC Bima Shree, lic bima shree, LIC marriage plan, guaranteed payouts LIC, milestone savings Gujarat',
+      'money back policy Ahmedabad, LIC marriage plan, guaranteed payouts LIC, milestone savings Gujarat',
     targetQuery: 'money back policy Ahmedabad',
     h1: 'Money Back Plans in Ahmedabad',
-    answer:
-      'A money-back plan pays a share of the sum assured at set intervals during the term, with life cover running throughout and the balance paid at maturity. LIC’s New Money Back and Bima Shree plans are examples.',
+    answer: 'A money-back plan pays a share of the sum assured at set intervals during the term, with life cover running throughout and the balance paid at maturity.',
     intro: [
-      'Money-back plans pay you during the policy — not just at the end. The New Money Back Plan (25 years) returns 15% of the sum assured in the 5th, 10th, and 15th years with 40% plus bonus at maturity; Bima Shree adds guaranteed additions for high-value savers from Rs 10 lakh.',
-      'Ahmedabad families use the payouts for school admissions, business inventory cycles, and home down payments — liquidity with life cover attached, and full sum assured plus bonus still payable on death throughout.',
+      'Some goals do not wait twenty years. School admission, a wedding in the family and a new roof come one after another.',
+      'A money-back policy returns part of your money at set points along the way, and your life cover continues.',
+      'The years those payments arrive should match the years you need them. Jigisha lines the two up with you.',
     ],
     updated: '2026-12-20',
     faqs: [
@@ -412,16 +366,8 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         a: 'Survival benefits arrive at fixed intervals (for example 15% of sum assured in years 5, 10, 15 of the 25-year plan) with the balance plus vested bonuses at maturity. Death benefit throughout is the full sum assured plus bonuses — payouts already received are not deducted.',
       },
       {
-        q: 'What is LIC Bima Shree?',
-        a: 'A high-value money-back plan (minimum Rs 10 lakh sum assured) with guaranteed additions every year and loyalty additions at maturity, aimed at affluent savers who want scheduled liquidity with protection.',
-      },
-      {
         q: 'Money back vs endowment — what is the difference?',
         a: 'Money-back returns part of the cover mid-term for liquidity; endowment pays everything at maturity for a larger terminal corpus. Choose money-back when milestones fall during the term, endowment when the goal sits at the end.',
-      },
-      {
-        q: 'How is LIC money back maturity calculated?',
-        a: 'Add the survival benefits paid during the term to the maturity benefit. On the New Money Back Plan (25 years) summarised on this page, 15% of the sum assured is paid in each of years 5, 10 and 15 and 40% plus bonuses at maturity — so a ₹10 lakh sum assured returns ₹1.5 lakh three times during the term before the maturity amount. Bima Shree (minimum ₹10 lakh) pays with guaranteed and loyalty additions instead. Confirm the current schedule in LIC’s brochure, as plan terms change between versions.',
       },
     ],
   },

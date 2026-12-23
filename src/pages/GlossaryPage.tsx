@@ -59,7 +59,7 @@ export default function GlossaryPage() {
   return (
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <div className="container relative z-10 max-w-4xl">
-        <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
+        <h1 className="mx-auto text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
           LIC &amp; Life Insurance Terms, <span className="text-emerald">Explained Simply</span>
         </h1>
         <p className="text-base lg:text-lg text-gray-600 mb-3 leading-relaxed font-light">

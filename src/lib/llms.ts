@@ -168,7 +168,7 @@ export function buildLlmsFullTxt(today: string): string {
     ['/services', 'all LIC plans and services'],
     ['/areas', 'areas served index'],
     ['/guides', 'plan comparison hub'],
-    ['/blog', 'client stories'],
+    ['/blog', 'client stories and detailed explainers'],
     ['/about', 'advisor profile, MDRT, 22-year history'],
     ['/reviews', 'Google reviews and video testimonials'],
     ['/book', 'live consultation slots'],

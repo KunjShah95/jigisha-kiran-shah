@@ -8,12 +8,12 @@ import VerifyAdvisor from '../components/VerifyAdvisor'
 import Calculator from '../components/Calculator'
 import Testimonials from '../components/Testimonials'
 import FAQ from '../components/FAQ'
-import ObjectivePicker from '../components/ObjectivePicker'
+import LifeMoments from '../components/LifeMoments'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useSEO } from '../hooks/useSEO'
 import { faqJsonLd, localBusinessJsonLd, websiteJsonLd, personJsonLd } from '../lib/seo'
 import { whatsappUrl } from '../lib/contact'
-import { POSTS } from '../data/posts'
+import { POST_INDEX } from '../data/postIndex'
 
 export default function HomePage() {
   useSEO({
@@ -36,7 +36,7 @@ export default function HomePage() {
     <>
       <ScrollProgress />
       <Hero />
-      <ObjectivePicker />
+      <LifeMoments />
       <WhyUs />
       <Testimonials />
       <AdvisorProcess />
@@ -47,8 +47,8 @@ export default function HomePage() {
           distributes homepage authority to blog posts */}
       <section aria-label="Stories and guides" className="py-14 lg:py-24 bg-paper border-t border-border">
         <div className="container">
-          <div className="flex items-end justify-between gap-4 mb-6 lg:mb-10">
-            <h2 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-ink lg:text-6xl leading-[1] max-w-2xl">
+          <div className="mb-8 flex flex-col items-center gap-4 text-center lg:mb-12">
+            <h2 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-ink lg:text-6xl leading-[1] max-w-3xl text-center">
               22 years of lessons, <span className="text-emerald">plainly told.</span>
             </h2>
             <Link
@@ -61,18 +61,18 @@ export default function HomePage() {
           </div>
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16">
           <Link
-            to="/guides/jeevan-utsav-vs-jeevan-umang"
-            data-cta="home-featured-guide"
+            to="/services/kanyadaan"
+            data-cta="home-kanyadaan"
             className="group flex min-h-60 flex-col justify-between gap-8 rounded-3xl bg-emerald p-6 text-white transition-ui hover:bg-emerald-deep lg:p-8"
           >
-            <span className="text-sm text-white/85">Two lifelong-income plans, side by side.</span>
+            <span className="text-sm text-white/85">For your daughter</span>
             <span className="flex items-end justify-between gap-4">
-              <span className="font-display text-3xl font-extrabold leading-[1.02] tracking-tight lg:text-4xl">Jeevan Utsav vs Jeevan Umang</span>
+              <span className="font-display text-3xl font-extrabold leading-[1.02] tracking-tight lg:text-4xl">Kanyadaan: her day should not need a loan</span>
               <ArrowRight className="h-6 w-6 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1" aria-hidden="true" />
             </span>
           </Link>
           <div className="border-t border-ink/15">
-            {POSTS.slice(0, 4).map((post, i) => (
+            {POST_INDEX.filter((p) => p.kind === 'story' && !p.title.includes('Jeevan')).slice(0, 4).map((post, i) => (
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
@@ -114,16 +114,16 @@ export default function HomePage() {
 
       <section aria-label="Book a consultation" className="on-forest bg-forest text-white py-16 lg:py-28">
         <div className="container">
-          <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div className="flex flex-col items-center gap-8 text-center">
             <div>
-              <h2 className="font-display text-5xl font-extrabold tracking-[-0.035em] leading-[0.98] lg:text-[5.25rem]">
+              <h2 className="text-center font-display text-5xl font-extrabold tracking-[-0.035em] leading-[0.98] lg:text-[5.25rem]">
                 Talk to Jigisha <span className="text-marigold">today.</span>
               </h2>
-              <p className="mt-5 text-white/75 text-base max-w-md">
+              <p className="mx-auto mt-5 max-w-md text-base text-white/75">
                 Free to ask. Open Mon–Sat, 9 AM–6 PM. Office at Orchid Legacy, Shela, Ahmedabad.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row gap-3">
               <a
                 href={whatsappUrl("Hi Jigisha ben, I found you on your website. I'd like to book a free consultation.")}
                 target="_blank"

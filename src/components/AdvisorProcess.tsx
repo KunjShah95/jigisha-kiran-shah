@@ -22,22 +22,24 @@ const STEPS = [
 // Labelled as an example on the page. Not a client transcript.
 const CHAT = [
   { me: true, text: 'Hi Jigisha ben, I have two old LIC policies. Are they enough for my family?' },
-  { me: false, text: 'Tell me the plan names and roughly when they started. No policy numbers or bank details needed.' },
-  { me: true, text: 'Jeevan Anand from 2012 and one endowment. ₹10 lakh in total. I have a home loan too.' },
+  { me: false, text: 'Tell me roughly when they started and the total cover. No policy numbers or bank details needed.' },
+  { me: true, text: 'One from 2012 and one from 2016. ₹10 lakh in total. I have a home loan too.' },
   { me: false, text: 'Then let us add up the loan and your monthly expenses first. I will show you the gap, and you decide what to do.' },
 ]
 
 export default function AdvisorProcess() {
   return (
     <section aria-labelledby="advisor-process-heading" className="overflow-hidden bg-sage/60 py-16 lg:py-28">
-      <div className="container grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-20">
-        <div>
-          <h2 id="advisor-process-heading" className="font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-ink lg:text-6xl">
+      <div className="container mb-10 lg:mb-14">
+          <h2 id="advisor-process-heading" className="text-center font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-ink lg:text-6xl">
             Know what to expect before you begin.
           </h2>
-          <p className="mt-4 max-w-xl text-base text-ink/70">
+          <p className="mx-auto mt-4 max-w-xl text-center text-base text-ink/70">
             You deal with Jigisha herself, not a call centre. Clear answers now, and help for as long as your policy runs.
           </p>
+      </div>
+      <div className="container grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-20">
+        <div>
           <ol className="mt-8 border-t border-ink/15">
             {STEPS.map(({ title, description }, index) => (
               <li key={title} className="grid grid-cols-[2.5rem_1fr] border-b border-ink/15 py-5">

@@ -45,13 +45,13 @@ export default function BlogIndexPage() {
   return (
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <div className="container relative z-10">
-        <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
+        <h1 className="mx-auto text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
           LIC Stories &amp; Guides for Ahmedabad Families
         </h1>
-        <p className="text-base lg:text-lg text-gray-600 mb-10 leading-relaxed font-light max-w-3xl">
+        <p className="text-base lg:text-lg text-gray-600 mb-10 leading-relaxed font-light max-w-3xl mx-auto text-center">
           Twenty-two years of advising Ahmedabad families teaches you more than any brochure.
-          These are true-to-life stories — names changed — and the practical rules behind them:
-          term cover, pensions, children&rsquo;s education, and getting claims paid.
+          Read client stories with names changed, and detailed articles on claims, nominees,
+          home loans and the papers behind a policy.
         </p>
         <p className="text-sm text-gray-600 mb-10 font-light max-w-3xl">
           Comparing plans instead? See the{' '}
@@ -91,7 +91,7 @@ export default function BlogIndexPage() {
                   {post.metaDescription}
                 </p>
                 <span className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-gold-dark">
-                  Read the story <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
+                  {post.kind === 'story' ? 'Read the story' : 'Read the article'} <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>
             </Link>

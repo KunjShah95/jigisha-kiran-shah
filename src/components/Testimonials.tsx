@@ -27,8 +27,8 @@ const Testimonials = () => {
   return (
     <section aria-labelledby="testimonials-heading" className="on-forest bg-forest py-16 text-white lg:py-28">
       <div className="container">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <h2 id="testimonials-heading" className="font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-white lg:text-6xl">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <h2 id="testimonials-heading" className="text-center font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-white lg:text-6xl">
             Relationships built on trust.
           </h2>
           <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1">

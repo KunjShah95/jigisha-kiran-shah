@@ -68,15 +68,17 @@ export default function VerifyAdvisor() {
   return (
     <section aria-labelledby="verify-heading" className="border-t border-border bg-white py-16 lg:py-28">
       <div className="container">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 id="verify-heading" className="font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-ink lg:text-6xl">
+        <div className="mb-10 lg:mb-14">
+          <h2 id="verify-heading" className="text-center font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-ink lg:text-6xl">
             Don’t take my word for it. <span className="text-emerald">Verify.</span>
           </h2>
-          <p className="mt-4 max-w-xl text-base text-ink/70">
+          <p className="mx-auto mt-4 max-w-xl text-center text-base text-ink/70">
             Two minutes of checking is worth more than any badge on a website. These four checks
             work for any LIC agent, including me.
           </p>
+        </div>
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
           <ul className="mt-8 border-t border-ink/15">
             {CHECKS.map(({ icon: Icon, title, text, href, cta }) => (
               <li key={title} className="border-b border-ink/15">

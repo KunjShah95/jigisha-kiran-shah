@@ -77,10 +77,10 @@ export default function AreasIndexPage() {
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <div aria-hidden="true" className="dot-grid" />
       <div className="container relative z-10">
-        <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
+        <h1 className="mx-auto text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
           LIC Advisor Areas Served Across Ahmedabad
         </h1>
-        <p className="text-base lg:text-lg text-gray-600 mb-8 leading-relaxed font-light max-w-3xl">
+        <p className="text-base lg:text-lg text-gray-600 mb-8 leading-relaxed font-light max-w-3xl mx-auto text-center">
           <strong className="text-midnight font-semibold">Jigisha Kiran Shah serves {AHMEDABAD_AREA_COUNT} Ahmedabad areas plus Gandhinagar as a senior LIC advisor based in Shela.</strong>{' '}
           From her office at Orchid Legacy, Applewoods Township, she has supported 2,700+ families since 2004 by
           phone, WhatsApp, and in-person meetings. Choose your area below for local directions, landmarks, and plan

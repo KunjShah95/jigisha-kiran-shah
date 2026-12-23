@@ -487,8 +487,12 @@
   }
 
   .container {
-    @apply mx-auto w-full px-4 sm:px-6 lg:px-8;
-    max-width: 1280px;
+    @apply mx-auto w-full px-4 sm:px-6 lg:px-12;
+    max-width: 1520px;
+  }
+  /* Reading pages: wide and centred, but short enough lines to read */
+  .container.max-w-3xl, .container.max-w-4xl {
+    max-width: 1120px;
   }
 
   /* Unified section rhythm: py-16 mobile / py-24 desktop */
