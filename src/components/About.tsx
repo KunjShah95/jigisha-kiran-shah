@@ -109,7 +109,7 @@ const About = () => {
       )}
 
       {/* ── Main Section ──────────────────────────────────────────────────────── */}
-      <section className="pt-28 lg:pt-32 pb-16 lg:pb-24 bg-[#faf6f0] relative overflow-hidden">
+      <section className="pt-28 lg:pt-32 pb-16 lg:pb-24 bg-paper relative overflow-hidden">
         {/* Background accents */}
 
         <div className="container relative z-10 w-full">
@@ -240,9 +240,9 @@ const About = () => {
 
             {/* ── RIGHT: Bio content ───────────────────────────────────────────── */}
             <div className="reveal-right">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-semibold text-midnight mb-4 leading-[1.1]">
+              <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] text-ink mb-4 leading-[1.08]">
                 LIC Advisor in Ahmedabad,<br />
-                Dedicated to Your Family's <span className="text-gold italic">Security</span>
+                Dedicated to Your Family's <span className="text-emerald">Security</span>
               </h1>
 
               <div className="flex items-center gap-4 mb-8">

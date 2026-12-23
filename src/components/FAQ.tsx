@@ -17,19 +17,18 @@ export default function FAQ({ compact = false, searchable = false }: { compact?:
   }, [items, query]);
 
   return (
-    <section aria-labelledby="faq-heading" className="py-14 lg:py-24 bg-paper border-t border-border">
-      <div className="container max-w-3xl">
-        <div className="mb-6 lg:mb-9">
-          <h2 id="faq-heading" className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl leading-[1.05]">
+    <section aria-labelledby="faq-heading" className="py-16 lg:py-28 bg-paper border-t border-border">
+      <div className="container grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 id="faq-heading" className="font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-ink lg:text-6xl">
             Frequently asked <span className="text-emerald">questions.</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-ink/60">
             Simple answers about LIC plans, retirement, claims and how to get in touch.
           </p>
-        </div>
 
         {searchable && (
-          <div className="mb-5">
+          <div className="mt-6">
             <label htmlFor="faq-search" className="sr-only">Search frequently asked questions</label>
             <div className="relative">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/40" aria-hidden="true" />
@@ -49,8 +48,9 @@ export default function FAQ({ compact = false, searchable = false }: { compact?:
             )}
           </div>
         )}
+        </div>
 
-        <div className="border-t border-border">
+        <div className="border-t border-ink/15">
           {filtered.length === 0 ? (
             <div className="py-10">
               <p className="text-ink/60 mb-4">No matching questions. Try a different word, or ask Jigisha directly.</p>
@@ -67,14 +67,14 @@ export default function FAQ({ compact = false, searchable = false }: { compact?:
             filtered.map((f, i) => {
               const isOpen = open === i;
               return (
-                <div key={i} className="border-b border-border">
+                <div key={i} className="border-b border-ink/15">
                   <button
                     onClick={() => setOpen(isOpen ? null : i)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${i}`}
                     className="w-full flex items-center justify-between gap-4 text-left py-4 lg:py-5 min-h-11 group"
                   >
-                    <h3 className={`font-bold text-[15px] lg:text-base wrap-anywhere transition-colors ${isOpen ? 'text-emerald-deep' : 'text-ink group-hover:text-emerald-deep'}`}>{f.q}</h3>
+                    <h3 className={`font-bold text-base lg:text-lg wrap-anywhere transition-colors ${isOpen ? 'text-emerald-deep' : 'text-ink group-hover:text-emerald-deep'}`}>{f.q}</h3>
                     <span
                       aria-hidden="true"
                       className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-ui ${
@@ -85,7 +85,7 @@ export default function FAQ({ compact = false, searchable = false }: { compact?:
                     </span>
                   </button>
                   <div id={`faq-panel-${i}`} hidden={!isOpen} className="pb-5 pr-12">
-                    <p className="prose-justify text-sm lg:text-base text-ink/65 leading-relaxed">{f.a}</p>
+                    <p className="prose-justify text-sm lg:text-base text-ink/75 leading-relaxed">{f.a}</p>
                   </div>
                 </div>
               );

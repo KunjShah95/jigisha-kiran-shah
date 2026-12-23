@@ -163,7 +163,7 @@ export default function ServicePage() {
               {meta.tagline ?? service?.tagline ?? 'Policy servicing'}
             </span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
+          <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
             {meta.h1}
           </h1>
           <p className="text-sm text-gray-500 mb-4">

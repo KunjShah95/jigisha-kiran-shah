@@ -142,7 +142,7 @@ export default function GalleryPage() {
       <div className="container relative z-10">
         <div className="max-w-3xl mb-10">
           <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-gold-dark mb-3">Gallery</p>
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Stories in pictures</h1>
+          <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">Stories in pictures</h1>
           <p className="text-base lg:text-lg text-gray-600 leading-relaxed font-light">Moments from 22+ years of advising Ahmedabad families — each image carries a short story. Upload your own moment below; previews stay in this browser until you save them elsewhere.</p>
         </div>
 

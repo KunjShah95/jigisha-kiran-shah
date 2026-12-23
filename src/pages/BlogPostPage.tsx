@@ -62,7 +62,7 @@ export default function BlogPostPage() {
     return (
       <main className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream">
         <div className="container relative z-10 max-w-xl mx-auto text-center">
-          <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Story not found</h1>
+          <h1 className="text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">Story not found</h1>
           <p className="text-base text-gray-600 font-light mb-8">That story does not exist or was moved.</p>
           <Link to="/blog" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">All stories &amp; guides</Link>
         </div>
@@ -101,7 +101,7 @@ export default function BlogPostPage() {
         </nav>
 
         <header className="mb-10">
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-5 leading-tight">
+          <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
             {post.title}
           </h1>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-500">

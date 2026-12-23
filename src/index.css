@@ -74,6 +74,12 @@
   --color-emerald-deep: #0a5238;
   --color-emerald-bright: #4cb88a;
   --color-sage: #dce8de;
+  /* Deep evergreen stage for the hero, client voices and closing band. */
+  --color-forest: #0a2e22;
+  --color-forest-light: #123d2e;
+  /* Marigold = light. On the cover skyline it means "this year is paid for";
+     elsewhere it only marks emphasis on forest surfaces. Never on paper. */
+  --color-marigold: #f5b041;
 
   --color-midnight: #0d1512;
   --color-midnight-light: #182420;
@@ -215,6 +221,9 @@
   html[lang^="gu"] footer li, html[lang^="hi"] footer li {
     text-align: left;
     hyphens: none;
+  }
+  main h1, main h2 {
+    text-wrap: balance;
   }
   main {
     /* offset for fixed header */
@@ -542,34 +551,6 @@
     mask-image: radial-gradient(ellipse 65% 60% at 50% 40%, black 40%, transparent 85%);
   }
 
-  /* ── Infinite moving cards ─────────────────────────────────────
-      The track holds two identical groups. Translating by exactly -50%
-      lands the second group where the first started, so the loop has no
-      seam. Duration comes from --marquee-duration per instance. */
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee-slide var(--marquee-duration, 48s) linear infinite;
-  }
-
-  .marquee-track[data-direction='reverse'] {
-    animation-direction: reverse;
-  }
-
-  .marquee-pause:hover .marquee-track,
-  .marquee-pause:focus-within .marquee-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes marquee-slide {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
   /* ── Hover border gradient ─────────────────────────────────────
       A conic ring masked to a 1px outline, revealed on card hover.
       --glow-angle is registered below so the sweep animates smoothly. */
@@ -626,15 +607,94 @@
   .beam-light {
     animation: none !important;
   }
-  .marquee-track {
-    animation: none !important;
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
   .glow-ring {
     animation: none !important;
   }
+}
+
+/* White on WhatsApp green is 1.98:1. Ink on it clears 4.5:1, so every
+   WhatsApp button takes ink text, whatever utility the call site used. */
+.bg-whatsapp {
+  color: var(--color-ink);
+}
+
+/* ── Cover skyline (home hero) ─────────────────────────────────────
+   One bar per year of household bills. The lit layer scales up from the
+   ground; the per-bar delay makes light run along the street. */
+.sky-bar {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 3px 3px 0 0;
+  background: rgb(255 255 255 / 0.09);
+  overflow: hidden;
+}
+.sky-lit {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #d98a1f, var(--color-marigold) 55%, #ffd58a);
+  transform: scaleY(var(--fill, 0));
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: sky-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(350ms + var(--i, 0) * 45ms);
+}
+@keyframes sky-rise {
+  from { transform: scaleY(0); }
+}
+
+.sky-range {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.sky-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--color-marigold) var(--pct, 0%), rgb(255 255 255 / 0.2) var(--pct, 0%));
+}
+.sky-range::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--color-marigold) var(--pct, 0%), rgb(255 255 255 / 0.2) var(--pct, 0%));
+}
+.sky-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 6px solid var(--color-marigold);
+}
+.sky-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 6px solid var(--color-marigold);
+}
+.on-forest :focus-visible {
+  outline-color: var(--color-marigold);
+}
+
+/* Example chat: bubbles arrive in order once the block scrolls in. */
+.js-reveal .chat-line {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.js-reveal .active .chat-line {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i) * 450ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-lit { animation: none; }
+  .js-reveal .chat-line { opacity: 1; transform: none; }
+  .js-reveal .active .chat-line { transition-delay: 0ms; }
 }
 
 /* Family policy card (/policy-card): print only the card. */

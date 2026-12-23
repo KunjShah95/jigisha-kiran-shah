@@ -78,8 +78,8 @@ export default function GuidesIndexPage() {
   return (
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <div className="container relative z-10">
-        <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
-          Compare LIC Plans <span className="text-gold italic">Side by Side</span>
+        <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
+          Compare LIC Plans <span className="text-emerald">Side by Side</span>
         </h1>
         <p className="text-base lg:text-lg text-gray-600 mb-8 leading-relaxed font-light max-w-3xl">
           No brochure language. Honest plan-vs-plan comparisons and guides written for

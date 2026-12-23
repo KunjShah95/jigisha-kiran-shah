@@ -244,7 +244,7 @@ export default function PolicyCardPage() {
 
         <header className="mb-8 max-w-3xl print:hidden">
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-dark mb-3">Free tool · nothing is stored</p>
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Your family’s LIC policies, on one page</h1>
+          <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">Your family’s LIC policies, on one page</h1>
           <p className="text-base lg:text-lg text-gray-600 leading-relaxed font-light">
             A claim becomes hard not when the policy fails, but when the family doesn’t know it exists. List each policy below,
             then print the card or share it with one family member. It also flags missing nominees and maturities that are due.

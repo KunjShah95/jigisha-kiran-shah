@@ -19,50 +19,71 @@ const STEPS = [
   },
 ]
 
+// Labelled as an example on the page. Not a client transcript.
+const CHAT = [
+  { me: true, text: 'Hi Jigisha ben, I have two old LIC policies. Are they enough for my family?' },
+  { me: false, text: 'Tell me the plan names and roughly when they started. No policy numbers or bank details needed.' },
+  { me: true, text: 'Jeevan Anand from 2012 and one endowment. ₹10 lakh in total. I have a home loan too.' },
+  { me: false, text: 'Then let us add up the loan and your monthly expenses first. I will show you the gap, and you decide what to do.' },
+]
+
 export default function AdvisorProcess() {
   return (
-    <section aria-labelledby="advisor-process-heading" className="bg-paper py-14 lg:py-24 border-t border-border">
-      <div className="container">
-        <div className="max-w-2xl mb-8 lg:mb-12">
-          <h2 id="advisor-process-heading" className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] leading-[1.05]">
-            Know what to expect <span className="text-emerald">before you begin.</span>
+    <section aria-labelledby="advisor-process-heading" className="overflow-hidden bg-sage/60 py-16 lg:py-28">
+      <div className="container grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-20">
+        <div>
+          <h2 id="advisor-process-heading" className="font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-ink lg:text-6xl">
+            Know what to expect before you begin.
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-ink/60 max-w-xl">
+          <p className="mt-4 max-w-xl text-base text-ink/70">
             You deal with Jigisha herself, not a call centre. Clear answers now, and help for as long as your policy runs.
           </p>
+          <ol className="mt-8 border-t border-ink/15">
+            {STEPS.map(({ title, description }, index) => (
+              <li key={title} className="grid grid-cols-[2.5rem_1fr] border-b border-ink/15 py-5">
+                <span className="font-display text-xl font-bold leading-7 text-emerald" aria-hidden="true">{index + 1}</span>
+                <div>
+                  <h3 className="font-display text-xl font-bold tracking-tight text-ink">{title}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink/70">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <a
+            href={whatsappUrl('Hi Jigisha ben, I found you on your website. I have a question about LIC insurance.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="process-whatsapp"
+            className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-whatsapp px-6 text-sm font-bold transition-ui hover:bg-whatsapp-dark active:scale-[0.98]"
+          >
+            <MessageCircle className="h-4 w-4 fill-current" aria-hidden="true" />
+            Message Jigisha on WhatsApp
+          </a>
         </div>
 
-        <div className="relative">
-          {/* Connector through the step numbers; the light segment travels
-              it endlessly (desktop only — the mobile stack has no line). */}
-          <svg aria-hidden="true" viewBox="0 0 1200 24" preserveAspectRatio="none" className="absolute left-0 top-4 hidden h-6 w-full sm:block">
-            <path d="M0 12 H1200" fill="none" stroke="var(--color-border)" strokeWidth="1" />
-            <path d="M0 12 H1150" fill="none" stroke="var(--color-emerald)" strokeWidth="1.5" strokeLinecap="round" pathLength={1} className="beam-light" />
-            <circle cx="1192" cy="12" r="4" fill="var(--color-emerald)" />
-          </svg>
-        <ol className="relative grid gap-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
-          {STEPS.map(({ title, description }, index) => (
-            <li key={title} className="reveal sm:px-8 sm:first:pl-0 sm:last:pr-0" style={{ transitionDelay: `${index * 90}ms` }}>
-              <span className="relative inline-block bg-paper pr-2 font-display text-4xl font-extrabold tracking-tight text-emerald/25 sm:text-5xl" aria-hidden="true">
-                0{index + 1}
-              </span>
-              <h3 className="mt-3 font-display text-lg font-bold tracking-tight text-ink sm:text-xl">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/60">{description}</p>
-            </li>
-          ))}
-        </ol>
-        </div>
-
-        <a
-          href={whatsappUrl('Hi Jigisha ben, I found you on your website. I have a question about LIC insurance.')}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-cta="process-whatsapp"
-          className="mt-10 inline-flex min-h-11 items-center gap-2 rounded-full bg-whatsapp px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-whatsapp-dark active:scale-[0.98]"
-        >
-          <MessageCircle className="h-4 w-4 fill-current" aria-hidden="true" />
-          Message Jigisha on WhatsApp
-        </a>
+        <figure className="reveal mx-auto w-full max-w-md">
+          <div className="overflow-hidden rounded-3xl bg-white shadow-xl">
+            <div className="flex items-center gap-3 bg-forest px-5 py-4 text-white">
+              <img src="/jigisha-face.webp" alt="" width={144} height={144} loading="lazy" className="h-10 w-10 rounded-full object-cover" />
+              <span className="font-bold leading-tight">Jigisha Kiran Shah</span>
+            </div>
+            <div className="space-y-3 bg-paper px-4 py-6 sm:px-5">
+              {CHAT.map(({ me, text }, i) => (
+                <p
+                  key={text}
+                  className={`chat-line w-fit max-w-[85%] px-4 py-2.5 text-left text-[15px] leading-snug text-ink ${
+                    me ? 'ml-auto rounded-2xl rounded-br-sm bg-[#d5f5cf]' : 'rounded-2xl rounded-bl-sm bg-white'
+                  }`}
+                  style={{ '--i': i } as React.CSSProperties}
+                >
+                  <span className="sr-only">{me ? 'You: ' : 'Jigisha: '}</span>
+                  {text}
+                </p>
+              ))}
+            </div>
+          </div>
+          <figcaption className="mt-3 text-center text-xs text-ink/65">Example chat, to show how a first conversation goes.</figcaption>
+        </figure>
       </div>
     </section>
   )

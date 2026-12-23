@@ -58,13 +58,11 @@ const services = [
 const Services = () => {
   const onMove = useSpotlight()
   return (
-    <section className="pt-28 lg:pt-32 pb-16 lg:pb-24 bg-[#f6efe6] relative overflow-hidden">
-      {/* Background decoration */}
-      
+    <section className="pt-28 lg:pt-32 pb-16 lg:pb-24 bg-paper relative overflow-hidden">
       <div className="container relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-12 reveal">
-          <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4 lg:mb-6">
-            LIC Insurance <span className="text-gold italic">Plans in Ahmedabad</span>
+          <div className="max-w-3xl mb-8 lg:mb-12 reveal">
+          <h1 className="text-4xl lg:text-6xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4 lg:mb-6">
+            LIC Insurance <span className="text-emerald">Plans in Ahmedabad</span>
           </h1>
           <p className="text-base lg:text-lg text-gray-600 leading-relaxed font-light">
             <strong className="text-midnight font-semibold">Jigisha Kiran Shah offers {SERVICE_PAGES.length} LIC plans and services to families in Ahmedabad</strong>,
@@ -116,8 +114,6 @@ const Services = () => {
                   Learn more <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
                 </Link>
                 
-                {/* Decorative circle */}
-                <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-gold/5 rounded-full blur-xl group-hover:bg-gold/10 transition-colors" />
               </div>
             </div>
           ))}

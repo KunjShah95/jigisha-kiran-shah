@@ -2,7 +2,7 @@
  * Canonical motion presets — the one place easing/spring values live.
  *
  * The site's live motion is CSS (`.reveal`, `.transition-ui`, `.hero-word`,
- * marquee in index.css) plus the WAAPI page transition in PageTransition.tsx;
+ * the cover skyline in index.css) plus the WAAPI page transition in PageTransition.tsx;
  * no animation library is installed. These presets mirror those values so
  * any future motion-library work uses the same system instead of inventing
  * easing per component. Values follow

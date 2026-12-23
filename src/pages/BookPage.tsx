@@ -197,8 +197,8 @@ export default function BookPage() {
       <div className="container relative z-10 w-full">
         <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-2 reveal-left">
-            <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
-              Book a <span className="text-gold italic">Free Consultation</span>
+            <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
+              Book a <span className="text-emerald">Free Consultation</span>
             </h1>
             <p className="text-base lg:text-lg text-gray-600 font-light leading-relaxed mb-8">
               A conversation with Jigisha Kiran Shah — LIC advisor in Ahmedabad for 22+ years — about your family’s

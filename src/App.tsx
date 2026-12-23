@@ -41,7 +41,7 @@ function NotFound() {
     <main className="pt-28 lg:pt-32 pb-16 lg:pb-24 bg-cream">
       <div className="container relative z-10 max-w-2xl mx-auto text-center">
         <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-gold-dark mb-4">Error 404</p>
-        <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Page not found</h1>
+        <h1 className="text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">Page not found</h1>
         <p className="text-base text-gray-600 font-light mb-8">The page you are looking for does not exist or may have moved. Try one of these instead — or just call or message Jigisha and ask.</p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center mb-10">
           <Link to="/" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">Go back to homepage</Link>

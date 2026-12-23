@@ -355,7 +355,7 @@ export default function ProtectionCheckPage() {
           </button>
         </div>
 
-        <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">{t.title}</h1>
+        <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">{t.title}</h1>
         {step === 0 ? (
           <>
             <p className="text-base lg:text-lg text-gray-600 font-light leading-relaxed mb-3">{t.intro}</p>

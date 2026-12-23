@@ -108,7 +108,7 @@ export default function PressPage() {
             {' · '}
             <span aria-current="page">Press &amp; Media Kit</span>
           </nav>
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-3">Press &amp; media kit</h1>
+          <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-3">Press &amp; media kit</h1>
           <p className="text-base text-gray-600">
             Everything a journalist, society editor or directory owner needs to mention Jigisha Kiran Shah
             accurately — facts, contact details, verified profiles and topics she can speak or write on.

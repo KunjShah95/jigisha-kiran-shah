@@ -111,8 +111,8 @@ const Contact = () => {
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
 
           <div className="reveal-left">
-            <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4 lg:mb-6">
-              Contact Your <span className="text-gold italic">LIC Advisor</span> in Ahmedabad
+            <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4 lg:mb-6">
+              Contact Your <span className="text-emerald">LIC Advisor</span> in Ahmedabad
             </h1>
             <p className="text-base lg:text-lg text-gray-600 mb-8 lg:mb-10 leading-relaxed font-light">
               The easiest way to reach Jigisha is a WhatsApp message. Ask your question in your own words, in English, Hindi or Gujarati, and she replies herself. Open Monday to Saturday, 9 AM to 6 PM.

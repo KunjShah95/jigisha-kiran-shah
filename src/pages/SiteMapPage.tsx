@@ -146,7 +146,7 @@ export default function SiteMapPage() {
           <span aria-current="page">Browse all pages</span>
         </nav>
 
-        <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4 max-w-3xl">
+        <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4 max-w-3xl">
           Browse every page on this website
         </h1>
         <p className="text-base lg:text-lg text-gray-600 mb-6 leading-relaxed font-light max-w-3xl">
