@@ -178,9 +178,9 @@ export default function GalleryPage() {
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
                 <span>I confirm I have the subject's consent to publish this image and story (required).</span>
               </label>
-              <button type="button" onClick={handleAdd} disabled={!preview || !consent} className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11 disabled:opacity-40 disabled:cursor-not-allowed">Add to gallery</button>
+              <button type="button" onClick={handleAdd} disabled={!preview || !consent} className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-full hover:bg-gold active:scale-[0.98] transition-ui min-h-11 disabled:opacity-40 disabled:cursor-not-allowed">Add to gallery</button>
               {cloudName() && uploadPreset() && (
-                <button type="button" onClick={openCloudinaryWidget} className="inline-flex items-center justify-center px-6 py-3 bg-gold text-midnight text-sm font-bold rounded-xl hover:bg-gold-dark active:scale-[0.98] transition-ui min-h-11">
+                <button type="button" onClick={openCloudinaryWidget} className="inline-flex items-center justify-center px-6 py-3 bg-gold text-midnight text-sm font-bold rounded-full hover:bg-gold-dark active:scale-[0.98] transition-ui min-h-11">
                   Upload to Cloudinary
                 </button>
               )}

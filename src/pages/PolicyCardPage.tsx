@@ -275,7 +275,7 @@ export default function PolicyCardPage() {
               />
             ))}
 
-            <button type="button" onClick={addRow} className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-5 py-3 text-sm font-bold text-midnight hover:border-gold/60 min-h-11">
+            <button type="button" onClick={addRow} className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-3 text-sm font-bold text-midnight hover:border-gold/60 min-h-11">
               <Plus className="w-4 h-4" aria-hidden="true" /> Add another policy
             </button>
             <p className="text-xs text-gray-500 leading-relaxed">
@@ -361,7 +361,7 @@ export default function PolicyCardPage() {
                     trackEvent('policy_card_printed', { policies: String(filled.length), flags: String(flags.length) });
                     window.print();
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-midnight px-4 py-3 text-sm font-bold text-white hover:bg-midnight-light min-h-11"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-midnight px-4 py-3 text-sm font-bold text-white hover:bg-midnight-light min-h-11"
                 >
                   <Printer className="w-4 h-4" aria-hidden="true" /> Print / PDF
                 </button>
@@ -371,7 +371,7 @@ export default function PolicyCardPage() {
                   rel="noopener noreferrer"
                   data-cta="policy-card-share"
                   onClick={() => trackEvent('policy_card_shared', { policies: String(filled.length) })}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 py-3 text-sm font-bold text-midnight hover:border-gold/60 min-h-11"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-white px-4 py-3 text-sm font-bold text-midnight hover:border-gold/60 min-h-11"
                 >
                   <Share2 className="w-4 h-4" aria-hidden="true" /> Share with family
                 </a>
@@ -381,7 +381,7 @@ export default function PolicyCardPage() {
                   rel="noopener noreferrer"
                   data-cta="policy-card-review"
                   onClick={() => trackEvent('policy_card_review_request', { flags: String(flags.length) })}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 py-3 text-sm font-bold text-white hover:bg-whatsapp-dark min-h-11"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-3 text-sm font-bold text-white hover:bg-whatsapp-dark min-h-11"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" /> Ask for a review
                 </a>
@@ -397,7 +397,7 @@ export default function PolicyCardPage() {
         </div>
 
         <section className="mt-14 max-w-3xl print:hidden" aria-labelledby="pc-faq">
-          <h2 id="pc-faq" className="text-2xl font-display font-bold text-midnight mb-5">Common questions</h2>
+          <h2 id="pc-faq" className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-5">Common questions</h2>
           <div className="space-y-4">
             {FAQS.map((f) => (
               <div key={f.q} className="bg-white rounded-2xl border border-border p-5">

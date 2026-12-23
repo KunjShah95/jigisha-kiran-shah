@@ -228,7 +228,7 @@ export default function BookPage() {
 
           <div className="lg:col-span-3 reveal-right">
             <div className="bg-white rounded-3xl shadow-2xl shadow-gray-200/50 border border-border p-4 sm:p-6 lg:p-8">
-              <h2 className="text-2xl font-display font-bold text-midnight mb-2">Book on WhatsApp</h2>
+              <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-2">Book on WhatsApp</h2>
               <p className="text-sm text-gray-500 mb-3">Your name and a preferred time. Takes 20 seconds.</p>
               <TrustStrip className="mb-6" />
               <WhatsAppBookingForm objective={objective} from={from} />

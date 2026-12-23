@@ -159,7 +159,7 @@ export default function SiteMapPage() {
           <Link
             to="/book"
             data-cta="sitemap-book"
-            className="inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-6 rounded-xl text-sm hover:bg-gold transition-colors min-h-11"
+            className="inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-6 rounded-full text-sm hover:bg-gold transition-colors min-h-11"
           >
             Book a free consultation <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
@@ -168,14 +168,14 @@ export default function SiteMapPage() {
             target="_blank"
             rel="noopener noreferrer"
             data-cta="sitemap-whatsapp"
-            className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-xl text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
+            className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-full text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
           >
             <MessageCircle className="w-5 h-5 fill-current" aria-hidden="true" /> WhatsApp {WHATSAPP_DISPLAY}
           </a>
           <a
             href="tel:+919824025435"
             data-cta="sitemap-call"
-            className="inline-flex items-center gap-2 bg-white border border-border text-midnight font-bold py-3 px-6 rounded-xl text-sm hover:border-gold/40 transition-colors min-h-11"
+            className="inline-flex items-center gap-2 bg-white border border-border text-midnight font-bold py-3 px-6 rounded-full text-sm hover:border-gold/40 transition-colors min-h-11"
           >
             <Phone className="w-5 h-5" aria-hidden="true" /> Call {WHATSAPP_DISPLAY}
           </a>
@@ -227,7 +227,7 @@ export default function SiteMapPage() {
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-5 rounded-xl text-sm hover:bg-gold transition-colors min-h-11"
+                className="inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-5 rounded-full text-sm hover:bg-gold transition-colors min-h-11"
               >
                 Show all pages
               </button>
@@ -236,7 +236,7 @@ export default function SiteMapPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta="sitemap-empty-whatsapp"
-                className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-5 rounded-xl text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
+                className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-5 rounded-full text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
               >
                 <MessageCircle className="w-5 h-5 fill-current" aria-hidden="true" /> Ask on WhatsApp
               </a>
@@ -245,7 +245,7 @@ export default function SiteMapPage() {
         ) : (
           visibleGroups.map((group) => (
             <div key={group.heading} className="mb-10">
-              <h2 className="text-2xl font-display font-bold text-midnight mb-2">
+              <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-2">
                 {group.heading}{' '}
                 <span className="text-sm font-sans font-medium text-gray-500">({group.links.length})</span>
               </h2>

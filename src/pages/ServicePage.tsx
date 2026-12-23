@@ -185,7 +185,7 @@ export default function ServicePage() {
             <a
               href="tel:+919824025435"
               data-cta="service-call"
-              className="inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-6 rounded-xl text-sm hover:bg-midnight-light transition-colors min-h-11"
+              className="inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-6 rounded-full text-sm hover:bg-midnight-light transition-colors min-h-11"
             >
               <Phone className="w-5 h-5" aria-hidden="true" /> Call {PHONE_DISPLAY}
             </a>
@@ -194,7 +194,7 @@ export default function ServicePage() {
               data-cta="service-whatsapp"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-xl text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
+              className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-full text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
             >
               <MessageCircle className="w-5 h-5" aria-hidden="true" /> WhatsApp
             </a>
@@ -202,7 +202,7 @@ export default function ServicePage() {
               href={REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white border border-border text-midnight font-bold py-3 px-6 rounded-xl text-sm hover:border-gold/40 transition-colors min-h-11"
+              className="inline-flex items-center gap-2 bg-white border border-border text-midnight font-bold py-3 px-6 rounded-full text-sm hover:border-gold/40 transition-colors min-h-11"
             >
               <Star className="w-5 h-5 text-gold-dark" aria-hidden="true" /> 5.0★ Google Reviews
             </a>
@@ -226,7 +226,7 @@ export default function ServicePage() {
       {service && (
         <section className="py-10 lg:py-14 bg-white">
           <div className="container max-w-4xl">
-            <h2 className="text-2xl font-display font-bold text-midnight mb-6">
+            <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-6">
               {service.id === 'policy-review-claims' ? 'What the review & claim help includes' : `${service.title} plans compared`}
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
@@ -277,7 +277,7 @@ export default function ServicePage() {
           <div className="container max-w-3xl space-y-10">
             {meta.sections.map((sec) => (
               <div key={sec.heading}>
-                <h2 className="text-2xl font-display font-bold text-midnight mb-3">{sec.heading}</h2>
+                <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-3">{sec.heading}</h2>
                 {sec.intro && (
                   <p className="prose-justify text-base text-gray-600 leading-relaxed mb-4">{sec.intro}</p>
                 )}
@@ -320,7 +320,7 @@ export default function ServicePage() {
 
       <section className="py-10 lg:py-14 bg-cream">
         <div className="container max-w-3xl">
-          <h2 className="text-2xl font-display font-bold text-midnight mb-6">
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-6">
             {meta.h1} — common questions
           </h2>
           <div className="space-y-4">
@@ -354,7 +354,7 @@ export default function ServicePage() {
                 to="/contact"
                 state={{ objective: CONTACT_OBJECTIVE[meta.slug] ?? '' }}
                 data-cta="service-book"
-                className="mt-4 inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-5 rounded-xl text-sm hover:bg-gold transition-colors min-h-11"
+                className="mt-4 inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-5 rounded-full text-sm hover:bg-gold transition-colors min-h-11"
               >
                 Book a free consultation <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>

@@ -88,7 +88,7 @@ export default function HindiPage() {
               में सलाह देती हैं। पहली बातचीत मुफ़्त है।
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="tel:+919824025435" data-cta="hi-call" className="inline-flex items-center gap-2 rounded-xl bg-midnight text-white px-5 py-3 font-semibold hover:bg-gold transition-colors min-h-11">
+              <a href="tel:+919824025435" data-cta="hi-call" className="inline-flex items-center gap-2 rounded-full bg-midnight text-white px-5 py-3 font-semibold hover:bg-gold transition-colors min-h-11">
                 <Phone size={17} aria-hidden="true" /> कॉल करें
               </a>
               <a
@@ -96,7 +96,7 @@ export default function HindiPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta="hi-whatsapp"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-5 py-3 font-semibold text-midnight hover:border-gold transition-colors min-h-11"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-3 font-semibold text-midnight hover:border-gold transition-colors min-h-11"
               >
                 WhatsApp पर पूछें <ArrowRight size={16} aria-hidden="true" />
               </a>
@@ -178,7 +178,7 @@ export default function HindiPage() {
           <p className="text-sm text-white/65 mb-6">
             पता: Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057। सोमवार से शनिवार, सुबह 9 से शाम 6 बजे।
           </p>
-          <Link to="/book" className="inline-flex items-center gap-2 rounded-xl bg-white text-midnight px-5 py-3 font-semibold hover:bg-gold hover:text-white transition-colors min-h-11">
+          <Link to="/book" className="inline-flex items-center gap-2 rounded-full bg-white text-midnight px-5 py-3 font-semibold hover:bg-gold hover:text-white transition-colors min-h-11">
             मुफ़्त सलाह का समय चुनें <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </section>

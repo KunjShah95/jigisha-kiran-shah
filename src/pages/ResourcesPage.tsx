@@ -216,7 +216,7 @@ export default function ResourcesPage() {
         </div>
 
         <div className="mt-12 lg:mt-16">
-          <h2 className="text-2xl font-display font-bold text-midnight mb-2">
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-2">
             LIC policy status check, renewal, claim status &amp; nominee change
           </h2>
           <p className="mb-6 max-w-3xl text-sm font-light leading-relaxed text-gray-600">
@@ -292,7 +292,7 @@ export default function ResourcesPage() {
         </div>
 
         <div className="mt-12 max-w-3xl">
-          <h2 className="text-2xl font-display font-bold text-midnight mb-2">
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-2">
             LIC policy details: what each status word means
           </h2>
           <p className="mb-5 text-sm font-light leading-relaxed text-gray-600">
@@ -322,7 +322,7 @@ export default function ResourcesPage() {
         </div>
 
         <div className="mt-12 max-w-3xl">
-          <h2 className="text-2xl font-display font-bold text-midnight mb-6">
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-6">
             Renewal, status and claims
           </h2>
           <div className="space-y-4">

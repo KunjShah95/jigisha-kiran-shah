@@ -164,7 +164,7 @@ const Contact = () => {
           <div className="reveal-right">
             <div className="bg-white rounded-3xl shadow-2xl shadow-gray-200/50 p-6 lg:p-8 border border-white/50 relative overflow-hidden backdrop-blur-sm">
  
-              <h2 className="text-2xl font-display font-bold text-midnight mb-2">Prefer to fill in a short form?</h2>
+              <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-2">Prefer to fill in a short form?</h2>
               <TrustStrip className="mb-3" />
               <p className="text-sm text-gray-500 mb-6">
                 Add your name and what you need. We open WhatsApp with your message ready to send — or email it

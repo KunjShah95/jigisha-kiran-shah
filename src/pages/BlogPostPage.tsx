@@ -64,7 +64,7 @@ export default function BlogPostPage() {
         <div className="container relative z-10 max-w-xl mx-auto text-center">
           <h1 className="text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">Story not found</h1>
           <p className="text-base text-gray-600 font-light mb-8">That story does not exist or was moved.</p>
-          <Link to="/blog" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">All stories &amp; guides</Link>
+          <Link to="/blog" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-full hover:bg-gold active:scale-[0.98] transition-ui min-h-11">All stories &amp; guides</Link>
         </div>
       </main>
     );
@@ -156,7 +156,7 @@ export default function BlogPostPage() {
         {post.sections.map((sec, i) => (
           <section key={i} className="mb-10">
             {sec.heading && (
-              <h2 className="text-2xl font-display font-bold text-midnight mb-4 mt-2">{sec.heading}</h2>
+              <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-4 mt-2">{sec.heading}</h2>
             )}
             {sec.paras.map((p, j) => (
               <p key={j} className="prose-justify text-[15px] lg:text-base text-gray-700 leading-relaxed font-light mb-5">
@@ -223,7 +223,7 @@ export default function BlogPostPage() {
 
         {post.faqs && post.faqs.length > 0 && (
           <section className="mb-10">
-            <h2 className="text-2xl font-display font-bold text-midnight mb-4 mt-2">Questions about this story</h2>
+            <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-4 mt-2">Questions about this story</h2>
             <div className="space-y-4">
               {post.faqs.map((f) => (
                 <div key={f.q} className="bg-white border border-border rounded-2xl p-6">

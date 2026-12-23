@@ -106,13 +106,13 @@ export default function CallbackCard({
             data-cta="callback-whatsapp-fallback"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-xl text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
+            className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-full text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" /> Send on WhatsApp
           </a>
           <a
             href={emailUrl('Call-back request from your website', emailBody)}
-            className="inline-flex items-center gap-2 border border-border bg-white text-midnight font-bold py-3 px-6 rounded-xl text-sm hover:border-gold transition-colors min-h-11"
+            className="inline-flex items-center gap-2 border border-border bg-white text-midnight font-bold py-3 px-6 rounded-full text-sm hover:border-gold transition-colors min-h-11"
           >
             <Mail className="w-5 h-5" aria-hidden="true" /> Email instead
           </a>
@@ -187,7 +187,7 @@ export default function CallbackCard({
         <button
           type="submit"
           disabled={state === 'sending'}
-          className="inline-flex items-center justify-center gap-2 bg-gold text-midnight font-bold py-3 px-6 rounded-xl text-sm hover:bg-gold-light transition-colors min-h-11 disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 bg-gold text-midnight font-bold py-3 px-6 rounded-full text-sm hover:bg-gold-light transition-colors min-h-11 disabled:opacity-60"
         >
           {state === 'sending' ? (
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />

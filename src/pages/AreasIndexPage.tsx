@@ -126,7 +126,7 @@ export default function AreasIndexPage() {
 
         <div aria-hidden="true" className="scales-strip mt-12 h-3.5 lg:mt-16" />
         <div className="mt-6 max-w-3xl">
-          <h2 className="text-2xl font-display font-bold text-midnight mb-6">
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-6">
             Areas served — common questions
           </h2>
           <div className="space-y-4">

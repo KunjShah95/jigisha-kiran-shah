@@ -320,7 +320,7 @@ export default function ProtectionCheckPage() {
           state={{ objective: OBJECTIVE[goal], from: 'check' }}
           data-cta={`check-book-${place}`}
           onClick={() => trackEvent('protection_check_handoff', { goal, via: 'book', place })}
-          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold text-midnight font-bold text-sm hover:bg-gold-light active:scale-[0.98] transition-ui min-h-11"
+          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold text-midnight font-bold text-sm hover:bg-gold-light active:scale-[0.98] transition-ui min-h-11"
         >
           <Calendar className="w-4 h-4" aria-hidden="true" /> {t.ctaBook}
         </Link>
@@ -330,7 +330,7 @@ export default function ProtectionCheckPage() {
           rel="noopener noreferrer"
           data-cta={`check-whatsapp-${place}`}
           onClick={() => trackEvent('protection_check_handoff', { goal, via: 'whatsapp', place })}
-          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-whatsapp text-white font-bold text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-ui min-h-11"
+          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-whatsapp text-white font-bold text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-ui min-h-11"
         >
           <MessageCircle className="w-4 h-4 fill-current" aria-hidden="true" /> {t.ctaWhatsApp}
         </a>
@@ -477,10 +477,10 @@ export default function ProtectionCheckPage() {
 
         {step >= 1 && step <= 3 ? (
           <div className="flex items-center justify-between gap-3 mt-6">
-            <button type="button" onClick={() => go(step - 1)} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border bg-white text-midnight font-semibold text-sm hover:border-gold/60 min-h-11">
+            <button type="button" onClick={() => go(step - 1)} className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-border bg-white text-midnight font-semibold text-sm hover:border-gold/60 min-h-11">
               <ArrowLeft className="w-4 h-4" aria-hidden="true" /> {t.back}
             </button>
-            <button type="button" onClick={() => go(step + 1)} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-midnight text-white font-bold text-sm hover:bg-gold active:scale-[0.98] transition-ui min-h-11">
+            <button type="button" onClick={() => go(step + 1)} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-midnight text-white font-bold text-sm hover:bg-gold active:scale-[0.98] transition-ui min-h-11">
               {step === 3 ? t.seeReport : t.next} <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>

@@ -65,7 +65,7 @@ export default function Hero() {
   return (
     <section className="on-forest relative isolate overflow-hidden bg-forest pt-24 text-white lg:pt-28">
       <div className="container">
-        <div className="grid gap-7 lg:grid-cols-[minmax(0,1.55fr)_minmax(320px,1fr)] lg:items-end lg:gap-14">
+        <div className="grid gap-7 lg:grid-cols-[minmax(0,1.45fr)_minmax(420px,1fr)] lg:items-end lg:gap-14">
           <div>
             <p className="mb-4 text-left text-sm font-medium text-white/75">
               LIC agent &amp; life insurance advisor in Ahmedabad since 2004
@@ -86,28 +86,28 @@ export default function Hero() {
             </h1>
           </div>
 
-          <div className="lg:pb-2">
-            <div className="flex items-center gap-3.5">
-              <img
-                src="/jigisha-face.webp"
-                alt="Jigisha Kiran Shah"
-                width={144}
-                height={144}
-                className="h-14 w-14 shrink-0 rounded-2xl object-cover"
-              />
-              <p className="text-left text-base leading-snug text-white/85">
-                Get a straight answer on WhatsApp from Jigisha Kiran Shah. Free to ask, no forms, no pressure.
-              </p>
-            </div>
-            <div className="mt-5 flex flex-wrap gap-3">
+          <div className="grid grid-cols-[9.5rem_minmax(0,1fr)] items-end gap-5 sm:grid-cols-[13rem_minmax(0,1fr)] lg:gap-6">
+            <img
+              src="/jigisha-portrait.webp"
+              decoding="async"
+              alt="Jigisha Kiran Shah, LIC advisor"
+              width={528}
+              height={660}
+              className="aspect-[4/5] w-full rounded-2xl object-cover"
+            />
+            <div>
+            <p className="text-left text-base leading-snug text-white/85">
+              Get a straight answer on WhatsApp from Jigisha Kiran Shah. Free to ask, no forms, no pressure.
+            </p>
+            <div className="mt-4 flex flex-col gap-2.5">
               <a
                 href={whatsappUrl(HERO_WA_TEXT)}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta="hero-whatsapp"
-                className="cta-depth inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-whatsapp px-6 text-sm font-bold transition-ui hover:bg-whatsapp-dark active:scale-[0.98] sm:flex-none"
+                className="cta-depth inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-whatsapp px-3 text-sm font-bold transition-ui hover:bg-whatsapp-dark active:scale-[0.98]"
               >
-                <MessageCircle className="h-5 w-5 fill-current" aria-hidden="true" />
+                <MessageCircle className="h-5 w-5 shrink-0 fill-current" aria-hidden="true" />
                 Chat on WhatsApp
               </a>
               <a
@@ -127,6 +127,7 @@ export default function Hero() {
               />
               {status ? status.text : 'Office hours: Monday–Saturday, 9 AM–6 PM'}
             </p>
+            </div>
           </div>
         </div>
 

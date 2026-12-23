@@ -95,7 +95,7 @@ export default function AreaPage() {
         <div className="container relative z-10 max-w-xl mx-auto text-center">
           <h1 className="text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">Area not found</h1>
           <p className="text-base text-gray-600 font-light mb-8">That service area does not exist.</p>
-          <Link to="/areas" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">See all areas served</Link>
+          <Link to="/areas" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-full hover:bg-gold active:scale-[0.98] transition-ui min-h-11">See all areas served</Link>
         </div>
       </main>
     );
@@ -127,7 +127,7 @@ export default function AreaPage() {
           <div className="flex flex-wrap gap-3 mt-6">
             <a
               href="tel:+919824025435"
-              className="inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-6 rounded-xl text-sm hover:bg-midnight-light transition-colors min-h-11"
+              className="inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-6 rounded-full text-sm hover:bg-midnight-light transition-colors min-h-11"
             >
               <Phone className="w-5 h-5" aria-hidden="true" /> Call {PHONE_DISPLAY}
             </a>
@@ -136,7 +136,7 @@ export default function AreaPage() {
               data-cta="area-whatsapp"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-xl text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
+              className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-full text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
             >
               <MessageCircle className="w-5 h-5" aria-hidden="true" /> WhatsApp
             </a>
@@ -144,7 +144,7 @@ export default function AreaPage() {
               href={REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white border border-border text-midnight font-bold py-3 px-6 rounded-xl text-sm hover:border-gold/40 transition-colors min-h-11"
+              className="inline-flex items-center gap-2 bg-white border border-border text-midnight font-bold py-3 px-6 rounded-full text-sm hover:border-gold/40 transition-colors min-h-11"
             >
               <Star className="w-5 h-5 text-gold-dark" aria-hidden="true" /> 5.0★ Google Reviews
             </a>
@@ -165,7 +165,7 @@ export default function AreaPage() {
       <section className="py-10 lg:py-14 bg-white">
         <div className="container grid lg:grid-cols-2 gap-8 items-start">
           <div>
-            <h2 className="text-2xl font-display font-bold text-midnight mb-4">
+            <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-4">
               LIC plans for {area.name} families
             </h2>
             <ul className="space-y-3">
@@ -184,7 +184,7 @@ export default function AreaPage() {
             </Link>
             {AREA_PLANS[area.slug]?.length ? (
               <>
-                <h2 className="text-2xl font-display font-bold text-midnight mt-10 mb-4">
+                <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mt-10 mb-4">
                   What {area.name} families ask about most
                 </h2>
                 <ul className="space-y-4">
@@ -202,7 +202,7 @@ export default function AreaPage() {
                 </ul>
               </>
             ) : null}
-            <h2 className="text-2xl font-display font-bold text-midnight mt-10 mb-4">
+            <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mt-10 mb-4">
               {area.name}: nearby landmarks & reach
             </h2>
             <ul className="flex flex-wrap gap-2 mb-4">
@@ -215,7 +215,7 @@ export default function AreaPage() {
             <p className="prose-justify text-gray-600 leading-relaxed font-light">{area.commute}</p>
           </div>
           <div>
-            <h2 className="text-2xl font-display font-bold text-midnight mb-4">
+            <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-4">
               Office &amp; directions
             </h2>
             <div className="rounded-2xl overflow-hidden border border-border shadow-sm">
@@ -261,7 +261,7 @@ export default function AreaPage() {
 
       <section className="py-10 lg:py-14 bg-cream">
         <div className="container max-w-3xl">
-          <h2 className="text-2xl font-display font-bold text-midnight mb-6">
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-6">
             {area.name} — common questions
           </h2>
           <div className="space-y-4">

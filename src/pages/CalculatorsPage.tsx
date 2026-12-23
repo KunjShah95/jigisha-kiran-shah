@@ -200,7 +200,7 @@ export default function CalculatorsPage() {
             role="tab"
             aria-selected={tab === 'retirement'}
             onClick={() => setTab('retirement')}
-            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-ui min-h-11 ${tab === 'retirement' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
+            className={`inline-flex items-center gap-2 px-5 py-3 rounded-full font-bold text-sm transition-ui min-h-11 ${tab === 'retirement' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
           >
             <PiggyBank className="w-4 h-4" aria-hidden="true" /> Retirement corpus
           </button>
@@ -208,7 +208,7 @@ export default function CalculatorsPage() {
             role="tab"
             aria-selected={tab === 'education'}
             onClick={() => setTab('education')}
-            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-ui min-h-11 ${tab === 'education' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
+            className={`inline-flex items-center gap-2 px-5 py-3 rounded-full font-bold text-sm transition-ui min-h-11 ${tab === 'education' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
           >
             <GraduationCap className="w-4 h-4" aria-hidden="true" /> Child education corpus
           </button>
@@ -219,7 +219,7 @@ export default function CalculatorsPage() {
         </div>
 
         <div className="mt-10 max-w-3xl">
-          <h2 className="text-2xl font-display font-bold text-midnight mb-3">
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-3">
             LIC pension calculator: corpus for a monthly pension
           </h2>
           <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
@@ -280,7 +280,7 @@ export default function CalculatorsPage() {
         />
 
         <div className="mt-12 max-w-3xl">
-          <h2 className="text-2xl font-display font-bold text-midnight mb-6">
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-6">
             Calculator questions
           </h2>
           <div className="space-y-4">

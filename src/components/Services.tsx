@@ -1,6 +1,5 @@
 import { Shield, Sparkles, Building2, Umbrella, GraduationCap, Cross, Check, ArrowRight, FileSearch } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useSpotlight } from '../hooks/useSpotlight';
 import { SERVICE_PAGES } from '../data/servicePages';
 
 const services = [
@@ -56,7 +55,6 @@ const services = [
 ]
 
 const Services = () => {
-  const onMove = useSpotlight()
   return (
     <section className="pt-28 lg:pt-32 pb-16 lg:pb-24 bg-paper relative overflow-hidden">
       <div className="container relative z-10">
@@ -71,53 +69,33 @@ const Services = () => {
           </p>
         </div>
         
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 reveal">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              onMouseMove={onMove}
-              tabIndex={0}
-              aria-label={`${service.title} — ${service.description}`}
-              className="spotlight-card group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-2xl hover:shadow-gold/10 focus-visible:shadow-2xl focus-visible:border-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-ui relative overflow-hidden flex flex-col h-full"
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              {/* Card gradient effect */}
-              <div className="absolute inset-0 bg-linear-to-b from-white to-gray-50/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute top-0 left-0 w-full h-1 bg-gold transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left z-10" />
-              
-              <div className="relative z-10">
-                <div className="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-midnight group-hover:scale-110 group-hover:rotate-3 transition-ui">
-                  <service.icon size={28} className="text-gold-dark group-hover:text-gold transition-colors duration-500" aria-hidden="true" />
-                </div>
-                
-                <h3 className="text-lg font-bold text-midnight mb-2 font-display group-hover:text-gold-dark transition-colors">{service.title}</h3>
-                <p className="text-gray-600 mb-5 leading-relaxed text-sm">
-                  {service.description}
-                </p>
-                
-                <div className="space-y-2 pt-4 border-t border-gray-100 mt-auto">
-                  {service.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-center gap-3 text-sm text-gray-500 group-hover:text-gray-700 transition-colors">
-                      <div className="w-5 h-5 rounded-full bg-green-50 flex items-center justify-center shrink-0">
-                        <Check size={12} className="text-green-600" />
-                      </div>
+        <ul className="border-t border-ink/15">
+          {services.map(({ icon: Icon, title, href, description, features }) => (
+            <li key={title} className="reveal border-b border-ink/15">
+              <Link
+                to={href}
+                className="group grid gap-x-10 gap-y-4 py-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_1.5rem] lg:items-center lg:py-9"
+              >
+                <span className="flex items-start gap-4 lg:gap-6">
+                  <Icon className="mt-1 h-7 w-7 shrink-0 text-emerald lg:h-8 lg:w-8" aria-hidden="true" />
+                  <span>
+                    <h2 className="font-display text-2xl font-bold leading-tight tracking-tight text-ink transition-colors group-hover:text-emerald lg:text-[2rem]">{title}</h2>
+                    <span className="mt-2 block max-w-lg text-base leading-relaxed text-ink/70">{description}</span>
+                  </span>
+                </span>
+                <span className="grid gap-2 pl-11 lg:pl-0">
+                  {features.map((feature) => (
+                    <span key={feature} className="flex items-start gap-3 text-[15px] leading-snug text-ink/80">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald" aria-hidden="true" />
                       {feature}
-                    </div>
+                    </span>
                   ))}
-                </div>
-
-                <Link
-                  to={service.href}
-                  className="group/link relative z-10 inline-flex items-center gap-2 mt-5 text-sm font-bold text-gold-dark"
-                  aria-label={`Learn more about ${service.title} in Ahmedabad`}
-                >
-                  Learn more <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
-                </Link>
-                
-              </div>
-            </div>
+                </span>
+                <ArrowRight className="hidden h-6 w-6 text-emerald-deep transition-transform duration-200 ease-out group-hover:translate-x-1 lg:block" aria-hidden="true" />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

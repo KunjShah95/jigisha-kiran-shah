@@ -47,9 +47,9 @@ export default function ServicesPage() {
       {/* Servicing work for policies already owned. Kept separate from the plan
           cards above because the visitor is not shopping for a product —
           they are trying to fix, find or claim something. */}
-      <section className="py-12 lg:py-16 bg-cream">
+      <section className="py-16 lg:py-24 bg-white">
         <div className="container">
-          <h2 className="text-2xl md:text-3xl font-display font-medium text-midnight mb-3">
+          <h2 className="text-4xl lg:text-5xl font-display font-extrabold leading-[1.05] tracking-[-0.03em] text-ink mb-4">
             Servicing an existing LIC policy
           </h2>
           <p className="text-base text-gray-600 font-light leading-relaxed max-w-3xl mb-8">
@@ -80,18 +80,18 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-10 bg-midnight text-white">
+      <section className="on-forest py-14 lg:py-20 bg-forest text-white">
         <div className="container flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left">
           <div>
-            <h2 className="text-center sm:text-left font-display text-xl font-medium sm:text-2xl">Not sure which one you need?</h2>
-            <p className="mt-1 text-sm text-white/70">Tell Jigisha about your family in a message. She will point you to the right plan, or tell you if you don’t need one.</p>
+            <h2 className="text-center sm:text-left font-display text-3xl font-extrabold tracking-[-0.03em] lg:text-5xl">Not sure which one you need?</h2>
+            <p className="mt-3 max-w-xl text-base text-white/75">Tell Jigisha about your family in a message. She will point you to the right plan, or tell you if you don’t need one.</p>
           </div>
           <a
             href={whatsappUrl('Hi Jigisha ben, I saw your plans but I am not sure which one I need. Can you help?')}
             target="_blank"
             rel="noopener noreferrer"
             data-cta="services-whatsapp"
-            className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-whatsapp px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-whatsapp-dark"
+            className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-whatsapp px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-whatsapp-dark"
           >
             <MessageCircle className="h-5 w-5 fill-current" aria-hidden="true" />
             Ask on WhatsApp
