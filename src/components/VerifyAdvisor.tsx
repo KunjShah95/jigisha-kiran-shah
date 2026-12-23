@@ -7,7 +7,6 @@ import {
   GOOGLE_MAPS_URL,
   HOURS,
   IRDAI_AGENT_LOCATOR,
-  LIC_AGENT_CODE,
   LIC_SAATHI_URL,
   PHONE_DISPLAY,
   REVIEW_URL,
@@ -29,8 +28,8 @@ import {
 const CHECKS = [
   {
     icon: BadgeCheck,
-    title: `LIC agent code ${LIC_AGENT_CODE}`,
-    text: 'The code is on LIC’s own agent page. Anyone can look it up, and any LIC branch can confirm it.',
+    title: 'LIC’s own agent page',
+    text: 'My agent page is on LIC’s website. Anyone can look it up, and any LIC branch can confirm it.',
     href: LIC_SAATHI_URL,
     cta: 'Open LIC Saathi',
   },
@@ -109,8 +108,7 @@ export default function VerifyAdvisor() {
             ))}
           </ul>
           <p className="mt-5 text-sm leading-relaxed text-ink/70">
-            <strong className="font-semibold text-ink">How I’m paid:</strong> LIC pays me a
-            commission when a policy is issued. You pay no advisory fee, and the first
+            <strong className="font-semibold text-ink">What you pay:</strong> No advisory fee, and the first
             consultation is free.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-emerald/15 pt-4 text-sm font-semibold">

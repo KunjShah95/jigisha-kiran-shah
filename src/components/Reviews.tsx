@@ -62,8 +62,8 @@ const VIDEOS = [
 /** Six criteria for choosing any LIC agent, each pointing at the page that explains it. */
 const CHECKS: { title: string; text: string; to: string; link: string }[] = [
   {
-    title: 'Verify the agent code',
-    text: 'A licensed agent has an LIC agent code you can check on LIC\u2019s or IRDAI\u2019s own lookup \u2014 not just on a business card or a directory listing.',
+    title: 'Verify the agent',
+    text: 'A licensed agent can be checked on LIC\u2019s or IRDAI\u2019s own lookup \u2014 not just on a business card or a directory listing.',
     to: '/guides/how-to-choose-lic-agent',
     link: '7 questions to ask',
   },

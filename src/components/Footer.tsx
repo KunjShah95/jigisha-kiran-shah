@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Phone, MapPin, ChevronDown, MessageCircle, Mail, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { whatsappUrl } from '../lib/contact';
-import { FACEBOOK_URL, IRDAI_AGENT_LOCATOR, LIC_AGENT_CODE, LIC_SAATHI_URL } from '../lib/seo';
+import { FACEBOOK_URL, IRDAI_AGENT_LOCATOR, LIC_SAATHI_URL } from '../lib/seo';
 import { AREAS } from '../data/areas';
 import { POST_INDEX } from '../data/postIndex';
 
@@ -86,7 +86,7 @@ const Footer = () => {
 
     const resources: Array<{ label: string; to?: string; href?: string }> = [
       { label: 'LIC Official Website', href: 'https://licindia.in/' },
-      { label: `Verify LIC Agent Code ${LIC_AGENT_CODE}`, href: LIC_SAATHI_URL },
+      { label: 'Official LIC Agent Page', href: LIC_SAATHI_URL },
       { label: 'IRDAI Agent Locator', href: IRDAI_AGENT_LOCATOR },
       { label: 'Claim Assistance', to: '/services/policy-review-claims' },
       { label: 'Claim Documents Checklist', to: '/guides/lic-claim-documents-checklist' },
@@ -269,7 +269,7 @@ const Footer = () => {
           </div>
           <p className="text-[11px] leading-relaxed text-white/60 max-w-4xl">
             Insurance is the subject matter of solicitation. Jigisha Kiran Shah is an individual insurance
-            agent of Life Insurance Corporation of India (LIC), agent code {LIC_AGENT_CODE}; policies are
+            agent of Life Insurance Corporation of India (LIC); policies are
             issued and claims are decided by LIC. Plan summaries and calculators on this website are for general information only and are not
             a personalised recommendation. Bonuses are not guaranteed. For details on benefits, risk factors,
             terms and conditions, please read the sales brochure carefully before concluding a sale.

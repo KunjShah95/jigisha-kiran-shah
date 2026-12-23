@@ -1040,7 +1040,7 @@ export const GUIDES: Guide[] = [
     title: 'How to choose an LIC agent in Ahmedabad: 7 questions worth asking',
     seoTitle: 'How to Choose an LIC Agent in Ahmedabad: 7 Questions',
     metaDescription:
-      'A practical checklist for choosing an LIC agent: verify the agent code, ask about claims and service after the sale, check how premiums and commission work, and spot the red flags. Written by a 22-year LIC advisor in Ahmedabad.',
+      'A practical checklist for choosing an LIC agent: verify the agent code, ask about claims and service after the sale, check how premiums work, and spot the red flags. Written by a 22-year LIC advisor in Ahmedabad.',
     date: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 7,
@@ -1073,7 +1073,7 @@ export const GUIDES: Guide[] = [
       {
         heading: '3. Ask how they are paid — the answer should be simple',
         paras: [
-          'LIC pays the agent a commission on the policy. The premium you pay is set by LIC and is the same whichever LIC agent you buy through. There is no separate advisory fee for a first consultation, and no legitimate percentage or "success fee" for helping with a claim.',
+          'The premium you pay is set by LIC and is the same whichever LIC agent you buy through. There is no separate advisory fee for a first consultation, and no legitimate percentage or "success fee" for helping with a claim.',
           'If someone asks for cash on the side, a cut of a future payout, or a payment to an account that is not LIC\'s, stop. That is a red flag, not a service.',
         ],
       },
@@ -1125,7 +1125,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'A note about this site',
         paras: [
-          'Jigisha Kiran Shah is an LIC agent in Shela, Ahmedabad (agent code 01379839), practising since 2004. She is a two-time MDRT qualifier (2023 and 2024) and has served more than 2,700 families. The checks above apply to her too — verify the code, ask the seven questions, and compare the answers with what you need.',
+          'Jigisha Kiran Shah is an LIC agent in Shela, Ahmedabad, practising since 2004. She is a two-time MDRT qualifier (2023 and 2024) and has served more than 2,700 families. The checks above apply to her too — verify her on LIC Saathi, ask the seven questions, and compare the answers with what you need.',
           'Policies are issued by LIC of India and claims are decided by LIC. This is the practice site of an individual agent, not an official LIC communication.',
         ],
       },
@@ -1143,7 +1143,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'Do I pay an LIC agent extra for advice?',
-        a: 'No. LIC pays the agent a commission; the premium is set by LIC and is the same whichever LIC agent you buy through. A first consultation should be free. There is no legitimate success fee for helping with a claim.',
+        a: 'No. The premium is set by LIC and is the same whichever LIC agent you buy through. A first consultation should be free. There is no legitimate success fee for helping with a claim.',
       },
       {
         q: 'Can an LIC agent help with a policy bought from another agent?',

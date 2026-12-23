@@ -7,7 +7,6 @@ import {
   FACEBOOK_URL,
   GOOGLE_MAPS_URL,
   HOURS,
-  LIC_AGENT_CODE,
   LIC_SAATHI_URL,
   OG_IMAGE,
   PHONE,
@@ -22,7 +21,6 @@ import { PAGE_UPDATED } from '../lib/pageDates'
 const FACTS: Array<[string, string]> = [
   ['Name', 'Jigisha Kiran Shah'],
   ['Role', 'LIC Advisor (individual LIC agent), Ahmedabad'],
-  ['LIC agent code', LIC_AGENT_CODE],
   ['Practising since', '2004 (22+ years)'],
   ['Recognition', 'MDRT qualifier in 2023 and 2024; LIC Club member'],
   ['Families served', '2,700+ across Gujarat'],

@@ -3,7 +3,7 @@ import { MessageCircle, Phone, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import CoverSkyline from './CoverSkyline'
 import { whatsappUrl } from '../lib/contact'
-import { LIC_AGENT_CODE, REVIEW_URL } from '../lib/seo'
+import { REVIEW_URL } from '../lib/seo'
 
 // WhatsApp is the primary CTA: it was the only path that converted in the
 // first year's analytics, while 0 completed the booking flow.
@@ -158,7 +158,7 @@ export default function Hero() {
                 5.0 on Google
               </a>
               <Link to="/reviews" className="font-medium underline underline-offset-2 transition-colors hover:text-white">Client stories</Link>
-              <span>LIC agent code {LIC_AGENT_CODE}</span>
+              <span>Licensed LIC agent</span>
             </span>
             <span>
               Already have an LIC policy, even from another agent?{' '}

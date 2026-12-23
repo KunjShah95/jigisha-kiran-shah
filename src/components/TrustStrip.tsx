@@ -1,5 +1,5 @@
 import { Star } from 'lucide-react';
-import { LIC_AGENT_CODE, REVIEW_URL } from '../lib/seo';
+import { REVIEW_URL } from '../lib/seo';
 
 /**
  * Proof placed right beside a WhatsApp / booking CTA. Every figure here must
@@ -19,7 +19,7 @@ export default function TrustStrip({ className = '', dark = false }: { className
         5.0 on Google
       </a>
       <span className={sep} aria-hidden="true">·</span>
-      <span>LIC agent {LIC_AGENT_CODE}</span>
+      <span>Licensed LIC agent</span>
       <span className={sep} aria-hidden="true">·</span>
       <span>22+ years</span>
       <span className={sep} aria-hidden="true">·</span>
