@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { whatsappUrl } from '../lib/contact';
 import { FACEBOOK_URL, IRDAI_AGENT_LOCATOR, LIC_AGENT_CODE, LIC_SAATHI_URL } from '../lib/seo';
 import { AREAS } from '../data/areas';
-import { POSTS } from '../data/posts';
+import { POST_INDEX } from '../data/postIndex';
 
 /**
  * Footer link column. Collapsible below sm so the phone footer is not 2,000px
@@ -40,8 +40,8 @@ const Footer = () => {
     /** Distinguishes footer traffic from the header CTA in analytics. */
     const footerCta = (to: string) => `footer-${to.replace(/^\/+/, '').replace(/\//g, '-') || 'home'}`
 
-    /** Three newest stories, so the footer links individual posts and not just /blog. */
-    const latestPosts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
+    /** Three newest posts, so the footer links individual posts and not just /blog. */
+    const latestPosts = [...POST_INDEX].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
 
     const quickLinks = [
       { label: 'Home', to: '/' },
@@ -52,7 +52,7 @@ const Footer = () => {
       { label: 'Testimonials', to: '/reviews' },
       { label: 'Stories & Guides', to: '/blog' },
       { label: 'Gallery', to: '/gallery' },
-      { label: 'Compare LIC Plans', to: '/guides' },
+      { label: 'Kanyadaan Planning', to: '/services/kanyadaan' },
       { label: 'Calculators', to: '/calculators' },
       { label: 'Contact', to: '/contact' }
     ]

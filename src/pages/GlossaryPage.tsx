@@ -59,8 +59,8 @@ export default function GlossaryPage() {
   return (
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <div className="container relative z-10 max-w-4xl">
-        <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
-          LIC &amp; Life Insurance Terms, <span className="text-gold italic">Explained Simply</span>
+        <h1 className="mx-auto text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
+          LIC &amp; Life Insurance Terms, <span className="text-emerald">Explained Simply</span>
         </h1>
         <p className="text-base lg:text-lg text-gray-600 mb-3 leading-relaxed font-light">
           <strong className="text-midnight font-semibold">
@@ -104,7 +104,7 @@ export default function GlossaryPage() {
               target="_blank"
               rel="noopener noreferrer"
               data-cta="glossary-whatsapp-no-result"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-midnight text-white font-bold text-sm hover:bg-gold transition-colors min-h-11"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-midnight text-white font-bold text-sm hover:bg-gold transition-colors min-h-11"
             >
               Ask on WhatsApp
             </a>
@@ -115,7 +115,7 @@ export default function GlossaryPage() {
           {matches.map((group) => (
             <section key={group.id} aria-labelledby={`group-${group.id}`}>
               <div className="mb-5">
-                <h2 id={`group-${group.id}`} className="text-xl sm:text-2xl font-display font-bold text-midnight mb-2">
+                <h2 id={`group-${group.id}`} className="text-xl sm:text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-2">
                   {group.title}
                 </h2>
                 <p className="text-sm text-gray-600 font-light">{group.intro}</p>
@@ -178,7 +178,7 @@ export default function GlossaryPage() {
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center px-5 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold transition-colors min-h-11"
+              className="inline-flex items-center justify-center px-5 py-3 bg-midnight text-white text-sm font-bold rounded-full hover:bg-gold transition-colors min-h-11"
             >
               Ask a question <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
             </Link>
@@ -198,7 +198,7 @@ export default function GlossaryPage() {
               target="_blank"
               rel="noopener noreferrer"
               data-cta="glossary-whatsapp"
-              className="inline-flex items-center justify-center px-5 py-3 bg-white border border-gold/40 text-gold-dark text-sm font-bold rounded-xl hover:bg-gold hover:text-white transition-colors min-h-11"
+              className="inline-flex items-center justify-center px-5 py-3 bg-white border border-gold/40 text-gold-dark text-sm font-bold rounded-full hover:bg-gold hover:text-white transition-colors min-h-11"
             >
               Message Jigisha on WhatsApp
             </a>

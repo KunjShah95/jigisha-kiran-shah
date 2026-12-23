@@ -57,6 +57,19 @@ export function growingAnnuityPV(firstPayment: number, years: number, growth: nu
   return firstPayment * ((1 - q ** years) / (1 - q));
 }
 
+/**
+ * Inverse of growingAnnuityPV: how many years a lump sum pays for household
+ * expenses that grow with inflation. Infinity when returns outrun spending.
+ */
+export function yearsCovered(lumpSum: number, firstPayment: number, growth: number, rate: number) {
+  if (lumpSum <= 0) return 0;
+  if (firstPayment <= 0) return Infinity;
+  const q = (1 + growth) / (1 + rate);
+  if (Math.abs(q - 1) < 1e-9) return lumpSum / firstPayment;
+  const remaining = 1 - (lumpSum * (1 - q)) / firstPayment;
+  return remaining <= 0 ? Infinity : Math.log(remaining) / Math.log(q);
+}
+
 /** Monthly saving needed to reach a future amount, with monthly compounding. */
 export function monthlySavingFor(target: number, years: number, rate: number) {
   if (target <= 0) return 0;

@@ -40,12 +40,13 @@ export const SAME_AS = [
 export const OFFER_CATALOG = [
   { name: 'Life insurance advice', slug: 'life-insurance', summary: 'An overview of term, savings, child, pension and business plans, with a free consultation sized to your family\u2019s responsibilities.' },
   { name: 'Family financial protection planning', slug: 'family-financial-protection', summary: 'Income replacement, loans, children\u2019s education, health costs and nominees reviewed together, with a written summary of the gaps.' },
-  { name: 'Term life insurance', slug: 'term-insurance', summary: 'LIC Tech Term and Jeevan Amar — pure protection at the lowest premium per rupee of cover.' },
-  { name: 'Retirement and pension plans', slug: 'retirement', summary: 'Jeevan Akshay VII immediate annuity and Jeevan Umang lifelong income.' },
-  { name: 'Child education plans', slug: 'child-education', summary: 'Jeevan Tarun and New Children\u2019s Money Back with premium waiver on the parent.' },
-  { name: 'Endowment and savings plans', slug: 'wealth-creation', summary: 'Jeevan Labh and New Endowment — guaranteed maturity plus bonuses.' },
-  { name: 'Money-back plans', slug: 'money-back', summary: 'New Money Back and Bima Shree — periodic payouts plus life cover.' },
-  { name: 'Health and cancer cover', slug: 'health-insurance', summary: 'LIC Health Shield (Plan 907) and New Cancer Cover (Plan 908), with official documents and policy terms.' },
+  { name: 'Kanyadaan planning', slug: 'kanyadaan', summary: 'Saving from a daughter’s childhood towards a fixed year, with cover if a parent dies.' },
+  { name: 'Term life insurance', slug: 'term-insurance', summary: 'A large sum for your family if you die during the term.' },
+  { name: 'Retirement and pension plans', slug: 'retirement', summary: 'Savings turned into monthly income for life.' },
+  { name: 'Child education plans', slug: 'child-education', summary: 'Money timed to college years, with an optional waiver rider if the paying parent dies.' },
+  { name: 'Endowment and savings plans', slug: 'wealth-creation', summary: 'Disciplined saving to a fixed date, with life cover.' },
+  { name: 'Money-back plans', slug: 'money-back', summary: 'Part payments along the way, with life cover.' },
+  { name: 'Health and cancer cover', slug: 'health-insurance', summary: 'LIC health cover explained beside your existing mediclaim.' },
   { name: 'Corporate, HUF and MWP cover', slug: 'corporate-insurance', summary: 'Employer-employee cover, partnership insurance, HUF and MWP Act policies.' },
   { name: 'Keyman insurance', slug: 'keyman-insurance', summary: 'Life cover a business takes on a key person; premiums usually a business expense, claim paid to the business.' },
   { name: 'Partnership insurance', slug: 'partnership-insurance', summary: 'Cover on each partner that funds the buy-out of a deceased partner’s share for the family.' },
@@ -79,7 +80,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'What LIC plans does Jigisha Kiran Shah offer?',
-    a: 'Term insurance for family protection (LIC Tech Term, Jeevan Amar), savings plans (Jeevan Labh, New Endowment), money-back plans, lifelong income (Jeevan Umang), pension (Jeevan Akshay VII), child education plans (Jeevan Tarun), market-linked ULIPs, health and cancer cover (Health Shield Plan 907, New Cancer Cover Plan 908), and business, HUF and MWP policies.',
+    a: 'Help with family protection, kanyadaan and children’s education, savings, pension, health cover and business insurance. She explains the idea first, then shows the LIC plan that fits your age, amount and year. WhatsApp +91 98240 25435 to ask.',
   },
   {
     q: 'Is Jigisha Kiran Shah an LIC agent or a life insurance agency?',

@@ -1,30 +1,6 @@
-import { Award, Star, Users, ArrowRight, CheckCircle, ChevronLeft, ChevronRight, ZoomIn, ExternalLink, MapPin, Clock } from 'lucide-react';
+import { Award, Star, Users, ArrowRight, CheckCircle, ExternalLink, MapPin, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
-import aboutImage from '../assets/images/about.webp';
 import { LIC_AGENT_CODE, LIC_SAATHI_URL, REVIEW_URL } from '../lib/seo';
-
-// ─── Gallery: one real photo + one branded office card ──────────────────────
-// NOTE: only one photo asset exists in the repo, so the second slide is an
-// honest styled card (address / hours / CTA) — not a duplicated photo.
-type GallerySlide =
-  | { kind: 'photo'; src: string; label: string; caption: string }
-  | { kind: 'office'; label: string; caption: string };
-
-const gallerySlides: GallerySlide[] = [
-  {
-    kind: 'photo',
-    src: aboutImage,
-    label: 'Advisory Office',
-    caption: 'Comprehensive LIC advisory — life, health & wealth',
-  },
-  {
-    kind: 'office',
-    label: 'Visit Us',
-    caption: 'Orchid Legacy, Shela, Ahmedabad',
-  },
-];
-
 
 // ─── Highlights & Stats ───────────────────────────────────────────────────────
 const highlights = [
@@ -43,211 +19,54 @@ const stats = [
 // ─────────────────────────────────────────────────────────────────────────────
 
 const About = () => {
-  const [activeImg, setActiveImg] = useState(0);
-  const [lightbox, setLightbox] = useState(false);
-
-  const prev = () => setActiveImg(i => (i - 1 + gallerySlides.length) % gallerySlides.length);
-  const next = () => setActiveImg(i => (i + 1) % gallerySlides.length);
-  const activeSlide = gallerySlides[activeImg];
-
   return (
     <>
-      {/* ── Lightbox ─────────────────────────────────────────────────────────── */}
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-[999] bg-midnight/90 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setLightbox(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeSlide.label}: ${activeSlide.caption}`}
-        >
-          <button
-            className="absolute top-5 right-6 w-11 h-11 flex items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors"
-            onClick={() => setLightbox(false)}
-            aria-label="Close image viewer"
-          >
-            <span aria-hidden="true" className="text-2xl font-light leading-none">✕</span>
-          </button>
-          <button
-            className="absolute left-4 w-11 h-11 flex items-center justify-center text-white/60 hover:text-white bg-white/10 rounded-full"
-            onClick={e => { e.stopPropagation(); prev(); }}
-            aria-label="Previous image"
-          >
-            <ChevronLeft className="w-6 h-6" aria-hidden="true" />
-          </button>
-          {activeSlide.kind === 'photo' ? (
-            <img
-              src={activeSlide.src}
-              alt={activeSlide.caption}
-              className="max-h-[85vh] max-w-[90vw] rounded-2xl shadow-2xl object-contain"
-              onClick={e => e.stopPropagation()}
-            />
-          ) : (
-            <div
-              className="max-h-[85vh] max-w-[90vw] w-full sm:w-[420px] rounded-2xl shadow-2xl bg-midnight border border-gold/30 p-8 text-white"
-              onClick={e => e.stopPropagation()}
-            >
-              <div className="w-12 h-12 rounded-xl bg-gold flex items-center justify-center mb-4">
-                <MapPin className="w-6 h-6 text-midnight" aria-hidden="true" />
-              </div>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-gold mb-2">{activeSlide.label}</p>
-              <p className="text-lg font-semibold leading-snug mb-4">{activeSlide.caption}</p>
-              <p className="text-sm text-white/70 leading-relaxed">Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057 · Mon–Sat, 9am–6pm</p>
-            </div>
-          )}
-          <button
-            className="absolute right-4 w-11 h-11 flex items-center justify-center text-white/60 hover:text-white bg-white/10 rounded-full"
-            onClick={e => { e.stopPropagation(); next(); }}
-            aria-label="Next image"
-          >
-            <ChevronRight className="w-6 h-6" aria-hidden="true" />
-          </button>
-          <p className="absolute bottom-6 left-0 right-0 text-center text-white/60 text-sm px-4">
-            {activeSlide.caption}
-          </p>
-        </div>
-      )}
-
       {/* ── Main Section ──────────────────────────────────────────────────────── */}
-      <section className="pt-28 lg:pt-32 pb-16 lg:pb-24 bg-[#faf6f0] relative overflow-hidden">
+      <section className="pt-28 lg:pt-32 pb-16 lg:pb-24 bg-paper relative overflow-hidden">
         {/* Background accents */}
 
         <div className="container relative z-10 w-full">
 
-          {/* Section label */}
-          <div className="flex items-center gap-3 mb-12 lg:mb-16 reveal">
-            <div aria-hidden="true" className="h-px w-12 bg-gold" />
-            <span className="text-[11px] font-bold text-gold-dark uppercase tracking-[0.3em]">About Jigisha Ben</span>
-          </div>
-
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
 
-            {/* ── LEFT: Image switcher ─────────────────────────────────────────── */}
+            {/* ── LEFT: the real photo, then the real office ───────────────────── */}
             <div className="reveal-left">
-
-              {/* Main image card */}
-              <div className="relative group cursor-pointer max-w-md w-full mx-auto lg:mx-0" onClick={() => setLightbox(true)}>
-                {/* Tilt background */}
-                <div aria-hidden="true" className="absolute inset-2 bg-gradient-to-br from-midnight/10 to-gold/10 rounded-[2rem] rotate-2 scale-100 pointer-events-none" />
-
-                {/* Image frame */}
-                <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white ring-1 ring-gold/20 aspect-[4/5] max-h-[480px] bg-midnight">
-                  {activeSlide.kind === 'photo' ? (
-                    <img
-                      key={activeImg}
-                      src={activeSlide.src}
-                      alt={activeSlide.caption}
-                      loading={activeImg === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      className="w-full h-full object-cover object-top"
-                      style={{ animation: 'fadeIn 0.4s ease' }}
-                    />
-                  ) : (
-                    <div key={activeImg} className="w-full h-full flex flex-col justify-end p-6 sm:p-8 bg-gradient-to-br from-midnight via-midnight-light to-gold-dark" style={{ animation: 'fadeIn 0.4s ease' }}>
-                      <div className="w-12 h-12 rounded-xl bg-gold flex items-center justify-center mb-4">
-                        <MapPin className="w-6 h-6 text-midnight" aria-hidden="true" />
-                      </div>
-                      <p className="text-[11px] font-bold uppercase tracking-widest text-gold-light mb-2">{activeSlide.label}</p>
-                      <p className="font-display text-2xl font-bold text-white leading-tight mb-3">{activeSlide.caption}</p>
-                      <p className="text-sm text-white/70 leading-relaxed">Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad 380057</p>
-                      <p className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-gold-light"><Clock className="w-3.5 h-3.5" aria-hidden="true" /> Mon–Sat · 9:00am–6:00pm</p>
-                    </div>
-                  )}
-
-                  {/* Gradient + caption overlay */}
-                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-midnight/10 to-transparent pointer-events-none" />
-                  <div className="absolute bottom-0 left-0 right-0 p-6 pointer-events-none">
-                    <span className="inline-block px-3 py-1 bg-gold text-white text-[11px] font-bold tracking-widest uppercase rounded mb-3">
-                      {activeSlide.label}
-                    </span>
-                    <p className="text-white text-sm font-medium">{activeSlide.caption}</p>
-                  </div>
-
-                  {/* Zoom hint */}
-                  <div aria-hidden="true" className="absolute top-4 right-4 w-9 h-9 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
-                    <ZoomIn className="w-4 h-4 text-white" />
-                  </div>
-
-                  {/* Prev / Next arrows */}
-                  <button
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-white/40"
-                    onClick={e => { e.stopPropagation(); prev(); }}
-                    aria-label="Previous image"
-                  >
-                    <ChevronLeft className="w-4 h-4 text-white" aria-hidden="true" />
-                  </button>
-                  <button
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-white/40"
-                    onClick={e => { e.stopPropagation(); next(); }}
-                    aria-label="Next image"
-                  >
-                    <ChevronRight className="w-4 h-4 text-white" aria-hidden="true" />
-                  </button>
-                </div>
-
-                {/* Floating badges */}
-                <div className="absolute top-2 -left-2 sm:-top-4 sm:-left-4 z-20 bg-midnight text-white rounded-2xl px-4 py-2.5 shadow-xl border border-white/10 flex items-center gap-2.5 pointer-events-none">
-                  <div className="w-7 h-7 rounded-lg bg-gold flex items-center justify-center shrink-0">
-                    <Award className="w-3.5 h-3.5 text-midnight" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <div className="text-[11px] text-white/50 uppercase tracking-widest">Serving Since</div>
-                    <div className="text-sm font-bold font-display leading-none">2004</div>
-                  </div>
-                </div>
-
-                <div className="absolute -bottom-4 right-2 sm:-right-4 z-20 bg-white rounded-2xl px-5 py-3.5 shadow-xl border border-gold/20 flex items-center gap-3 animate-float pointer-events-none hidden md:flex" aria-hidden="true">
-                  <div className="text-3xl font-extrabold font-display text-midnight leading-none">
-                    22<span className="text-gold">+</span>
-                  </div>
-                  <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider leading-snug">
-                    Years of<br />Excellence
-                  </div>
-                </div>
+              <figure>
+                <img
+                  src="/hero-mrdt.webp"
+                  alt="Jigisha Kiran Shah, holding a bouquet, beside the MDRT 2023 plaque at the LIC felicitation in Ahmedabad"
+                  width={610}
+                  height={762}
+                  decoding="async"
+                  className="aspect-[4/5] w-full rounded-2xl object-cover"
+                />
+                <figcaption className="mt-3 text-sm text-ink/65">
+                  Jigisha, left, at LIC&rsquo;s felicitation for MDRT 2023 qualifiers, Ahmedabad.
+                </figcaption>
+              </figure>
+              <div className="mt-6 rounded-2xl bg-forest p-6 text-white">
+                <p className="font-display text-2xl font-bold tracking-tight">Visit the office</p>
+                <p className="mt-3 flex items-start gap-3 text-left text-base text-white/80">
+                  <MapPin className="mt-1 h-5 w-5 shrink-0 text-marigold" aria-hidden="true" />
+                  Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad 380057
+                </p>
+                <p className="mt-2 flex items-start gap-3 text-left text-base text-white/80">
+                  <Clock className="mt-1 h-5 w-5 shrink-0 text-marigold" aria-hidden="true" />
+                  Monday to Saturday, 9 AM to 6 PM
+                </p>
               </div>
-
-              {/* Thumbnail strip */}
-              <div className="flex gap-3 mt-8 justify-center" role="tablist" aria-label="About photos">
-                {gallerySlides.map((slide, i) => (
-                  <button
-                    key={i}
-                    role="tab"
-                    aria-selected={activeImg === i}
-                    onClick={() => setActiveImg(i)}
-                    className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-ui shadow-md hover:scale-105 focus-visible:ring-2 focus-visible:ring-gold ${activeImg === i
-                        ? 'border-gold ring-2 ring-gold/40 scale-105'
-                        : 'border-white/50 opacity-60 hover:opacity-90'
-                      }`}
-                    aria-label={`View: ${slide.label}`}
-                  >
-                    {slide.kind === 'photo' ? (
-                      <img src={slide.src} alt="" aria-hidden="true" loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
-                    ) : (
-                      <span aria-hidden="true" className="w-full h-full flex items-center justify-center bg-midnight">
-                        <MapPin className="w-6 h-6 text-gold" />
-                      </span>
-                    )}
-                    {activeImg === i && (
-                      <div aria-hidden="true" className="absolute bottom-0 inset-x-0 bg-gold/90 text-white text-[11px] font-bold text-center py-0.5 uppercase tracking-wide truncate px-1">
-                        {slide.label}
-                      </div>
-                    )}
-                  </button>
-                ))}
-              </div>
-              <p className="text-center text-xs text-gray-400 mt-3">Tap image to zoom · Use arrows to browse</p>
             </div>
 
             {/* ── RIGHT: Bio content ───────────────────────────────────────────── */}
             <div className="reveal-right">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-semibold text-midnight mb-4 leading-[1.1]">
+              <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] text-ink mb-4 leading-[1.08]">
                 LIC Advisor in Ahmedabad,<br />
-                Dedicated to Your Family's <span className="text-gold italic">Security</span>
+                Dedicated to Your Family's <span className="text-emerald">Security</span>
               </h1>
 
               <div className="flex items-center gap-4 mb-8">
                 <div className="h-0.5 w-16 bg-gold" />
-                <span className="text-xs text-gray-400 uppercase tracking-widest font-semibold">Jigisha Kiran Shah</span>
+                <span className="text-xs text-ink/65 uppercase tracking-widest font-semibold">Jigisha Kiran Shah</span>
               </div>
 
               <p className="prose-justify text-base lg:text-lg text-gray-600 mb-5 leading-relaxed font-light">
@@ -276,7 +95,7 @@ const About = () => {
                       <stat.icon className="w-5 h-5 text-gold-dark group-hover:text-white transition-colors" aria-hidden="true" />
                     </div>
                     <div className="text-xl font-extrabold text-midnight font-display leading-none mb-1">{stat.value}</div>
-                    <div className="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">{stat.label}</div>
+                    <div className="text-[11px] text-ink/65 uppercase tracking-wider font-semibold">{stat.label}</div>
                   </div>
                 ))}
               </div>
@@ -290,7 +109,7 @@ const About = () => {
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> Licensed LIC agent since 2004 (22+ years of continuous practice) — <a href={LIC_SAATHI_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold-dark">agent code {LIC_AGENT_CODE}</a></li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> 1,000+ LIC claims supported to settlement</li>
                 </ul>
-                <p className="text-[11px] text-gray-400 mt-3 font-light">Certificate copies available on request. Claims are decided by LIC; figures are from Jigisha's practice records.</p>
+                <p className="text-[11px] text-ink/65 mt-3 font-light">Certificate copies available on request. Claims are decided by LIC; figures are from Jigisha's practice records.</p>
               </div>
 
               {/* Google trust badge */}
@@ -298,7 +117,7 @@ const About = () => {
                 href={REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-5 py-3 mb-8 bg-white border border-gray-200 rounded-xl hover:shadow-lg hover:border-gold/40 transition-ui group"
+                className="inline-flex items-center gap-3 px-5 py-3 mb-8 bg-white border border-gray-200 rounded-full hover:shadow-lg hover:border-gold/40 transition-ui group"
               >
                 <svg className="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -405,7 +224,7 @@ const About = () => {
               <h3 className="text-xl font-display font-semibold text-midnight">
                 From Our <span className="text-gold">Google Business</span> Page
               </h3>
-              <p className="text-sm text-gray-400 mt-1">Real photos from our office and client sessions</p>
+              <p className="text-sm text-ink/65 mt-1">Real photos from our office and client sessions</p>
             </div>
             <a
               href="https://share.google/VQAFgVhdk114U2ozd"
@@ -418,43 +237,17 @@ const About = () => {
             </a>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            {gallerySlides.map((slide, i) => (
-              <button
-                key={i}
-                onClick={() => { setActiveImg(i); setLightbox(true); }}
-                className="group relative rounded-2xl overflow-hidden border border-border aspect-[4/3] focus-visible:ring-2 focus-visible:ring-gold bg-midnight"
-                aria-label={`Open: ${slide.label}`}
-              >
-                {slide.kind === 'photo' ? (
-                  <img
-                    src={slide.src}
-                    alt={slide.caption}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  />
-                ) : (
-                  <span aria-hidden="true" className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-midnight to-gold-dark p-4 text-center">
-                    <MapPin className="w-6 h-6 text-gold" />
-                    <span className="text-white text-xs font-bold leading-snug">{slide.caption}</span>
-                  </span>
-                )}
-                <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-midnight/70 backdrop-blur-sm text-white text-[11px] font-semibold rounded">
-                  {slide.label}
-                </span>
-              </button>
-            ))}
-            <a
-              href="https://share.google/VQAFgVhdk114U2ozd"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative rounded-2xl overflow-hidden border border-dashed border-gold/40 bg-gold/5 aspect-[4/3] flex flex-col items-center justify-center gap-2 text-gold-dark hover:bg-gold/10 transition-colors min-h-11"
-            >
-              <span className="text-sm font-bold">View all photos</span>
-              <span className="text-[11px] text-gray-500">on Google Business</span>
-            </a>
-          </div>
+          <img
+            src="/mdrt-stage.webp"
+            srcSet="/mdrt-stage-900.webp 900w, /mdrt-stage.webp 1600w"
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            alt="Jigisha Kiran Shah on stage with LIC officials at the MDRT 2023 felicitation programme in Ahmedabad"
+            width={1600}
+            height={1066}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/3] w-full rounded-2xl object-cover object-[38%_50%] sm:aspect-[2/1] sm:object-[50%_72%]"
+          />
         </div>
       </section>
     </>

@@ -14,15 +14,11 @@ import { whatsappUrl } from '../lib/contact';
 const FAQS = [
   {
     q: 'अहमदाबाद में सबसे अच्छा (बेस्ट) टर्म इंश्योरेंस कौन सा है?',
-    a: 'कोई एक प्लान हर परिवार के लिए सबसे अच्छा नहीं होता। सही प्लान आपकी उम्र, आय, लोन, आश्रित सदस्यों और प्रीमियम भरने के तरीके पर निर्भर करता है। LIC में Tech Term और Jeevan Amar दो मुख्य टर्म प्लान हैं। कवर की राशि, अवधि और राइडर देखकर दोनों की तुलना करें। यह तुलना मुफ़्त में करवाई जा सकती है।',
+    a: 'कोई एक प्लान हर परिवार के लिए सबसे अच्छा नहीं होता। सही प्लान आपकी उम्र, आय, लोन, आश्रित सदस्यों और प्रीमियम भरने के तरीके पर निर्भर करता है। पहले कवर की राशि और अवधि तय करें, फिर प्लान चुनें। यह तुलना मुफ़्त में करवाई जा सकती है।',
   },
   {
     q: 'मुझे कितना टर्म कवर चाहिए?',
     a: 'शुरुआत के लिए: सालाना आय का 10 से 15 गुना, उसमें बाकी लोन जोड़ें और पहले से मौजूद बीमा घटाएँ। उदाहरण: 35 साल की उम्र, ₹12 लाख सालाना आय और ₹40 लाख होम लोन वाले व्यक्ति को लगभग ₹1.5 से 2.2 करोड़ का कवर चाहिए।',
-  },
-  {
-    q: 'LIC Tech Term और Jeevan Amar में क्या फ़र्क है?',
-    a: 'Tech Term LIC का ऑनलाइन टर्म प्लान है, जिसमें प्रीमियम कम रहता है। Jeevan Amar में नियमित प्रीमियम के साथ लेवल या बढ़ता हुआ कवर चुन सकते हैं और महिलाओं के लिए विशेष दरें हैं। मृत्यु होने पर दोनों में परिवार को बीमा राशि मिलती है; चुनाव प्रीमियम भरने के तरीके और राइडर पर निर्भर है।',
   },
   {
     q: 'क्या गुजरात में कहीं से भी टर्म प्लान ले सकते हैं?',
@@ -35,15 +31,15 @@ const FAQS = [
 ];
 
 const PLANS = [
-  { name: 'LIC Tech Term', text: 'ऑनलाइन टर्म प्लान। कम प्रीमियम में बड़ा कवर, लेवल या बढ़ते कवर का विकल्प।' },
-  { name: 'LIC Jeevan Amar', text: 'नियमित प्रीमियम वाला टर्म प्लान। लेवल या बढ़ता कवर, महिलाओं के लिए विशेष दरें।' },
+  { name: 'परिवार की सुरक्षा', text: 'अगर कल आपकी आमदनी रुक जाए, तो घर का खर्च कौन देगा? टर्म कवर आपकी जगह वह खर्च उठाता है।' },
+  { name: 'कन्यादान', text: 'बेटी की शादी या पढ़ाई के लिए बचपन से थोड़ी-थोड़ी बचत, ताकि उस दिन कर्ज़ न लेना पड़े।' },
 ];
 
 export default function HindiPage() {
   useSEO({
     title: 'अहमदाबाद में टर्म इंश्योरेंस | हिंदी में LIC सलाह',
     description:
-      'अहमदाबाद और गुजरात में टर्म इंश्योरेंस: कितना कवर चाहिए, LIC Tech Term और Jeevan Amar में फ़र्क। हिंदी में मुफ़्त सलाह: +91 98240 25435.',
+      'अहमदाबाद और गुजरात में टर्म इंश्योरेंस: कितना कवर चाहिए, सही प्लान में फ़र्क। हिंदी में मुफ़्त सलाह: +91 98240 25435.',
     ogTitle: 'अहमदाबाद में टर्म इंश्योरेंस — जिगिषा किरण शाह, LIC एजेंट',
     path: '/hi',
     keywords:
@@ -88,7 +84,7 @@ export default function HindiPage() {
               में सलाह देती हैं। पहली बातचीत मुफ़्त है।
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="tel:+919824025435" data-cta="hi-call" className="inline-flex items-center gap-2 rounded-xl bg-midnight text-white px-5 py-3 font-semibold hover:bg-gold transition-colors min-h-11">
+              <a href="tel:+919824025435" data-cta="hi-call" className="inline-flex items-center gap-2 rounded-full bg-midnight text-white px-5 py-3 font-semibold hover:bg-gold transition-colors min-h-11">
                 <Phone size={17} aria-hidden="true" /> कॉल करें
               </a>
               <a
@@ -96,7 +92,7 @@ export default function HindiPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta="hi-whatsapp"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-5 py-3 font-semibold text-midnight hover:border-gold transition-colors min-h-11"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-3 font-semibold text-midnight hover:border-gold transition-colors min-h-11"
               >
                 WhatsApp पर पूछें <ArrowRight size={16} aria-hidden="true" />
               </a>
@@ -130,7 +126,7 @@ export default function HindiPage() {
         </section>
 
         <section className="mb-16" aria-labelledby="hi-plans-heading">
-          <h2 id="hi-plans-heading" className="text-2xl md:text-3xl font-display font-semibold text-midnight mb-6">LIC के टर्म प्लान</h2>
+          <h2 id="hi-plans-heading" className="text-2xl md:text-3xl font-display font-semibold text-midnight mb-6">आपने परिवार से क्या वादा किया है?</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             {PLANS.map((p) => (
               <div key={p.name} className="rounded-2xl bg-white border border-border p-5">
@@ -178,7 +174,7 @@ export default function HindiPage() {
           <p className="text-sm text-white/65 mb-6">
             पता: Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057। सोमवार से शनिवार, सुबह 9 से शाम 6 बजे।
           </p>
-          <Link to="/book" className="inline-flex items-center gap-2 rounded-xl bg-white text-midnight px-5 py-3 font-semibold hover:bg-gold hover:text-white transition-colors min-h-11">
+          <Link to="/book" className="inline-flex items-center gap-2 rounded-full bg-white text-midnight px-5 py-3 font-semibold hover:bg-gold hover:text-white transition-colors min-h-11">
             मुफ़्त सलाह का समय चुनें <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </section>

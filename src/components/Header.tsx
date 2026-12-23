@@ -4,13 +4,12 @@ import { MessageCircle, Search } from 'lucide-react'
 import { pageWhatsAppText, whatsappUrl } from '../lib/contact'
 
 /**
- * Primary navigation — six links (incl. Book, previously linked from almost
+ * Primary navigation — five links (incl. Book, previously linked from almost
  * nowhere) plus the WhatsApp CTA, single line at lg.
  * Secondary destinations live in the drawer and footer.
  */
 const navLinks = [
-  { to: '/services', label: 'Services' },
-  { to: '/guides', label: 'Guides' },
+  { to: '/services', label: 'Family goals' },
   { to: '/about', label: 'About' },
   { to: '/reviews', label: 'Reviews' },
   { to: '/book', label: 'Book a call' },
@@ -44,9 +43,8 @@ const Header = () => {
   const location = useLocation()
   const waHref = whatsappUrl(pageWhatsAppText(location.pathname))
 
-  // Pages with a dark ink background — nav text must be white when unscrolled
-  const darkPages = ['/reviews']
-  const isDarkPage = darkPages.includes(location.pathname)
+  // Home opens on the forest hero, so nav text is white until scrolled
+  const isDarkPage = location.pathname === '/'
 
   useEffect(() => {
     const handleResize = () => {
@@ -99,7 +97,7 @@ const Header = () => {
             : isScrolled
               ? 'bg-paper/90 backdrop-blur-md border-b border-border py-2'
               : isDarkPage
-                ? 'bg-ink/80 backdrop-blur-md py-3 border-b border-white/10'
+                ? 'bg-forest py-3 border-b border-transparent'
                 : 'bg-paper/80 backdrop-blur-md py-3 border-b border-transparent'
         }`}
       >
@@ -135,7 +133,7 @@ const Header = () => {
                 aria-current={isActive(link.to) ? 'page' : undefined}
                 className={`text-sm font-medium whitespace-nowrap transition-colors relative py-2 ${
                   isActive(link.to)
-                    ? 'text-emerald-deep'
+                    ? isLightHeader ? 'text-emerald-deep' : 'text-white'
                     : isLightHeader
                       ? 'text-ink/70 hover:text-emerald-deep'
                       : 'text-white/80 hover:text-white'

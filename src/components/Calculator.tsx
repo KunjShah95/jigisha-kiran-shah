@@ -55,7 +55,7 @@ const Calculator = () => {
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
 
           <div className="reveal-left">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] leading-[1.05] mb-4">
+            <h2 className="font-display text-4xl font-extrabold leading-[1] tracking-[-0.03em] text-ink lg:text-6xl mb-4">
               Find your family&rsquo;s <span className="text-emerald">security gap.</span>
             </h2>
             <p className="text-sm sm:text-base text-ink/60 mb-6 leading-relaxed max-w-lg">

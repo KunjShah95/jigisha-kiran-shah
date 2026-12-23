@@ -142,7 +142,7 @@ export default function GalleryPage() {
       <div className="container relative z-10">
         <div className="max-w-3xl mb-10">
           <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-gold-dark mb-3">Gallery</p>
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Stories in pictures</h1>
+          <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">Stories in pictures</h1>
           <p className="text-base lg:text-lg text-gray-600 leading-relaxed font-light">Moments from 22+ years of advising Ahmedabad families — each image carries a short story. Upload your own moment below; previews stay in this browser until you save them elsewhere.</p>
         </div>
 
@@ -178,9 +178,9 @@ export default function GalleryPage() {
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
                 <span>I confirm I have the subject's consent to publish this image and story (required).</span>
               </label>
-              <button type="button" onClick={handleAdd} disabled={!preview || !consent} className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11 disabled:opacity-40 disabled:cursor-not-allowed">Add to gallery</button>
+              <button type="button" onClick={handleAdd} disabled={!preview || !consent} className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-full hover:bg-gold active:scale-[0.98] transition-ui min-h-11 disabled:opacity-40 disabled:cursor-not-allowed">Add to gallery</button>
               {cloudName() && uploadPreset() && (
-                <button type="button" onClick={openCloudinaryWidget} className="inline-flex items-center justify-center px-6 py-3 bg-gold text-midnight text-sm font-bold rounded-xl hover:bg-gold-dark active:scale-[0.98] transition-ui min-h-11">
+                <button type="button" onClick={openCloudinaryWidget} className="inline-flex items-center justify-center px-6 py-3 bg-gold text-midnight text-sm font-bold rounded-full hover:bg-gold-dark active:scale-[0.98] transition-ui min-h-11">
                   Upload to Cloudinary
                 </button>
               )}

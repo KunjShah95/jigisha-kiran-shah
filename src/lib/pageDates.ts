@@ -30,7 +30,7 @@ export const STATIC_ROUTES: Array<{ path: string; updated: string; priority: num
   { path: '/resources', updated: '2026-12-20', priority: 0.7 },
   { path: '/calculators', updated: '2026-12-20', priority: 0.7 },
   { path: '/policy-card', updated: '2026-11-09', priority: 0.8 },
-  { path: '/blog', updated: '2026-12-15', priority: 0.7 },
+  { path: '/blog', updated: '2026-12-23', priority: 0.7 },
   { path: '/glossary', updated: '2026-11-22', priority: 0.7 },
   { path: '/gallery', updated: '2026-12-16', priority: 0.5 },
   { path: '/sitemap', updated: '2026-12-15', priority: 0.6 },
@@ -44,7 +44,7 @@ export const PAGE_UPDATED: Record<string, string> = Object.fromEntries(
 );
 
 /** Every area page shares one template; office-address H1s added 20 Dec 2026. */
-export const AREA_UPDATED = '2026-12-20';
+export const AREA_UPDATED = '2026-12-23';
 
 /**
  * A service page's date: its own `updated` in the data when the copy last

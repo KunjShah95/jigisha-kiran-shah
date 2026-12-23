@@ -4,7 +4,7 @@ import { Phone, MessageCircle, Calendar, Clock, CheckCircle2, Linkedin, Facebook
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import ScrollProgress from '../components/ScrollProgress';
 import { useSEO } from '../hooks/useSEO';
-import { SITE_URL, OG_IMAGE, PHONE_DISPLAY, REVIEW_URL, faqJsonLd } from '../lib/seo';
+import { SITE_URL, PHONE_DISPLAY, REVIEW_URL, faqJsonLd } from '../lib/seo';
 import { getPost, POSTS } from '../data/posts';
 import { whatsappUrl } from '../lib/contact';
 
@@ -21,6 +21,7 @@ export default function BlogPostPage() {
     path: post ? `/blog/${post.slug}` : '/blog',
     keywords: post ? `${post.targetQuery}, LIC advisor Jigisha Kiran Shah` : undefined,
     breadcrumbLabel: post ? post.title : undefined,
+    ogImage: post ? `${SITE_URL}/og/blog-${post.slug}.png` : undefined,
     noindex: !post,
     jsonLd: post
       ? [
@@ -31,7 +32,7 @@ export default function BlogPostPage() {
             mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${post.slug}` },
             headline: post.title,
             description: post.metaDescription,
-            image: OG_IMAGE,
+            image: `${SITE_URL}/og/blog-${post.slug}.png`,
             datePublished: post.date,
             dateModified: post.updated,
             // url must be a page about the author (Google's article guidelines);
@@ -45,6 +46,9 @@ export default function BlogPostPage() {
             },
             publisher: { '@id': `${SITE_URL}/#business` },
             inLanguage: 'en-IN',
+            ...(post.sources && {
+              citation: post.sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })),
+            }),
             about: { '@type': 'Thing', name: post.targetQuery },
             mentions: [
               { '@type': 'Organization', name: 'LIC of India', url: 'https://licindia.in/' },
@@ -62,15 +66,16 @@ export default function BlogPostPage() {
     return (
       <main className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream">
         <div className="container relative z-10 max-w-xl mx-auto text-center">
-          <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Story not found</h1>
+          <h1 className="text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">Story not found</h1>
           <p className="text-base text-gray-600 font-light mb-8">That story does not exist or was moved.</p>
-          <Link to="/blog" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">All stories &amp; guides</Link>
+          <Link to="/blog" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-full hover:bg-gold active:scale-[0.98] transition-ui min-h-11">All stories &amp; guides</Link>
         </div>
       </main>
     );
   }
 
-  const others = POSTS.filter((p) => p.slug !== post.slug);
+  const isStory = post.kind === 'story';
+  const others = POSTS.filter((p) => p.slug !== post.slug).slice(0, 5);
   const pageUrl = post ? `${SITE_URL}/blog/${post.slug}` : SITE_URL;
   const shareText = post ? `${post.title} — by Jigisha Kiran Shah` : '';
   const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
@@ -101,7 +106,7 @@ export default function BlogPostPage() {
         </nav>
 
         <header className="mb-10">
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-5 leading-tight">
+          <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
             {post.title}
           </h1>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-500">
@@ -147,7 +152,7 @@ export default function BlogPostPage() {
         </header>
 
         {post.answerSummary && (
-          <aside aria-label="Story takeaway" className="rounded-2xl border border-gold/25 bg-white px-5 py-4 mb-8">
+          <aside aria-label="At a glance" className="rounded-2xl border border-gold/25 bg-white px-5 py-4 mb-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-dark mb-2">At a glance</p>
             <p className="prose-justify text-sm lg:text-base leading-relaxed text-gray-700">{post.answerSummary}</p>
           </aside>
@@ -156,13 +161,43 @@ export default function BlogPostPage() {
         {post.sections.map((sec, i) => (
           <section key={i} className="mb-10">
             {sec.heading && (
-              <h2 className="text-2xl font-display font-bold text-midnight mb-4 mt-2">{sec.heading}</h2>
+              <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-4 mt-2">{sec.heading}</h2>
             )}
             {sec.paras.map((p, j) => (
               <p key={j} className="prose-justify text-[15px] lg:text-base text-gray-700 leading-relaxed font-light mb-5">
                 {p}
               </p>
             ))}
+            {sec.items && (
+              <ul className="list-disc space-y-3 pl-5 mb-6 text-[15px] lg:text-base text-gray-700 leading-relaxed font-light marker:text-gold-dark">
+                {sec.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+            {sec.table && (
+              <div className="my-7 overflow-x-auto rounded-2xl border border-border bg-white" tabIndex={0} role="region" aria-label={sec.heading}>
+                <table className="w-full min-w-[34rem] text-left text-sm">
+                  <thead className="border-b border-border">
+                    <tr>
+                      {sec.table.columns.map((c) => (
+                        <th key={c} scope="col" className="px-5 py-4 font-bold text-midnight">{c}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {sec.table.rows.map((row) => (
+                      <tr key={row[0]}>
+                        <th scope="row" className="px-5 py-3.5 align-top font-semibold text-midnight">{row[0]}</th>
+                        {row.slice(1).map((cell, c) => (
+                          <td key={c} className="px-5 py-3.5 align-top text-gray-700">{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
             {sec.quote && (
               <blockquote className="border-l-4 border-gold bg-white rounded-r-2xl px-6 py-5 my-7 shadow-sm">
                 <p className="font-display text-lg md:text-xl text-midnight italic mb-2">{sec.quote.text}</p>
@@ -223,7 +258,7 @@ export default function BlogPostPage() {
 
         {post.faqs && post.faqs.length > 0 && (
           <section className="mb-10">
-            <h2 className="text-2xl font-display font-bold text-midnight mb-4 mt-2">Questions about this story</h2>
+            <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-4 mt-2">{isStory ? 'Questions about this story' : 'Common questions'}</h2>
             <div className="space-y-4">
               {post.faqs.map((f) => (
                 <div key={f.q} className="bg-white border border-border rounded-2xl p-6">
@@ -235,10 +270,26 @@ export default function BlogPostPage() {
           </section>
         )}
 
+        {post.sources && (
+          <section className="mb-10">
+            <h2 className="text-lg font-display font-bold text-midnight mb-3">Sources</h2>
+            <ul className="space-y-2 text-sm">
+              {post.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-gold-dark underline underline-offset-4 hover:text-midnight">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <p className="text-xs text-gray-500 leading-relaxed border-t border-border pt-5 mb-10">
-          Names and identifying details have been changed. Figures are rounded and reflect the rates,
-          premiums and limits that applied at the time; LIC bonuses are not guaranteed and annuity rates
-          change. This is general information, not a recommendation for your situation. Get a current
+          {isStory
+            ? 'Names and identifying details have been changed. Figures are rounded and reflect the rates, premiums and limits that applied at the time; LIC bonuses are not guaranteed and annuity rates change. '
+            : 'Examples are illustrations and do not describe a client. Laws, rules and tax treatment change, so check the current position before you act. '}
+          This is general information, not a recommendation for your situation. Get a current
           quote and read the policy brochure before buying.
         </p>
 
@@ -262,15 +313,15 @@ export default function BlogPostPage() {
         </div>
 
         <p className="text-xs text-gray-400 leading-relaxed mb-10">
-          Names and identifying details in these stories have been changed to protect client privacy. Premiums,
-          payouts and illustrations mentioned are examples, not quotations; actual figures depend on age, health
+          {isStory && 'Names and identifying details in these stories have been changed to protect client privacy. '}
+          Premiums, payouts and illustrations mentioned are examples, not quotations; actual figures depend on age, health
           and plan terms. Plans referenced are LIC of India products; this page is an independent advisor&rsquo;s
           commentary and not an official LIC communication.
         </p>
 
         {others.length > 0 && (
           <div className="border-t border-border pt-8">
-            <h2 className="text-lg font-display font-bold text-midnight mb-4">More stories</h2>
+            <h2 className="text-lg font-display font-bold text-midnight mb-4">More to read</h2>
             <div className="flex flex-col gap-3">
               {others.map((p) => (
                 <Link

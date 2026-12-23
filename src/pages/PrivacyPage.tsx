@@ -32,7 +32,7 @@ export default function PrivacyPage() {
             {' · '}
             <span aria-current="page">Privacy Policy</span>
           </nav>
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-3">Privacy Policy</h1>
+          <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-3">Privacy Policy</h1>
           <p className="text-sm text-gray-500">Last updated: {UPDATED}</p>
         </header>
 

@@ -41,7 +41,7 @@ export function buildLlmsTxt(today: string): string {
     (g) => `- [${g.seoTitle}](${abs(guidePath(g))}): ${oneLine(g.metaDescription)}`,
   ).join('\n');
 
-  const postLines = POSTS.map(
+  const postLines = (kind: 'story' | 'article') => POSTS.filter((p) => p.kind === kind).map(
     (p) => `- [${p.seoTitle}](${abs(`/blog/${p.slug}`)}): ${oneLine(p.metaDescription)} (updated ${p.updated})`,
   ).join('\n');
 
@@ -82,8 +82,11 @@ ${areaLines}
 ## Plan comparisons and persona guides
 ${guideLines}
 
-## Client stories with worked numbers
-${postLines}
+## Detailed articles: claims, nominees, home loans, creditors, riders, first policy (sources listed on each page)
+${postLines('article')}
+
+## Client stories with worked numbers (names changed)
+${postLines('story')}
 
 ## Reference pages
 - [हिंदी में टर्म इंश्योरेंस सलाह](${abs('/hi')}): अहमदाबाद और गुजरात में टर्म इंश्योरेंस, कितना कवर चाहिए, LIC Tech Term और Jeevan Amar।
@@ -168,7 +171,7 @@ export function buildLlmsFullTxt(today: string): string {
     ['/services', 'all LIC plans and services'],
     ['/areas', 'areas served index'],
     ['/guides', 'plan comparison hub'],
-    ['/blog', 'client stories'],
+    ['/blog', 'client stories and detailed explainers'],
     ['/about', 'advisor profile, MDRT, 22-year history'],
     ['/reviews', 'Google reviews and video testimonials'],
     ['/book', 'live consultation slots'],

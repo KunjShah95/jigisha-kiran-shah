@@ -8,15 +8,14 @@ import { AREA_UPDATED, formatPageDate } from '../lib/pageDates';
 import { AREAS, getArea } from '../data/areas';
 import { whatsappUrl } from '../lib/contact';
 import CallbackCard from '../components/CallbackCard';
-import { AREA_PLANS } from '../data/areaPlans';
 import ShareButtons from '../components/ShareButtons';
 
 const SERVICES = [
-  'Term Life Insurance (Tech Term, Jeevan Amar)',
-  'Retirement & Pension (Jeevan Akshay VII, Jeevan Umang)',
-  'Child Education (Jeevan Tarun, Children\u2019s Money Back)',
-  'Endowment & Money-Back (Jeevan Labh, Bima Shree)',
-  'Health & Cancer Cover (Health Shield 907, New Cancer Cover 908)',
+  'Term Life Insurance',
+  'Retirement & Pension',
+  'Child Education',
+  'Endowment & Money-Back',
+  'Health & Cancer Cover',
   'Claims assistance & policy servicing',
 ];
 
@@ -93,9 +92,9 @@ export default function AreaPage() {
     return (
       <main className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream">
         <div className="container relative z-10 max-w-xl mx-auto text-center">
-          <h1 className="text-center text-3xl md:text-4xl font-display font-medium text-midnight mb-4">Area not found</h1>
+          <h1 className="text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">Area not found</h1>
           <p className="text-base text-gray-600 font-light mb-8">That service area does not exist.</p>
-          <Link to="/areas" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-xl hover:bg-gold active:scale-[0.98] transition-ui min-h-11">See all areas served</Link>
+          <Link to="/areas" className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-full hover:bg-gold active:scale-[0.98] transition-ui min-h-11">See all areas served</Link>
         </div>
       </main>
     );
@@ -114,7 +113,7 @@ export default function AreaPage() {
             {' \u00b7 '}
             <span aria-current="page">{area.name}</span>
           </nav>
-          <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
+          <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
             {area.h1 ?? `LIC Advisor in ${area.name}, Ahmedabad`}
           </h1>
           <p className="text-sm text-gray-500 mb-4">
@@ -127,7 +126,7 @@ export default function AreaPage() {
           <div className="flex flex-wrap gap-3 mt-6">
             <a
               href="tel:+919824025435"
-              className="inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-6 rounded-xl text-sm hover:bg-midnight-light transition-colors min-h-11"
+              className="inline-flex items-center gap-2 bg-midnight text-white font-bold py-3 px-6 rounded-full text-sm hover:bg-midnight-light transition-colors min-h-11"
             >
               <Phone className="w-5 h-5" aria-hidden="true" /> Call {PHONE_DISPLAY}
             </a>
@@ -136,7 +135,7 @@ export default function AreaPage() {
               data-cta="area-whatsapp"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-xl text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
+              className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-6 rounded-full text-sm hover:bg-whatsapp-dark transition-colors min-h-11"
             >
               <MessageCircle className="w-5 h-5" aria-hidden="true" /> WhatsApp
             </a>
@@ -144,7 +143,7 @@ export default function AreaPage() {
               href={REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white border border-border text-midnight font-bold py-3 px-6 rounded-xl text-sm hover:border-gold/40 transition-colors min-h-11"
+              className="inline-flex items-center gap-2 bg-white border border-border text-midnight font-bold py-3 px-6 rounded-full text-sm hover:border-gold/40 transition-colors min-h-11"
             >
               <Star className="w-5 h-5 text-gold-dark" aria-hidden="true" /> 5.0★ Google Reviews
             </a>
@@ -165,7 +164,7 @@ export default function AreaPage() {
       <section className="py-10 lg:py-14 bg-white">
         <div className="container grid lg:grid-cols-2 gap-8 items-start">
           <div>
-            <h2 className="text-2xl font-display font-bold text-midnight mb-4">
+            <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-4">
               LIC plans for {area.name} families
             </h2>
             <ul className="space-y-3">
@@ -180,29 +179,9 @@ export default function AreaPage() {
               to="/services"
               className="group/link inline-flex items-center gap-2 mt-6 text-sm font-bold text-gold-dark"
             >
-              Compare all LIC plans <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
+              See family goals explained <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5" aria-hidden="true" />
             </Link>
-            {AREA_PLANS[area.slug]?.length ? (
-              <>
-                <h2 className="text-2xl font-display font-bold text-midnight mt-10 mb-4">
-                  What {area.name} families ask about most
-                </h2>
-                <ul className="space-y-4">
-                  {AREA_PLANS[area.slug].map((plan) => (
-                    <li key={plan.label} className="flex items-start gap-3 text-gray-600">
-                      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0" />
-                      <span>
-                        <Link to={plan.to} className="font-bold text-midnight hover:text-gold-dark underline-offset-2 hover:underline">
-                          {plan.label}
-                        </Link>{' '}
-                        — <span className="font-light">{plan.why}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
-            <h2 className="text-2xl font-display font-bold text-midnight mt-10 mb-4">
+            <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mt-10 mb-4">
               {area.name}: nearby landmarks & reach
             </h2>
             <ul className="flex flex-wrap gap-2 mb-4">
@@ -215,7 +194,7 @@ export default function AreaPage() {
             <p className="prose-justify text-gray-600 leading-relaxed font-light">{area.commute}</p>
           </div>
           <div>
-            <h2 className="text-2xl font-display font-bold text-midnight mb-4">
+            <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-4">
               Office &amp; directions
             </h2>
             <div className="rounded-2xl overflow-hidden border border-border shadow-sm">
@@ -261,7 +240,7 @@ export default function AreaPage() {
 
       <section className="py-10 lg:py-14 bg-cream">
         <div className="container max-w-3xl">
-          <h2 className="text-2xl font-display font-bold text-midnight mb-6">
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-6">
             {area.name} — common questions
           </h2>
           <div className="space-y-4">

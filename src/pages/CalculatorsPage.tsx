@@ -12,15 +12,15 @@ type Tab = 'retirement' | 'education';
 const FAQS: { q: string; a: string }[] = [
   {
     q: 'How does an LIC pension calculator work?',
-    a: 'It works backwards from the monthly pension you want. At an annuity rate of about 6%, every ₹1,000 a month needs roughly ₹2 lakh of corpus paid as a single premium — so ₹10,000 a month needs about ₹20 lakh, ₹25,000 needs about ₹50 lakh, and ₹50,000 needs about ₹1 crore. LIC then quotes the exact single premium for your age and the option you choose (single life, joint life, return of purchase price) on plans such as Jeevan Akshay VII.',
+    a: 'It works backwards from the monthly pension you want. At an annuity rate of about 6%, every ₹1,000 a month needs roughly ₹2 lakh of corpus paid as a single premium — so ₹10,000 a month needs about ₹20 lakh, ₹25,000 needs about ₹50 lakh, and ₹50,000 needs about ₹1 crore. LIC then quotes the exact single premium for your age and the option you choose (single life, joint life, return of purchase price) on plans such as LIC pension.',
   },
   {
     q: 'How much corpus do I need for a monthly pension?',
-    a: 'At an annuity rate of about 6%, every ₹1,000 of monthly pension needs roughly ₹2 lakh of corpus, so ₹30,000 a month needs about ₹60 lakh. The retirement calculator above adds inflation and the years the money must last; LIC then gives an exact Jeevan Akshay VII quote for your age and options.',
+    a: 'At an annuity rate of about 6%, every ₹1,000 of monthly pension needs roughly ₹2 lakh of corpus, so ₹30,000 a month needs about ₹60 lakh. The retirement calculator above adds inflation and the years the money must last; LIC then gives an exact LIC pension quote for your age and options.',
   },
   {
     q: 'How much should I save for my child’s education?',
-    a: 'Enter the course cost today, the years left and an education inflation of 8–10%. The calculator shows the future cost and the monthly saving needed to close the gap. A LIC Jeevan Tarun or Children’s Money Back plan can fund a defined share of it, with term cover on the earning parent kept separate.',
+    a: 'Enter the course cost today, the years left and an education inflation of 8–10%. The calculator shows the future cost and the monthly saving needed to close the gap. A LIC child or Children’s Money Back plan can fund a defined share of it, with term cover on the earning parent kept separate.',
   },
   {
     q: 'Is this a term insurance calculator?',
@@ -137,8 +137,7 @@ const EducationCalc = () => {
         <Result label="Monthly SIP needed now" value={monthlySip} highlight />
         <p className="text-[11px] text-white/60 font-light pt-2 border-t border-white/10">
           Illustrative only. Match the plan's maturity year to the milestone year; consider a
-          premium-waiver rider so the goal survives the parent. Jigisha can size a Jeevan
-          Tarun / Children's Money Back plan to a share of this number.
+          premium waiver rider if the policy is on your child&rsquo;s life. Jigisha can size a plan to a share of this number.
         </p>
       </div>
     </div>
@@ -186,13 +185,13 @@ export default function CalculatorsPage() {
     <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
       <div aria-hidden="true" className="dot-grid" />
       <div className="container relative z-10">
-        <h1 className="text-3xl md:text-4xl font-display font-medium text-midnight mb-4">
+        <h1 className="mx-auto text-center text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
           Retirement &amp; Child-Education Corpus Calculators
         </h1>
-        <p className="text-base lg:text-lg text-gray-600 mb-8 leading-relaxed font-light max-w-3xl">
+        <p className="text-base lg:text-lg text-gray-600 mb-8 leading-relaxed font-light max-w-3xl mx-auto text-center">
           Two quick, transparent calculators so you can see the size of the goal before you
-          choose a plan. Numbers are illustrative — Jigisha can size a Jeevan Akshay VII
-          pension or a Jeevan Tarun education plan to your number in a free review.
+          choose a plan. Numbers are illustrative — Jigisha can size a pension
+          pension or a child education plan to your number in a free review.
         </p>
 
         <div className="flex gap-2 mb-8" role="tablist" aria-label="Calculator type">
@@ -200,7 +199,7 @@ export default function CalculatorsPage() {
             role="tab"
             aria-selected={tab === 'retirement'}
             onClick={() => setTab('retirement')}
-            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-ui min-h-11 ${tab === 'retirement' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
+            className={`inline-flex items-center gap-2 px-5 py-3 rounded-full font-bold text-sm transition-ui min-h-11 ${tab === 'retirement' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
           >
             <PiggyBank className="w-4 h-4" aria-hidden="true" /> Retirement corpus
           </button>
@@ -208,7 +207,7 @@ export default function CalculatorsPage() {
             role="tab"
             aria-selected={tab === 'education'}
             onClick={() => setTab('education')}
-            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-ui min-h-11 ${tab === 'education' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
+            className={`inline-flex items-center gap-2 px-5 py-3 rounded-full font-bold text-sm transition-ui min-h-11 ${tab === 'education' ? 'bg-midnight text-white' : 'bg-white border border-border text-midnight hover:border-gold/40'}`}
           >
             <GraduationCap className="w-4 h-4" aria-hidden="true" /> Child education corpus
           </button>
@@ -219,13 +218,13 @@ export default function CalculatorsPage() {
         </div>
 
         <div className="mt-10 max-w-3xl">
-          <h2 className="text-2xl font-display font-bold text-midnight mb-3">
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-3">
             LIC pension calculator: corpus for a monthly pension
           </h2>
           <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
             The short answer: at an annuity rate of about 6%, every ₹1,000 of monthly pension needs
             roughly ₹2 lakh of corpus as a single premium. LIC&rsquo;s exact quote for a plan such as
-            Jeevan Akshay VII depends on your age and the option you choose, so treat this table as
+            LIC pension depends on your age and the option you choose, so treat this table as
             the size of the goal, not a quote.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-border bg-white">
@@ -280,7 +279,7 @@ export default function CalculatorsPage() {
         />
 
         <div className="mt-12 max-w-3xl">
-          <h2 className="text-2xl font-display font-bold text-midnight mb-6">
+          <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-6">
             Calculator questions
           </h2>
           <div className="space-y-4">
