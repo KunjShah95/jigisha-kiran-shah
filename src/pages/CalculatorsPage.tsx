@@ -137,7 +137,7 @@ const EducationCalc = () => {
         <Result label="Monthly SIP needed now" value={monthlySip} highlight />
         <p className="text-[11px] text-white/60 font-light pt-2 border-t border-white/10">
           Illustrative only. Match the plan's maturity year to the milestone year; consider a
-          premium-waiver rider so the goal survives the parent. Jigisha can size a child / Children's Money Back plan to a share of this number.
+          premium waiver rider if the policy is on your child&rsquo;s life. Jigisha can size a plan to a share of this number.
         </p>
       </div>
     </div>

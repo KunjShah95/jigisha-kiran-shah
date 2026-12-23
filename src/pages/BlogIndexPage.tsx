@@ -3,7 +3,7 @@ import { ArrowRight, Clock, Calendar } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useSEO } from '../hooks/useSEO';
 import { useSpotlight } from '../hooks/useSpotlight';
-import { SITE_URL, OG_IMAGE } from '../lib/seo';
+import { SITE_URL } from '../lib/seo';
 import { POSTS } from '../data/posts';
 
 const fmt = (iso: string) =>
@@ -30,7 +30,7 @@ export default function BlogIndexPage() {
           '@type': 'BlogPosting',
           headline: p.title,
           url: `${SITE_URL}/blog/${p.slug}`,
-          image: OG_IMAGE,
+          image: `${SITE_URL}/og/blog-${p.slug}.png`,
           datePublished: p.date,
           dateModified: p.updated,
           author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Jigisha Kiran Shah', url: `${SITE_URL}/about` },

@@ -4,7 +4,7 @@ import { Phone, MessageCircle, Calendar, Clock, CheckCircle2, Linkedin, Facebook
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import ScrollProgress from '../components/ScrollProgress';
 import { useSEO } from '../hooks/useSEO';
-import { SITE_URL, OG_IMAGE, PHONE_DISPLAY, REVIEW_URL, faqJsonLd } from '../lib/seo';
+import { SITE_URL, PHONE_DISPLAY, REVIEW_URL, faqJsonLd } from '../lib/seo';
 import { getPost, POSTS } from '../data/posts';
 import { whatsappUrl } from '../lib/contact';
 
@@ -21,6 +21,7 @@ export default function BlogPostPage() {
     path: post ? `/blog/${post.slug}` : '/blog',
     keywords: post ? `${post.targetQuery}, LIC advisor Jigisha Kiran Shah` : undefined,
     breadcrumbLabel: post ? post.title : undefined,
+    ogImage: post ? `${SITE_URL}/og/blog-${post.slug}.png` : undefined,
     noindex: !post,
     jsonLd: post
       ? [
@@ -31,7 +32,7 @@ export default function BlogPostPage() {
             mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${post.slug}` },
             headline: post.title,
             description: post.metaDescription,
-            image: OG_IMAGE,
+            image: `${SITE_URL}/og/blog-${post.slug}.png`,
             datePublished: post.date,
             dateModified: post.updated,
             // url must be a page about the author (Google's article guidelines);
@@ -45,6 +46,9 @@ export default function BlogPostPage() {
             },
             publisher: { '@id': `${SITE_URL}/#business` },
             inLanguage: 'en-IN',
+            ...(post.sources && {
+              citation: post.sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })),
+            }),
             about: { '@type': 'Thing', name: post.targetQuery },
             mentions: [
               { '@type': 'Organization', name: 'LIC of India', url: 'https://licindia.in/' },

@@ -43,7 +43,7 @@ export const OFFER_CATALOG = [
   { name: 'Kanyadaan planning', slug: 'kanyadaan', summary: 'Saving from a daughter’s childhood towards a fixed year, with cover if a parent dies.' },
   { name: 'Term life insurance', slug: 'term-insurance', summary: 'A large sum for your family if you die during the term.' },
   { name: 'Retirement and pension plans', slug: 'retirement', summary: 'Savings turned into monthly income for life.' },
-  { name: 'Child education plans', slug: 'child-education', summary: 'Money timed to college years, with a waiver option if a parent dies.' },
+  { name: 'Child education plans', slug: 'child-education', summary: 'Money timed to college years, with an optional waiver rider if the paying parent dies.' },
   { name: 'Endowment and savings plans', slug: 'wealth-creation', summary: 'Disciplined saving to a fixed date, with life cover.' },
   { name: 'Money-back plans', slug: 'money-back', summary: 'Part payments along the way, with life cover.' },
   { name: 'Health and cancer cover', slug: 'health-insurance', summary: 'LIC health cover explained beside your existing mediclaim.' },

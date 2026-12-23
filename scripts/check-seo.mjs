@@ -105,6 +105,13 @@ for (const loc of locs) {
     }
   }
 
+  // A share card that 404s shows an empty preview on WhatsApp and LinkedIn.
+  const ogImage = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/)?.[1];
+  if (!ogImage) fail(`${clean}: missing og:image`);
+  else if (ogImage.startsWith(SITE) && !existsSync(join(DIST, new URL(ogImage).pathname))) {
+    fail(`${clean}: og:image ${ogImage} does not exist (for blog posts run: node scripts/og-cards.mjs)`);
+  }
+
   if (html.includes('name="robots" content="noindex')) fail(`${clean}: sitemap URL is marked noindex`);
 
   // Authorship (E-E-A-T, and how AI engines attribute advice): every guide and

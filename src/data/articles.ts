@@ -715,4 +715,290 @@ export const ARTICLES: Post[] = [
       },
     ],
   },
+  {
+    ...postMeta('life-insurance-riders-explained'),
+    seoTitle: 'Life Insurance Riders Explained: Which Add-Ons Are Worth It?',
+    metaDescription:
+      'Accident, disability, critical illness and premium waiver riders in plain words: what each one pays for, what it leaves out, and what to ask before you add one.',
+    updated: '2026-12-23',
+    answerSummary:
+      'A rider is an add-on to a life policy that pays for one specific event, such as an accident or a listed illness, for an extra premium. Get enough basic cover first. For many earners an accident and disability rider comes next. Riders generally stop if the main policy lapses.',
+    sections: [
+      {
+        paras: [
+          'At the end of an insurance form there is often a short list of extras. Accident. Disability. Critical illness. Premium waiver. Each costs a little more, and there is rarely time to ask what they do.',
+          'Some of them solve a real problem. Others repeat cover you already have. Here is how to tell the difference.',
+        ],
+      },
+      {
+        heading: 'What is a rider in life insurance?',
+        paras: [
+          'A rider is an optional benefit attached to a main policy. You pay an extra premium, and it pays only if its own event happens. It cannot be bought alone, and which riders you can add depends on the main policy.',
+          'LIC’s documents also make clear that a rider does not build up value of its own. If the policy lapses, the rider benefit stops, and it can be revived only together with the main policy.',
+        ],
+      },
+      {
+        heading: 'The four common types, side by side',
+        paras: ['Names and conditions differ between insurers. Use this table to understand the purpose, then read the rider’s own brochure.'],
+        table: {
+          columns: ['Rider', 'When it pays', 'Common gap'],
+          rows: [
+            ['Accidental death', 'Death caused by an accident, on top of the main cover', 'Pays nothing extra for death from illness'],
+            ['Accident and disability', 'Accidental death, or lasting total disability from an accident', 'Partial or temporary injury is often not covered'],
+            ['Critical illness', 'Diagnosis of an illness on a fixed list', 'Illnesses off the list, early stages and a waiting period'],
+            ['Premium waiver', 'Future premiums are waived if the person paying dies', 'May not cover job loss, illness or disability'],
+          ],
+        },
+      },
+      {
+        heading: 'Which rider should you consider first?',
+        paras: [
+          'Start with the main cover, because it pays whatever the cause of death, subject to the policy’s terms. An accident rider for ₹50 lakh is no replacement for ₹50 lakh of missing life cover.',
+          'After that, think about disability. A person who can no longer work still needs food, medicine and care, while the salary has stopped. Ordinary life cover does not pay in that situation. If you ride a two-wheeler to work, drive long distances or work with machines, look at this rider closely.',
+          'A premium waiver matters most when a parent pays for a policy on a child’s life. It is usually optional, so it works only if it was added and paid for. If the parent then dies, the remaining premiums are waived and the policy can carry on.',
+        ],
+      },
+      {
+        heading: 'Is a critical illness rider the same as health insurance?',
+        paras: [
+          'No. A mediclaim generally pays hospital bills. A critical illness benefit pays a fixed amount when a listed illness is diagnosed and the conditions are met. You can use that money for anything, including the months when you cannot work.',
+          'If you have to choose one, a good family mediclaim normally comes first, because hospital bills are far more common than a claim on a fixed list of illnesses.',
+        ],
+      },
+      {
+        heading: 'Seven questions before you add a rider',
+        paras: ['Ask these with the rider brochure open.'],
+        items: [
+          'What exact event triggers the payment?',
+          'What is excluded? Ask about alcohol, adventure sports and existing illnesses.',
+          'Is there a waiting period, or a number of days within which death or disability must follow an accident?',
+          'Until what age does the rider run? It can end before the main policy does.',
+          'Is the rider amount paid in addition to the main cover?',
+          'What is the rider premium each year, shown separately?',
+          'Can I add it later, or only when I buy the policy?',
+        ],
+        takeaway: [
+          'Basic life cover first, riders second.',
+          'Disability is the gap most families overlook.',
+          'A critical illness benefit does not replace a mediclaim.',
+          'A rider stops when the main policy lapses.',
+          'Adding a rider later can start a new three-year period under Section 45 for that rider.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: 'LIC sales brochure showing rider, grace period and revival terms (July 2025)',
+        url: 'https://licindia.in/documents/20121/1319704/LICs-New+Jeevan+Anand+sales+brochure+Eng_11072025.pdf/c557d941-c747-e31d-71e8-54ee25313fb1?t=1752225367341',
+      },
+      INSURANCE_ACT_45,
+    ],
+    related: [
+      { label: 'Health cover and mediclaim', to: '/services/health-insurance' },
+      { label: 'Term insurance explained', to: '/services/term-insurance' },
+      { label: 'What to check on a new policy', to: '/blog/policy-bond-free-look-period-checklist' },
+    ],
+    faqs: [
+      {
+        q: 'Can I buy a rider without a life insurance policy?',
+        a: 'No. A rider is attached to a main policy and cannot be bought alone. If you only want accident cover, ask about a separate personal accident policy from a general insurer.',
+      },
+      {
+        q: 'What happens to a rider if my policy lapses?',
+        a: 'The rider benefit stops when the policy lapses, and LIC’s documents say riders do not acquire a paid-up value. A rider can be revived only along with the main policy.',
+      },
+    ],
+  },
+  {
+    ...postMeta('life-insurance-for-homemakers'),
+    seoTitle: 'Life Insurance for Homemakers: Does a Housewife Need Cover?',
+    metaDescription:
+      'A homemaker earns no salary, but replacing her work costs money every month. How to estimate the amount, how insurers set limits, and what to arrange first.',
+    updated: '2026-12-23',
+    answerSummary:
+      'Yes, cover for a homemaker can make sense when young children or elders depend on her care. Add up what the family would pay for that care and multiply by the years it is needed. Insurers usually link her limit to her husband’s cover, so his policy generally has to come first.',
+    sections: [
+      {
+        paras: [
+          '“She does not earn, so why insure her?” It is an honest question, and it has a practical answer. Ask what it would cost to hire someone for everything she does in a week.',
+          'Cooking, school runs, homework, a parent’s medicines, a sick child at two in the morning. The family does not receive a salary slip for this work. It would certainly receive the bills.',
+        ],
+      },
+      {
+        heading: 'Does a homemaker need life insurance?',
+        paras: [
+          'It depends on who relies on her. If there are small children or elderly parents at home, her death would bring new monthly costs, and the husband may have to cut his working hours. Cover helps to pay for that.',
+          'If the children are grown up and nobody depends on her daily care, the need is much smaller. A good mediclaim and an emergency fund may do more for the family.',
+        ],
+      },
+      {
+        heading: 'How much cover? A simple way to estimate it',
+        paras: [
+          'List the services you would have to pay for, using prices in your own area. Multiply by twelve months, and then by the number of years until the youngest child is independent.',
+          'Here is an illustration for a home with children aged 6 and 9. The monthly figures are assumptions, so replace them with your own.',
+        ],
+        numbers: [
+          { label: 'Cook and household help', value: '₹12,000' },
+          { label: 'Child care after school', value: '₹10,000' },
+          { label: 'Tuition and school transport', value: '₹6,000' },
+          { label: 'Monthly total', value: '₹28,000' },
+          { label: 'Yearly total', value: '₹3.36 L' },
+          { label: 'Over 12 years, before price rises', value: '≈ ₹40 L' },
+        ],
+      },
+      {
+        heading: 'How do insurers decide the limit?',
+        paras: [
+          'Because there is no salary to measure, insurers usually look at the household’s income and at the cover the husband already has. A common approach reported in the press is to allow her up to half of his cover, with an upper limit. Some insurers now offer cover that does not depend on his policy.',
+          'These are company rules, not law, and they change. Ask for the current limit, the documents needed and whether a medical test is required before you plan around a number.',
+          'This also gives you the right order. If the husband is under-insured, fix that first. His income supports the household, and his cover may decide how much she can get.',
+        ],
+      },
+      {
+        heading: 'Three mistakes to avoid',
+        paras: ['Each of these is common, and each is easy to correct.'],
+        items: [
+          'Buying a small savings policy in her name and calling it protection. Check what it would pay on death, not only at maturity.',
+          'Leaving the nominee blank or out of date. If the children are under 18, appoint an adult to receive the money for them.',
+          'Keeping her out of the paperwork. She should know every policy in the house, where it is kept and whom to call. She is often the person who will have to make a claim.',
+        ],
+      },
+      {
+        heading: 'If she works part-time or runs a business from home',
+        paras: [
+          'Tailoring, tuition, tiffin service or online sales all count as income. Declare it correctly and keep records. Income tax returns, where she files them, can support an application for cover in her own right.',
+        ],
+        takeaway: [
+          'Insure the cost of replacing her work, for the years it is needed.',
+          'The main earner’s cover comes first.',
+          'Limits for homemakers are set by each insurer, so ask before you plan.',
+          'Make sure she knows about every policy in the family.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: 'Business Standard: term cover for homemakers',
+        url: 'https://www.business-standard.com/article/pf/life-insurance-homemakers-must-have-a-term-cover-of-least-rs-20-50-lakh-122051800590_1.html',
+      },
+      INSURANCE_ACT_39,
+    ],
+    related: [
+      { label: 'Plan your family’s protection', to: '/services/family-financial-protection' },
+      { label: 'Check how much cover you need', to: '/protection-check' },
+      { label: 'Make a family policy card', to: '/policy-card' },
+    ],
+    faqs: [
+      {
+        q: 'Can a housewife buy term insurance without income proof?',
+        a: 'Often yes. Insurers commonly assess the household’s income and the husband’s existing cover in place of her own salary. The documents and limits differ between insurers, so confirm the current rules before applying.',
+      },
+      {
+        q: 'How much life cover should a homemaker have?',
+        a: 'Estimate the monthly cost of the care and work she provides, and multiply it by the years your family will need it. In our illustration, ₹28,000 a month for 12 years comes to about ₹40 lakh before price rises.',
+      },
+    ],
+  },
+  {
+    ...postMeta('first-life-insurance-policy-at-25'),
+    seoTitle: 'First Life Insurance Policy at 25: Do You Need One Yet?',
+    metaDescription:
+      'Just started earning? When life insurance makes sense in your twenties, when it can wait, what age does to the premium, and what to avoid buying in a hurry.',
+    updated: '2026-12-23',
+    answerSummary:
+      'If someone depends on your income or would have to repay your loan, you need life cover now. If nobody does, build an emergency fund and get health cover first. Term cover is cheaper when you are young and healthy, but avoid a long savings policy you may not be able to continue.',
+    sections: [
+      {
+        paras: [
+          'The first salary arrives, and so does the advice. An uncle knows an agent. A colleague needs to save tax before March. By April you own a 20-year policy that nobody explained.',
+          'You can do this more calmly. Three questions will tell you whether you need cover this year.',
+        ],
+      },
+      {
+        heading: 'Do you need life insurance at 25?',
+        paras: ['Answer these honestly. One yes is enough to take life cover seriously.'],
+        items: [
+          'Do your parents, a spouse or a sibling rely on your salary?',
+          'Is there an education or personal loan that a parent has co-signed?',
+          'Will you marry, have children or take a home loan in the next few years?',
+        ],
+      },
+      {
+        heading: 'When it can wait',
+        paras: [
+          'If nobody depends on you and you have no loans, life insurance is not the first thing to buy. Put aside three to six months of expenses. Get health cover of your own as well, because the cover from your employer usually ends when you leave the job.',
+          'Come back to life cover when something changes. A loan or a wedding date is a good reminder.',
+        ],
+      },
+      {
+        heading: 'What does age do to the premium?',
+        paras: [
+          'Two things raise the price of term cover: age and health. An older LIC term brochure shows the pattern clearly. For ₹50 lakh of cover over 20 years, a non-smoking man paid nearly twice as much a year if he started at 40 instead of 30.',
+          'Those rates are from an old brochure and are not a quote. What matters is the shape: the rise is slow in your twenties and steep later. A new illness can matter even more than a birthday, because it may bring a higher premium or a refusal.',
+        ],
+        numbers: [
+          { label: 'Start at 20', value: '₹4,356 a year' },
+          { label: 'Start at 30', value: '₹5,940 a year' },
+          { label: 'Start at 40', value: '₹11,475 a year' },
+        ],
+      },
+      {
+        heading: 'How much cover, and for how long?',
+        paras: [
+          'A common starting point is 10 to 15 times your yearly income, plus loans. On a salary of ₹5 lakh with a ₹6 lakh education loan, that means ₹56 lakh to ₹81 lakh.',
+          'Choose a term that lasts until you expect to stop working or have no dependants. A policy that ends at 45 can leave you buying again when cover is expensive.',
+          'You do not have to get it perfect. Review the amount after marriage, a child or a home loan.',
+        ],
+      },
+      {
+        heading: 'What to avoid in your first year of work',
+        paras: ['Most regrets come from hurry.'],
+        items: [
+          'Buying only to save tax. Under the new tax regime the Section 80C deduction is generally not available, so check which regime you use.',
+          'Signing up for a yearly premium that you could not pay after losing a job. Stopping a savings policy early usually costs you money.',
+          'Treating a savings policy as full protection. Look at what it would pay your family on death.',
+          'Hiding smoking or an old illness to get a lower price. It puts the claim at risk.',
+          'Buying as a favour to a relative. Ask for the illustration, take it home and read it.',
+        ],
+      },
+      {
+        heading: 'A simple order to follow',
+        paras: ['If you want a plan you can finish in a month, use this order.'],
+        items: [
+          'Start an emergency fund.',
+          'Get your own health cover.',
+          'Take term cover if anyone depends on you or your loans are shared.',
+          'Then save for goals with a date, using an amount you can keep up.',
+          'Name a nominee and tell them where the papers are.',
+        ],
+        takeaway: [
+          'Dependants or shared loans mean you need cover now.',
+          'No dependants? Emergency fund and health cover come first.',
+          'Young and healthy is the cheapest time to buy term cover.',
+          'Never sign a long commitment because March is close.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: 'LIC term plan brochure with sample premiums by age (older rates)',
+        url: 'https://licindia.in/documents/d/guest/sales-brochure-lic-s-jeevan-amar-1-',
+      },
+    ],
+    related: [
+      { label: 'Term insurance explained', to: '/services/term-insurance' },
+      { label: 'Check how much cover you need', to: '/protection-check' },
+      { label: 'LIC and income tax', to: '/guides/lic-tax-benefit-80c-section-123' },
+    ],
+    faqs: [
+      {
+        q: 'Is 25 too early to buy life insurance?',
+        a: 'Not if someone depends on your income or shares your loans. Term cover also tends to cost less when you are young and healthy. If nobody depends on you, an emergency fund and health cover should come first.',
+      },
+      {
+        q: 'How much term insurance should a 25-year-old take?',
+        a: 'A common starting point is 10 to 15 times yearly income plus loans. With a ₹5 lakh salary and a ₹6 lakh education loan, that is roughly ₹56 lakh to ₹81 lakh. Review it after marriage, a child or a home loan.',
+      },
+    ],
+  },
 ];

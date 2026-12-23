@@ -363,7 +363,7 @@ export default function ServicePage() {
             >
               <span>
                 <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-gold mb-1">
-                  Related story
+                  Related reading
                 </span>
                 <span className="font-bold text-white group-hover:text-gold transition-colors">
                   {meta.relatedPost.label}
@@ -371,6 +371,20 @@ export default function ServicePage() {
               </span>
               <ArrowRight className="w-5 h-5 text-gold shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </Link>
+          )}
+          {meta.articles && (
+            <nav aria-label="Articles on this topic" className="mt-6 rounded-2xl border border-border bg-white p-5">
+              <h2 className="font-display text-lg font-bold text-midnight">Read more on this topic</h2>
+              <ul className="mt-2">
+                {meta.articles.map((a) => (
+                  <li key={a.to}>
+                    <Link to={a.to} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold-dark underline underline-offset-4 hover:text-midnight">
+                      {a.label}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           )}
           <div className="mt-10 grid md:grid-cols-2 gap-4">
             <div className="bg-white rounded-2xl border border-border p-5">

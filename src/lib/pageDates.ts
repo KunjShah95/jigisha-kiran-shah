@@ -44,7 +44,7 @@ export const PAGE_UPDATED: Record<string, string> = Object.fromEntries(
 );
 
 /** Every area page shares one template; office-address H1s added 20 Dec 2026. */
-export const AREA_UPDATED = '2026-12-20';
+export const AREA_UPDATED = '2026-12-23';
 
 /**
  * A service page's date: its own `updated` in the data when the copy last

@@ -37,6 +37,8 @@ export interface ServicePageMeta {
   intro: string[];
   faqs: Array<{ q: string; a: string }>;
   relatedPost?: { label: string; to: string };
+  /** Blog articles that go deeper on this page's topic. */
+  articles?: { label: string; to: string }[];
   /** Reuse another service's plan cards (services.ts id) for keyword/area pages. */
   productsFrom?: string;
   /** Process blocks. Rendered instead of plan cards when there are no products. */
@@ -56,7 +58,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
     keywords: 'kanyadaan planning Ahmedabad, daughter marriage planning, saving for daughter wedding, LIC advisor Ahmedabad',
     targetQuery: 'kanyadaan planning Ahmedabad',
     h1: 'Kanyadaan: her day should not need a loan',
-    answer: 'Kanyadaan planning means saving from a daughter’s childhood towards a fixed year, with life cover so the money still arrives if a parent dies. Kanyadaan is a family goal, and LIC’s official plan names are different.',
+    answer: 'Kanyadaan planning means saving from a daughter’s childhood towards a fixed year, with life cover on the earning parent. Kanyadaan is a family goal. LIC has said it does not offer any policy called Kanyadan.',
     intro: [
       'Most parents start counting when the wedding date is fixed. By then the choices are a loan, the gold or the fixed deposit.',
       'Start when she is small and the same amount becomes a monthly habit. She can use it for her wedding, a degree or a business of her own.',
@@ -67,19 +69,28 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         'The cost by then. Something that costs ₹10 lakh today would cost about ₹28.5 lakh in 18 years if prices rise 6% a year.',
         'What you can pay every month without missing one.',
       ] },
-      { heading: 'What if you are not there?', intro: 'A bank deposit stops growing when the deposits stop. A life insurance plan with a premium waiver can carry on: future premiums are waived after the parent’s death, and the plan pays on its due date. Terms differ between plans, so ask to see this in writing.' },
-      { heading: 'Is there an LIC policy called Kanyadaan?', intro: 'People use the word for a goal, and some sellers use it as a label. Ask any agent for the official LIC plan name and the plan document. Jigisha will show you both before you sign.' },
+      { heading: 'What if you are not there?', intro: 'A bank deposit stops growing when the deposits stop. What an LIC policy does depends on whose life is insured, so settle this before you choose.', items: [
+        'Your life is insured. If you die during the term, the policy pays your nominee. Most plans pay at that time. Some pay a yearly income first and the main amount on the original date.',
+        'Your daughter’s life is insured. Your death does not trigger a payment. A Premium Waiver Benefit Rider can stop the premiums and keep her policy going. It is an optional extra with its own premium and conditions.',
+        'Either way, the benefits above need the premiums to be up to date.',
+      ] },
+      { heading: 'Is there an LIC policy called Kanyadaan?', intro: 'No. LIC has publicly said that it offers no such policy. If someone offers you a “Kanyadan policy”, ask for the official plan name, plan number and UIN, and check them on licindia.in. Jigisha will show you all three before you sign.' },
     ],
     updated: '2026-12-23',
     faqs: [
       { q: 'When should I start planning for my daughter?', a: 'As early as you can manage the payment. More years means a smaller monthly amount for the same goal.' },
-      { q: 'Can the money be used for her studies instead of a wedding?', a: 'Yes. Maturity money is paid to the policyholder, who decides how to use it. Choose the year to match whichever need comes first.' },
+      { q: 'Can the money be used for her studies instead of a wedding?', a: 'Yes. LIC does not ask what the money is for. If the policy is on your life, the maturity amount comes to you. If it is on her life, it passes to her name after she turns 18, so the money will be hers to use.' },
       { q: 'How much should I save every month?', a: 'It depends on her age, the amount you want and your own age. Send Jigisha those three on WhatsApp and she will work it out with you, free.' },
     ],
   },
   // ---- Hub pages: broad "life insurance advisor" and "family protection" intent ----
   {
     slug: 'life-insurance',
+    articles: [
+      { label: 'Your first policy at 25', to: '/blog/first-life-insurance-policy-at-25' },
+      { label: 'Life insurance riders explained', to: '/blog/life-insurance-riders-explained' },
+      { label: 'New policy? What to check in the first 30 days', to: '/blog/policy-bond-free-look-period-checklist' },
+    ],
     tagline: 'Life insurance advice',
     title: 'Life Insurance Plans in Ahmedabad',
     description:
@@ -102,7 +113,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         links: [
           { label: 'Term insurance', to: '/services/term-insurance', note: 'The largest cover for the lowest premium. Pays only on death during the term.' },
           { label: 'Endowment and savings plans', to: '/services/wealth-creation', note: 'Life cover plus a maturity amount on a fixed date, for a known future goal.' },
-          { label: 'Child education plans', to: '/services/child-education', note: 'Payouts timed to college years, with premium waiver if the parent dies.' },
+          { label: 'Child education plans', to: '/services/child-education', note: 'Payouts timed to college years, with an optional premium waiver if the parent dies.' },
           { label: 'Retirement and pension plans', to: '/services/retirement', note: 'Turn a corpus into income that continues for life.' },
           { label: 'Money-back plans', to: '/services/money-back', note: 'Periodic payouts during the term, with life cover running throughout.' },
           { label: 'Business protection', to: '/services/corporate-insurance', note: 'Partnership, key-person and employer-employee cover for business owners.' },
@@ -141,6 +152,11 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
   },
   {
     slug: 'family-financial-protection',
+    articles: [
+      { label: 'Does a homemaker need life insurance?', to: '/blog/life-insurance-for-homemakers' },
+      { label: 'Home loan insurance or term insurance?', to: '/blog/home-loan-insurance-vs-term-insurance' },
+      { label: 'Nominee or legal heir: who gets the money?', to: '/blog/nominee-vs-legal-heir-life-insurance' },
+    ],
     tagline: 'Family protection planning',
     title: 'Family Financial Protection Planning in Ahmedabad',
     description:
@@ -212,6 +228,11 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
   },
   {
     slug: 'term-insurance',
+    articles: [
+      { label: 'Home loan insurance or term insurance?', to: '/blog/home-loan-insurance-vs-term-insurance' },
+      { label: 'Does a homemaker need life insurance?', to: '/blog/life-insurance-for-homemakers' },
+      { label: 'Your first policy at 25', to: '/blog/first-life-insurance-policy-at-25' },
+    ],
     title: 'Term Insurance in Ahmedabad | How Much Cover Is Enough?',
     description: 'Term insurance explained in plain words: what it pays, how to size cover from your income and loans, and what to check first. Free advice in Ahmedabad.',
     keywords:
@@ -260,7 +281,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       },
       {
         q: 'What are joint-life and return-of-premium options?',
-        a: 'Joint-life continues the pension to your spouse after you; return-of-premium refunds the purchase price to nominees at the end. Both cost a small reduction in monthly payout and are usually worth it — modelled side-by-side in your illustration.',
+        a: 'Joint life continues the pension to your spouse after you. Return of purchase price gives the original money to your nominee at the end. Both lower your pension, and the cut can be large. In LIC’s own brochure example for a 60-year-old, full joint life pays about 14% less than a single-life pension, and return of purchase price about 26% less. Ask to see the options side by side.',
       },
     ],
     relatedPost: { label: 'The 5-number retirement checklist', to: '/blog/retirement-planning-ahmedabad-50s-checklist' },
@@ -273,11 +294,11 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'child education plan Ahmedabad, LIC education plan, LIC children plan, education planning Gujarat, premium waiver plans',
     targetQuery: 'child education plan Ahmedabad',
     h1: 'Child Education Plans in Ahmedabad',
-    answer: 'A child education plan times its payouts to the years college fees fall due. With a premium waiver, the plan can continue even if the parent dies, so the child’s fund still arrives.',
+    answer: 'A child education plan times its payouts to the years college fees fall due. If the policy is on the child’s life, an optional premium waiver rider can keep it going if the parent who pays dies.',
     intro: [
       'You already know the year your child turns 18. That is the year the money has to be ready.',
       'A child’s fund works backwards from that date: what the course may cost by then, and what to put away each month from now.',
-      'A premium waiver matters as much as the savings. If a parent dies, future premiums can be waived and the plan carries on. Jigisha will show you which plans include it.',
+      'A premium waiver matters as much as the savings. If the policy is on your child’s life and you die, this rider waives the premiums that fall due during its term. It costs extra and has conditions, so ask for it by name.',
     ],
     updated: '2026-12-20',
     faqs: [
@@ -287,7 +308,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       },
       {
         q: 'What happens to the child plan if the parent dies?',
-        a: 'With premium-waiver benefit, all future premiums are waived and every scheduled payout still arrives on time, plus the life cover is paid immediately. This is why waiver-backed plans beat plain savings for education goals.',
+        a: 'It depends on whose life is insured. If the policy is on the parent’s life, the death benefit goes to the nominee. If it is on the child’s life, the parent’s death does not trigger a payment. With the optional Premium Waiver Benefit Rider, premiums due during the rider term are waived and the policy continues. Without it, someone has to keep paying.',
       },
     ],
   },
@@ -316,7 +337,10 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
   },
   {
     slug: 'health-insurance',
-    title: 'Health Cover in Ahmedabad | LIC Cover and Mediclaim Explained',
+    articles: [
+      { label: 'Life insurance riders explained', to: '/blog/life-insurance-riders-explained' },
+    ],
+    title: 'Health Insurance in Ahmedabad | Mediclaim vs LIC Cover',
     description: 'How LIC health cover differs from a family mediclaim, and what to check before buying either. Plain advice from Jigisha Kiran Shah, Ahmedabad.',
     keywords:
       'health insurance Ahmedabad, LIC cancer cover, health insurance Gujarat, hospitalisation cover',
@@ -328,7 +352,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'Mediclaim from a general insurer deals mainly with the first. LIC’s own health cover works differently, and many families look at it alongside a mediclaim.',
       'Bring your current health policy. Jigisha will go through what it covers and where the gaps are. She does not sell mediclaim.',
     ],
-    updated: '2026-12-20',
+    updated: '2026-12-23',
     sections: [
       {
         heading: 'Buying health cover in Ahmedabad: what to compare',
@@ -363,7 +387,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
     faqs: [
       {
         q: 'How do LIC money back plans pay out?',
-        a: 'Survival benefits arrive at fixed intervals (for example 15% of sum assured in years 5, 10, 15 of the 25-year plan) with the balance plus vested bonuses at maturity. Death benefit throughout is the full sum assured plus bonuses — payouts already received are not deducted.',
+        a: 'Survival benefits arrive at fixed intervals (for example 15% of the basic sum assured at the end of years 5, 10, 15 and 20 of the 25-year plan) with the balance plus vested bonuses at maturity. Death benefit throughout is the full sum assured plus bonuses — payouts already received are not deducted.',
       },
       {
         q: 'Money back vs endowment — what is the difference?',
@@ -373,6 +397,9 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
   },
   {
     slug: 'corporate-insurance',
+    articles: [
+      { label: 'Keep life cover away from business debts: the MWP Act', to: '/blog/mwp-act-life-insurance-policy' },
+    ],
     title: 'Corporate & HUF Insurance Ahmedabad | Employer Cover',
     description:
       'Corporate insurance in Ahmedabad: employer-employee cover, partnership, MWP Act & HUF policies for businesses. Structured advice: +91 98240 25435.',
@@ -457,6 +484,9 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
   // ---- Business protection: one page per product, each a distinct search intent ----
   {
     slug: 'keyman-insurance',
+    articles: [
+      { label: 'Keep life cover away from business debts: the MWP Act', to: '/blog/mwp-act-life-insurance-policy' },
+    ],
     tagline: 'Business protection',
     title: 'Keyman Insurance in Ahmedabad | Key Person Cover & Tax',
     description:
@@ -532,6 +562,9 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
   },
   {
     slug: 'partnership-insurance',
+    articles: [
+      { label: 'Keep life cover away from business debts: the MWP Act', to: '/blog/mwp-act-life-insurance-policy' },
+    ],
     tagline: 'Business protection',
     title: 'Partnership Insurance in Ahmedabad | If a Partner Dies',
     description:
@@ -679,6 +712,10 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
   },
   {
     slug: 'policy-review-claims',
+    articles: [
+      { label: 'Why claims get rejected, and the three-year rule', to: '/blog/why-life-insurance-claims-get-rejected' },
+      { label: 'New policy? What to check in the first 30 days', to: '/blog/policy-bond-free-look-period-checklist' },
+    ],
     title: 'LIC Policy Review & Claim Status Help in Ahmedabad',
     description:
       'Free life insurance policy review in Ahmedabad: check your cover, update nominees, revive lapsed LIC policies and get hands-on claim help. Any agent\u2019s policy.',
@@ -767,6 +804,9 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
 
   {
     slug: 'lic-policy-revival',
+    articles: [
+      { label: 'Why claims get rejected, and the three-year rule', to: '/blog/why-life-insurance-claims-get-rejected' },
+    ],
     title: 'LIC Policy Revival in Ahmedabad | Revive a Lapsed Policy',
     description:
       'Lapsed LIC policy in Ahmedabad? Revival usually means paying arrears with interest plus a health declaration — check what yours needs before you pay: +91 98240 25435.',
@@ -850,6 +890,10 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
 
   {
     slug: 'nominee-change',
+    articles: [
+      { label: 'Nominee or legal heir: who gets the money?', to: '/blog/nominee-vs-legal-heir-life-insurance' },
+      { label: 'Keep life cover away from business debts: the MWP Act', to: '/blog/mwp-act-life-insurance-policy' },
+    ],
     title: 'LIC Nominee Change in Ahmedabad | Update Nomination',
     description:
       'Change or update the nominee on your LIC policy: the form, the documents, and the mistakes that delay claims. Free help in Ahmedabad: +91 98240 25435.',

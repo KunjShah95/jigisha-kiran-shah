@@ -126,13 +126,13 @@ export const AREAS: Area[] = [
     seoTitle: 'LIC Advisor in Science City, Ahmedabad | Child Plans',
     mapQuery: 'Science City, Ahmedabad, Gujarat',
     intro:
-      'Young families around Science City, Sola, and Gota plan early for children\u2019s education and home-loan protection. Jigisha Kiran Shah advises on child education planning with premium-waiver benefits, plus term cover sized to outstanding liabilities.',
+      'Young families around Science City, Sola, and Gota plan early for children\u2019s education and home-loan protection. Jigisha Kiran Shah advises on child education planning, including the optional premium waiver rider, plus term cover sized to outstanding liabilities.',
     landmarks: ['Science City', 'Sola', 'Gota', 'Hebatpur Road'],
     commute: 'Science City area is roughly 30–40 minutes from Shela. First consultations happen over phone/WhatsApp, with in-person meetings scheduled as needed.',
     faqs: [
       {
         q: 'Which LIC child education plans suit young families near Science City?',
-        a: 'Work backwards from the year college starts, and ask for a premium waiver so the fund can continue if a parent dies. A free consultation maps the right sum assured to projected education costs.',
+        a: 'Work backwards from the year college starts, and ask about the optional premium waiver rider, which can keep a child’s policy going if the parent who pays dies. A free consultation maps the right sum assured to projected education costs.',
       },
       {
         q: 'How much term cover should a home-loan borrower take?',
@@ -249,7 +249,7 @@ export const AREAS: Area[] = [
       },
       {
         q: 'Which child plans work for young Gota families?',
-        a: 'Look for a plan with a premium-waiver benefit: if anything happens to you, premiums can stop while the plan continues. Payouts can be timed to the college years.',
+        a: 'Ask about the optional premium waiver rider: if the policy is on your child’s life and you die, it waives premiums during the rider term. Payouts can be timed to the college years.',
       },
     ],
   },
@@ -262,7 +262,7 @@ export const AREAS: Area[] = [
       'LIC office in Chandkheda (branch 85G), Ahmedabad: address, plus an LIC agent for pension, term cover, nominee changes, revival and claims. Call +91 98240 25435.',
     mapQuery: 'Chandkheda, Ahmedabad, Gujarat',
     intro:
-      'Chandkheda\u2019s ONGC colony, bank townships, and highway-corridor professionals value guaranteed, no-surprise products. Jigisha Kiran Shah serves Chandkheda with pension annuities, endowment savings, and term cover — consultations by phone, WhatsApp, and scheduled visits.',
+      'Looking for the LIC office in Chandkheda? LIC’s Chandkheda branch (85G) is listed at Madhusudan Building, 51 Shreepal Nagar, New CG Road, Chandkheda, Ahmedabad 382424; confirm counter timings on LIC’s branch locator before travelling. Jigisha Kiran Shah serves Chandkheda with pension annuities, endowment savings, and term cover — consultations by phone, WhatsApp, and scheduled visits.',
     landmarks: ['ONGC Colony', 'Visat–Gandhinagar Highway', 'Chandkheda Village Centre', 'Sughad corridor'],
     commute: 'Chandkheda is about 35–45 minutes from Shela. North Ahmedabad clients typically consult over phone/WhatsApp with in-person meetings for documentation.',
     faqs: [

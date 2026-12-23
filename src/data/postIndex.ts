@@ -96,6 +96,30 @@ export const POST_INDEX = [
     targetQuery: 'life insurance free look period',
     kind: 'article',
   },
+  {
+    slug: 'life-insurance-riders-explained',
+    title: 'Life insurance riders: which add-ons are worth paying for?',
+    date: '2026-12-23',
+    readMinutes: 4,
+    targetQuery: 'life insurance riders',
+    kind: 'article',
+  },
+  {
+    slug: 'life-insurance-for-homemakers',
+    title: 'She does not draw a salary. Does she need life insurance?',
+    date: '2026-12-23',
+    readMinutes: 4,
+    targetQuery: 'life insurance for housewife',
+    kind: 'article',
+  },
+  {
+    slug: 'first-life-insurance-policy-at-25',
+    title: 'Your first salary and your first policy: what to do at 25',
+    date: '2026-12-23',
+    readMinutes: 4,
+    targetQuery: 'first life insurance policy',
+    kind: 'article',
+  },
 ] as const satisfies readonly PostMeta[];
 
 export type PostSlug = (typeof POST_INDEX)[number]['slug'];

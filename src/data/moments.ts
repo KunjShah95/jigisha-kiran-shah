@@ -19,7 +19,7 @@ export const MOMENTS: Moment[] = [
     gu: 'કન્યાદાન',
     name: 'Kanyadaan',
     headline: 'Her day should not need a loan.',
-    body: 'You have a date in mind long before she has a groom in mind. Put away a little every month from her childhood, and the money is ready for her wedding, her degree or her first business. If you are not there, a waiver can keep the plan going without you.',
+    body: 'You have a date in mind long before she has a groom in mind. Put away a little every month from her childhood, and the money is ready for her wedding, her degree or her first business. Life cover means the goal does not depend on you being there.',
     to: '/services/kanyadaan',
     ask: 'Plan for my daughter',
   },

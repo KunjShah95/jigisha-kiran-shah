@@ -114,6 +114,7 @@ export const GUIDES: Guide[] = [
       { label: 'LIC — policy conditions (surrender, paid-up, revival, loans)', url: 'https://licindia.in/policy-conditions' },
     ],
     related: [
+      { label: 'Why claims get rejected, and the three-year rule', to: '/blog/why-life-insurance-claims-get-rejected' },
       { label: 'LIC policy revival', to: '/services/lic-policy-revival' },
       { label: 'Surrendering an LIC policy', to: '/services/lic-surrender' },
       { label: 'Loan against your LIC policy', to: '/services/lic-policy-loan' },
@@ -439,7 +440,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'What endowment does (Jeevan Labh, New Endowment)',
         paras: [
-          'An endowment plan like LIC Jeevan Labh combines life cover with guaranteed savings: you pay premiums for a fixed term (16, 21 or 25 years), and on maturity receive the sum assured plus vested bonuses. The return is modest compared to markets, but it is contractual — and the built-in life cover plus premium-waiver options protect milestones like a child’s education even if the earner dies.',
+          'An endowment plan like LIC Jeevan Labh combines life cover with guaranteed savings: you pay premiums for a fixed term (16, 21 or 25 years), and on maturity receive the sum assured plus vested bonuses. The return is modest compared to markets, but the sum assured is contractual, while future bonuses are not guaranteed. If the earner is the person insured, the life cover pays the nominee when they die.',
           'Choose endowment when the goal is a dated milestone — college at 18, a daughter’s wedding fund, a retirement top-up — and you want discipline enforced by auto-debit rather than willpower.',
         ],
       },
@@ -470,6 +471,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
+      { label: 'Life insurance riders explained', to: '/blog/life-insurance-riders-explained' },
       { label: 'Term insurance story: the missing nominee', to: '/blog/the-policy-he-bought-after-the-funeral' },
       { label: 'The shopkeeper and the alarm clock', to: '/blog/jeevan-labh-or-the-alarm-clock' },
       { label: 'All LIC services', to: '/services' },
@@ -495,7 +497,7 @@ export const GUIDES: Guide[] = [
         heading: "If you are retiring now",
         paras: [
           "You hand over a lump sum once and receive a pension for life. The rate is fixed on the day you buy, so a later fall in interest rates does not change your payment.",
-          "Two choices change the amount. The pension can continue to your husband or wife after you, and the original money can go back to your nominee. Each of these usually lowers the monthly figure."
+          "Two choices change the amount. The pension can continue to your husband or wife after you, and the original money can go back to your nominee. Both lower the pension. In LIC’s own brochure example for a 60-year-old, a full joint-life pension is about 14% lower than a single-life one. Getting the money back at the end makes it about 26% lower."
         ]
       },
       {
@@ -527,7 +529,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: "Can my spouse keep receiving the pension after me?",
-        a: "Yes, if you choose a joint-life option when you buy. The monthly amount is usually a little lower because it may be paid for longer."
+        a: "Yes, if you choose a joint-life option when you buy. The pension is lower because it may be paid for longer. You can choose for your spouse to receive half of it or all of it."
       },
       {
         q: "Does my family get the original money back?",
@@ -535,7 +537,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "Should I put all my savings into a pension?",
-        a: "No. Money in a pension is hard to take back, so keep enough aside for emergencies and medical bills."
+        a: "No. With LIC’s immediate pension, only the options that return the purchase price can be surrendered, and you can lose money doing it. Keep enough aside for emergencies and medical bills."
       }
     ],
     related: [
@@ -589,7 +591,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "The question most parents forget",
         paras: [
-          "Ask what happens to the plan if you die. With a premium waiver, future premiums stop and the plan can carry on for your child. It may be built in or an extra you pay for, so ask to see it in writing."
+          "Ask whose life is insured. If it is yours, the policy pays your nominee when you die. If it is your child’s, your death does not trigger a payment. The Premium Waiver Benefit Rider can then waive the premiums and keep the policy going. It is an optional extra, it is available only while your child is a minor, and it has an age limit for the parent."
         ]
       },
       {
@@ -608,11 +610,11 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "What happens to the plan if the parent dies?",
-        a: "With a premium waiver, future premiums are waived and the plan can continue for the child. Terms differ between plans, so check this before you sign."
+        a: "If the parent’s life is insured, the nominee receives the death benefit. If the child’s life is insured, the policy continues only if premiums are paid or a premium waiver rider was added. Check which one you have before you sign."
       },
       {
         q: "Can the money be used for something other than college?",
-        a: "Usually yes. The payout goes to the policyholder, who decides how to spend it."
+        a: "Yes. If the policy is on your child’s life, it passes into your child’s name after age 18, so the money is then theirs to use."
       }
     ],
     related: [
@@ -773,6 +775,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
+      { label: 'Home loan insurance or term insurance?', to: '/blog/home-loan-insurance-vs-term-insurance' },
       { label: 'Term vs endowment comparison', to: '/guides/term-vs-endowment' },
       { label: 'Retirement checklist for your 50s', to: '/blog/retirement-planning-ahmedabad-50s-checklist' },
       { label: 'LIC advisor in Satellite', to: '/areas/satellite' },
@@ -836,6 +839,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
+      { label: 'Keep life cover away from business debts: the MWP Act', to: '/blog/mwp-act-life-insurance-policy' },
       { label: 'Term vs endowment comparison', to: '/guides/term-vs-endowment' },
       { label: 'The missing-nominee claims story', to: '/blog/the-policy-he-bought-after-the-funeral' },
       { label: 'LIC advisor on SG Highway', to: '/areas/sg-highway' },
@@ -1023,6 +1027,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
+      { label: 'Why claims get rejected, and the three-year rule', to: '/blog/why-life-insurance-claims-get-rejected' },
       { label: 'Policy review & claim assistance', to: '/services/policy-review-claims' },
       { label: 'Change or update a nominee', to: '/services/nominee-change' },
       { label: 'Revive a lapsed policy', to: '/services/lic-policy-revival' },
@@ -1154,6 +1159,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
+      { label: 'New policy? What to check in the first 30 days', to: '/blog/policy-bond-free-look-period-checklist' },
       { label: 'Plain-English insurance glossary', to: '/glossary' },
       { label: 'Free policy review & claim assistance', to: '/services/policy-review-claims' },
       { label: 'About Jigisha Kiran Shah', to: '/about' },
@@ -1530,6 +1536,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
+      { label: 'Your first policy at 25', to: '/blog/first-life-insurance-policy-at-25' },
       { label: 'AI, layoffs and why cover matters more', to: '/guides/ai-layoffs-why-life-insurance-matters' },
       { label: 'Term insurance in Ahmedabad', to: '/services/term-insurance' },
       { label: 'Family financial protection planning', to: '/services/family-financial-protection' },
@@ -1765,7 +1772,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "What this kind of saving will not do",
         paras: [
-          "Endowments typically work out to around 5–6% a year over the full term, and bonuses are not guaranteed. Other investments may grow more.",
+          "Growth is modest. In LIC’s own brochure example for a 25-year endowment, the maturity amount works out to roughly 2% a year in the lower scenario and 5% in the higher one, before tax on premiums. Neither scenario is guaranteed. Other investments may grow more.",
           "The life cover is also small for the premium. If your family depends on your income, buy term cover first."
         ]
       },
@@ -1785,11 +1792,11 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: "What happens if I miss payments?",
-        a: "The policy can lapse after the grace period. It may be possible to revive it or continue with reduced benefits, depending on how long you have paid."
+        a: "You get a grace period of 30 days, or 15 days if you pay monthly. After that the policy lapses. It can be revived within 5 years of the first missed premium, subject to LIC’s conditions. If you have paid at least one full year, it can continue with reduced benefits."
       },
       {
         q: "Can I take the money out early?",
-        a: "You can surrender a policy once it qualifies, but you will often get back less than you paid in the early years. A loan against the policy may cost you less."
+        a: "LIC’s current endowment plans can be surrendered after the first policy year if a full year’s premium is paid, but you will usually get back much less than you paid. The guaranteed part is only 30% of premiums in year 2 and 50% in years 4 to 7. A loan against the policy may cost you less."
       },
       {
         q: "Is the maturity amount guaranteed?",

@@ -346,7 +346,7 @@ const STORIES: Post[] = [
     seoTitle: 'Lapsed LIC Policy Revival in Ahmedabad: Arrears & Interest',
     metaDescription:
       'Lapsed LIC policy revival in Ahmedabad: a Satellite family revived a 2016 Jeevan Anand policy after 4 years. Worked arrears, interest and GST. Revival steps, windows and limits. Free help: +91 98240 25435.',
-    updated: '2026-11-04',
+    updated: '2026-12-23',
     answerSummary:
       'A lapsed LIC policy may be eligible for revival, depending on the plan, the first unpaid premium date and LIC’s current rules. This case reviews the arrears and documents for one policy; request a written revival quote from LIC before paying.',
     sections: [
@@ -360,15 +360,15 @@ const STORIES: Post[] = [
       {
         heading: 'First, what "lapsed" actually means',
         paras: [
-          'A traditional LIC policy does not die the day you miss a premium. After the first unpaid premium, the policy enters a grace period of about 30 days (15 for monthly modes). If the premium is not paid within the grace period, the policy lapses. For roughly the first two years after lapsing, the policy keeps a small "paid-up" value — a reduced sum assured that LIC will still pay on death or maturity. After about two years of non-payment, even that paid-up value is at risk and the policy can be forfeited.',
+          'A traditional LIC policy does not die the day you miss a premium. After the first unpaid premium, the policy enters a grace period of about 30 days (15 for monthly modes). If the premium is not paid within the grace period, the policy lapses. What remains depends on how many full years of premiums were paid before you stopped. If you paid for the minimum number of years, the policy continues as a "paid-up" policy with a reduced sum assured. LIC’s current brochures set that minimum at one full year for some savings plans; older policies commonly needed two or three. If you paid for less than the minimum, the full cover ends and little or nothing may be payable unless you revive it.',
           'Revival is the process of bringing a lapsed policy back into full force by paying the missed premiums with interest, plus any GST, and re-confirming your health. LIC allows revival within five years of the first unpaid premium for most traditional plans, provided the policy is still within its revival window and the life assured is insurable.',
-          'The five-year window is the single most important number in this entire article. If your first unpaid premium was more than five years ago, revival is usually not available and the policy is treated as forfeited. If it was less than five years ago, there is almost always something we can do.',
+          'The five-year window is the single most important number in this entire article. If your first unpaid premium was more than five years ago, revival is usually not available. A policy that had become paid-up still keeps its reduced benefits; one that had not may have ended. If it was less than five years ago, there is almost always something we can do.',
         ],
         takeaway: [
           'Grace period: ~30 days (15 for monthly).',
-          'Paid-up value protects you for roughly the first 2 years of non-payment.',
+          'Paid-up value depends on how many years of premiums you paid. Check the minimum in your policy document.',
           'Revival window: 5 years from the first unpaid premium.',
-          'Beyond 5 years: usually forfeited — no revival.',
+          'Beyond 5 years: revival is usually closed. Ask LIC whether a paid-up or surrender value remains.',
         ],
       },
       {
@@ -412,7 +412,7 @@ const STORIES: Post[] = [
       {
         heading: 'When revival is not possible — and what to do instead',
         paras: [
-          'Revival fails in three situations I see often. First, the five-year window has closed: the policy is forfeited and the money paid in is gone, except any surrender or paid-up value that survived. Second, the life assured is no longer insurable — a serious illness diagnosed during the lapse means LIC will decline revival or revive at a higher premium or with exclusions. Third, the policy was a unit-linked or term plan with no paid-up value; these sometimes lapse with nothing to revive.',
+          'Revival fails in three situations I see often. First, the five-year window has closed: the full cover cannot be restored, and what is left is any paid-up or surrender value the policy had earned. Second, the life assured is no longer insurable — a serious illness diagnosed during the lapse means LIC will decline revival or revive at a higher premium or with exclusions. Third, the policy was a unit-linked or term plan with no paid-up value; these sometimes lapse with nothing to revive.',
           'If revival is closed, the next best step is to start a new plan sized to the original goal, not to chase the old one. The Mehtas were lucky — four years, still inside the window. A family that comes to me at year six has to begin again, and beginning again at 45 is not the same as beginning at 35.',
           'There is also a middle path worth knowing: LIC periodically runs special revival campaigns where late fees or interest are waived or reduced for a limited window. These are announced on licindia.in and through branches. If you are reading this during one of those windows, the cost of reviving can drop sharply. Ask me or your branch which campaigns are currently open.',
         ],
@@ -421,7 +421,7 @@ const STORIES: Post[] = [
         heading: 'The quieter lesson',
         paras: [
           'The Mehtas\' policy is alive again today. The daughter\'s education fund is back on track, the bonuses that accrued during the lapse years are still credited, and the family has a system that has not missed a premium since.',
-          'But the real cost of those four missed years was not the ₹90,400. It was the four years in which a ₹5 lakh cover was effectively a paid-up shadow of itself, and a family with a home loan and a teenage daughter was walking around uninsured without knowing it.',
+          'But the real cost of those four missed years was not the ₹90,400. It was the four years in which the ₹5 lakh cover was not fully in force, and a family with a home loan and a teenage daughter was walking around uninsured without knowing it.',
           'In 22 years since 2004, the single most common sentence I hear from lapsed-policy families is: "We did not know it had stopped." Premiums on auto-debit get reversed when accounts change; job losses quietly eat the margin; reminders go to an old mobile number. The policy does not call you. It just waits, and then one day it is gone.',
           'If you have an old LIC policy you are not sure about, you do not need to be my client for me to check it. Bring the policy number, or even just a name and a date of birth, and I will trace the status with the branch. A lapsed policy found in time is a revival. A lapsed policy found too late is a story.',
         ],
@@ -441,6 +441,12 @@ const STORIES: Post[] = [
         ],
       },
     ],
+    sources: [
+      {
+        label: 'LIC sales brochure: paid-up, grace period and revival terms (July 2025)',
+        url: 'https://licindia.in/documents/20121/1319704/LICs-New+Jeevan+Anand+sales+brochure+Eng_11072025.pdf/c557d941-c747-e31d-71e8-54ee25313fb1?t=1752225367341',
+      },
+    ],
     related: [
       { label: 'Policy review & claims assistance', to: '/services/policy-review-claims' },
       { label: 'LIC advisor in Satellite', to: '/areas/satellite' },
@@ -450,7 +456,7 @@ const STORIES: Post[] = [
     faqs: [
       {
         q: 'How long is LIC\'s revival window for a lapsed policy?',
-        a: 'LIC allows revival within five years of the first unpaid premium for most traditional plans, provided the life assured is still insurable. Beyond five years, the policy is usually treated as forfeited, with the money paid in lost except for any surviving surrender or paid-up value.',
+        a: 'LIC allows revival within five years of the first unpaid premium for most traditional plans, provided the life assured is still insurable. Beyond five years, revival is usually closed, and only a paid-up or surrender value the policy had already earned may remain.',
       },
       {
         q: 'How much did the Mehta family pay to revive their four-year-lapsed policy?',
