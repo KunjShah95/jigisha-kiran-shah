@@ -3,15 +3,6 @@ import { useState } from 'react';
 import { Star, ArrowRight, Play } from 'lucide-react';
 import { testimonials } from '../data/testimonials';
 import { REVIEW_URL } from '../lib/seo';
-import type { JourneyType } from '../types';
-
-const JOURNEY_LABEL: Record<JourneyType, string> = {
-  education: 'Child Education',
-  retirement: 'Retirement & Pension',
-  claim: 'Claim Support',
-  investment: 'Wealth & Whole Life',
-  protection: 'Term Protection',
-};
 
 /** Same two client videos as /reviews — proof in the client's own voice,
  *  shown as posters; YouTube's player loads only when one is played. */
@@ -47,34 +38,43 @@ const Testimonials = () => {
         </div>
 
         <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
-          <div role="group" aria-label="Choose a client story" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-white/15 lg:px-0 lg:pb-0">
-            {testimonials.map((t, i) => (
-              <button
-                key={t.id}
-                type="button"
-                aria-pressed={active === i}
-                aria-controls="client-story"
-                onClick={() => setActive(i)}
-                className={`flex min-h-11 shrink-0 items-center justify-between gap-4 rounded-full border px-4 text-left text-sm transition-colors lg:rounded-none lg:border-0 lg:border-b lg:border-white/15 lg:px-0 lg:py-3.5 lg:text-base ${
-                  active === i ? 'border-marigold font-bold text-marigold' : 'border-white/20 text-white/75 hover:text-white'
-                }`}
-              >
-                {t.clientName}
-                <span className="hidden text-sm font-normal text-white/65 lg:inline">{JOURNEY_LABEL[t.journeyType]}</span>
-              </button>
-            ))}
+          <div role="group" aria-label="Clients and their stories" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-white/15 lg:px-0 lg:pb-0">
+            {testimonials.map((t, i) => {
+              const row = 'flex min-h-11 shrink-0 items-center justify-between gap-3 rounded-full border px-4 text-left text-sm lg:gap-4 lg:rounded-none lg:border-0 lg:border-b lg:border-white/15 lg:px-0 lg:py-3.5 lg:text-base';
+              const category = <span className="text-xs text-white/65 lg:text-right lg:text-sm lg:font-normal">{t.category}</span>;
+              return t.story ? (
+                <button
+                  key={t.id}
+                  type="button"
+                  aria-pressed={active === i}
+                  aria-controls="client-story"
+                  onClick={() => setActive(i)}
+                  className={`${row} transition-colors ${
+                    active === i ? 'border-marigold font-bold text-marigold' : 'border-white/20 text-white/75 hover:text-white'
+                  }`}
+                >
+                  {t.clientName}
+                  {category}
+                </button>
+              ) : (
+                <div key={t.id} className={`${row} border-white/20 text-white/75`}>
+                  {t.clientName}
+                  {category}
+                </div>
+              );
+            })}
           </div>
 
           {/* Every story ships in the HTML; only the chosen one is shown */}
           <div id="client-story" aria-live="polite" className="lg:min-h-[23rem]">
-            {testimonials.map((t, i) => (
+            {testimonials.map((t, i) => t.story && (
               <figure key={t.id} hidden={active !== i} className="step-enter">
                 <blockquote className="font-display text-2xl font-medium leading-[1.3] tracking-[-0.01em] text-white lg:text-[2.1rem]">
                   &ldquo;{t.story}&rdquo;
                 </blockquote>
                 <figcaption className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-white/75">
                   <span className="flex gap-0.5" role="img" aria-label={`Rated ${t.rating} out of 5`}>
-                    {Array.from({ length: t.rating }).map((_, n) => (
+                    {Array.from({ length: t.rating ?? 0 }).map((_, n) => (
                       <Star key={n} className="h-4 w-4 fill-marigold text-marigold" aria-hidden="true" />
                     ))}
                   </span>
