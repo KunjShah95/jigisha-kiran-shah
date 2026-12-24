@@ -3,7 +3,7 @@ import { useSEO } from '../hooks/useSEO'
 import { EMAIL, PHONE_DISPLAY, ADDRESS } from '../lib/seo'
 
 /** Change this when the policy text changes, not on every build. */
-const UPDATED = '9 November 2026'
+const UPDATED = '24 December 2026'
 
 /**
  * The privacy notice describes what the code actually does. If a form starts
@@ -46,10 +46,12 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2 className="text-xl font-display font-bold text-midnight">Enquiry forms</h2>
           <p>
-            The contact, call-back, booking and assessment forms do <strong>not</strong> send your details to a server
+            The contact, call-back and booking forms do <strong>not</strong> send your details to a server
             or save them in a database. When you press submit, the website composes a message from the fields you
             filled in and opens WhatsApp with that message ready to send. Nothing reaches Jigisha Kiran Shah until you
-            press send in WhatsApp.
+            press send in WhatsApp. The homepage cover-gap estimator has no name or phone field; its button opens the
+            same kind of WhatsApp message with only the figures you moved and, if you choose to send it, the channel
+            line described below.
           </p>
           <p>
             Once sent, your message is held in WhatsApp, which is operated by Meta under its own privacy policy. It is
@@ -65,9 +67,10 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2 className="text-xl font-display font-bold text-midnight">Calculators, the protection check and the policy card</h2>
           <p>
-            The calculators, the protection check and the family policy card run entirely in your browser. The figures you enter are not sent
-            anywhere unless you choose to share the result on WhatsApp. The protection check remembers your language
-            choice (English or Gujarati) in your browser&rsquo;s local storage.
+            The calculators, the protection check, the homepage cover-gap estimator and the family policy card run
+            entirely in your browser. The figures you enter are not sent anywhere unless you choose to share the
+            result on WhatsApp. The protection check remembers your language choice (English or Gujarati) in your
+            browser&rsquo;s local storage.
           </p>
           <p>
             For the length of your visit, this browser tab also remembers how you arrived (for example &ldquo;Google

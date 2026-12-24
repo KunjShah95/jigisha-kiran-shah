@@ -34,9 +34,9 @@ checks exist because each of those bugs was live at some point.
 
 ## Lead capture
 
-There is none on the server. Every form (contact, homepage assessment, `/book`, call back,
-Protection Check) composes the enquiry and opens WhatsApp — that is the only channel it travels
-on. The site is fully static, with no serverless function and nothing to configure.
+There is none on the server. Every form (contact, `/book`, call back, Protection Check) and the
+homepage instant cover-gap estimator compose the enquiry and opens WhatsApp — that is the only
+channel it travels on. The site is fully static, with no serverless function and nothing to configure.
 
 The trade-off: a visitor who enters their details and closes WhatsApp without pressing send is
 not recorded anywhere. Details in `docs/LEAD-CAPTURE.md`.

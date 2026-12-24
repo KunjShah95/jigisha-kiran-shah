@@ -111,7 +111,7 @@ Never offer gifts or discounts in exchange for reviews, and never write reviews 
 |---|---|---|
 | `contact_whatsapp` | Any WhatsApp chat link clicked | `cta` (hero-whatsapp, sticky-whatsapp, objective-term, service-whatsapp, area-whatsapp …), `page` |
 | `contact_call` | Any `tel:` link | `cta`, `page` |
-| `consultation_form_submit` | Contact or assessment form sent | `form` (contact / assessment), `objective` |
+| `consultation_form_submit` | Contact or call-back form sent | `form` (contact / callback), `objective` |
 | `objective_select` | Homepage goal card opened | `objective` |
 | `share_whatsapp` | Article shared on WhatsApp (not a lead) | `page` |
 | `contact_email`, `directions_click` | Email / map links | `cta`, `page` |
@@ -132,8 +132,9 @@ monthly scorecard measures outcomes, not WhatsApp clicks.
 
 ## 5a. Lead capture and booking setup (needs owner logins)
 
-There is **no server-side lead capture**. Every form (contact, homepage assessment, `/book`, call
-back, Protection Check) composes the enquiry and opens WhatsApp; nothing is stored anywhere. See
+There is **no server-side lead capture**. Every form (contact, homepage cover-gap estimator,
+`/book`, call back, Protection Check) composes the enquiry and opens WhatsApp; nothing is
+stored anywhere. See
 `docs/LEAD-CAPTURE.md` for the trade-off and how to bring storage back if you want it.
 
 1. **Booking — WhatsApp, no calendar (changed 8 Nov 2026):** Cal.com has been removed. A year of data settled it:

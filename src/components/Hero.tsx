@@ -1,5 +1,5 @@
 import { Fragment, useSyncExternalStore } from 'react'
-import { MessageCircle, Phone, Star } from 'lucide-react'
+import { ArrowRight, MessageCircle, Phone, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import CoverSkyline from './CoverSkyline'
 import { whatsappUrl } from '../lib/contact'
@@ -127,6 +127,14 @@ export default function Hero() {
               />
               {status ? status.text : 'Office hours: Monday–Saturday, 9 AM–6 PM'}
             </p>
+            <a
+              href="#cover-gap"
+              data-cta="hero-cover-gap"
+              className="mt-3 inline-flex items-center gap-1.5 text-left text-sm font-bold text-marigold underline decoration-marigold/50 underline-offset-4 transition-colors hover:decoration-marigold"
+            >
+              Not ready to chat? See your cover gap in 10 seconds
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
             </div>
           </div>
         </div>
