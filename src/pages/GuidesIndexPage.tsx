@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Calendar, GitCompareArrows, Users, ClipboardList } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useSEO } from '../hooks/useSEO';
+import { PAGE_UPDATED } from '../lib/pageDates';
 import { useSpotlight } from '../hooks/useSpotlight';
 import { SITE_URL, OG_IMAGE } from '../lib/seo';
 import { GUIDES } from '../data/guides';
@@ -25,6 +26,7 @@ export default function GuidesIndexPage() {
         '@id': `${SITE_URL}/guides/#collection`,
         name: 'LIC Plan Comparisons & Guides — Jigisha Kiran Shah, Ahmedabad',
         url: `${SITE_URL}/guides`,
+        dateModified: PAGE_UPDATED['/guides'],
         publisher: { '@id': `${SITE_URL}/#business` },
         hasPart: GUIDES.map((g) => ({
           '@type': 'Article',

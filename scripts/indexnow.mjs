@@ -9,15 +9,33 @@
  * deploy is live (the GitHub workflow does this on Vercel's deployment
  * success), never at build time: the key file must already be served.
  *
- * Run manually: npm run indexnow
+ * Only URLs whose sitemap <lastmod> falls in the last SINCE_DAYS days (default
+ * 2) are submitted: IndexNow wants changed URLs, not the whole site on every
+ * deploy. Pass --all to resubmit everything.
+ *
+ * Run manually: npm run indexnow            (recent changes)
+ *               npm run indexnow -- --all   (every sitemap URL)
  */
 const SITE = 'https://www.jigishakiranshah.in';
 const KEY = 'a5538c0fd1c13580df3ed215c9ca6396';
 
 const res = await fetch(`${SITE}/sitemap.xml`);
 if (!res.ok) throw new Error(`indexnow: sitemap fetch failed (${res.status})`);
-const urls = [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-if (!urls.length) throw new Error('indexnow: sitemap has no URLs');
+const entries = [...(await res.text()).matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, block]) => ({
+  loc: block.match(/<loc>([^<]+)<\/loc>/)?.[1],
+  lastmod: block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
+}));
+if (!entries.length) throw new Error('indexnow: sitemap has no URLs');
+
+const all = process.argv.includes('--all');
+const sinceDays = Number(process.env.SINCE_DAYS ?? 2);
+const cutoff = new Date(Date.now() - sinceDays * 86_400_000).toISOString().slice(0, 10);
+// A URL with no lastmod has no known change date: treat it as changed.
+const urls = entries.filter((e) => all || !e.lastmod || e.lastmod >= cutoff).map((e) => e.loc);
+if (!urls.length) {
+  console.log(`indexnow: no sitemap URLs changed since ${cutoff}, nothing to submit`);
+  process.exit(0);
+}
 
 const submit = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',

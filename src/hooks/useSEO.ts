@@ -87,7 +87,8 @@ export function buildHead({
   // areas) are left alone; a page with its own WebPage block gets the date
   // stamped onto a copy of it; every other page gets a WebPage block.
   const canonical = `${SITE_URL}${path}`;
-  const pageUpdated = updated ?? PAGE_UPDATED[path];
+  const ownModified = jsonLd.find((b) => typeof b.dateModified === 'string')?.dateModified as string | undefined;
+  const pageUpdated = updated ?? PAGE_UPDATED[path] ?? ownModified;
   if (pageUpdated && !noindex && !jsonLd.some((b) => 'dateModified' in b)) {
     const wi = blocks.findIndex((b) => b['@type'] === 'WebPage');
     if (wi >= 0) {
@@ -199,6 +200,10 @@ export function useSEO(props: SEOProps) {
     setMetaProperty('og:url', head.canonical);
     setMetaProperty('og:image', head.ogImage);
     setMetaProperty('og:locale', head.htmlLang.replace('-', '_'));
+    if (head.updated) {
+      setMetaProperty('article:modified_time', head.updated);
+      setMetaProperty('og:updated_time', head.updated);
+    }
     document.documentElement.lang = head.htmlLang;
 
     setMetaName('twitter:card', 'summary_large_image');

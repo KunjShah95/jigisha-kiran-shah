@@ -1042,7 +1042,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'A practical checklist for choosing an LIC agent: verify the agent code, ask about claims and service after the sale, check how premiums work, and spot the red flags. Written by a 22-year LIC advisor in Ahmedabad.',
     date: '2026-11-22',
-    updated: '2026-11-22',
+    updated: '2026-12-23',
     readMinutes: 7,
     targetQuery: 'how to choose an LIC agent in Ahmedabad',
     kind: 'checklist',

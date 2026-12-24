@@ -72,7 +72,11 @@ function buildPage(body, head) {
   const ld = head.jsonLd
     .map((b) => `  <script type="application/ld+json" data-page-jsonld="true">${safeJson(b)}</script>`)
     .join('\n');
-  html = html.replace('</head>', `${alternates}\n${ld}\n</head>`);
+  // Freshness meta, same date as sitemap lastmod and JSON-LD dateModified.
+  const modified = head.updated
+    ? `  <meta property="article:modified_time" content="${esc(head.updated)}" />\n  <meta property="og:updated_time" content="${esc(head.updated)}" />\n`
+    : '';
+  html = html.replace('</head>', `${modified}${alternates}\n${ld}\n</head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
   return html;
 }

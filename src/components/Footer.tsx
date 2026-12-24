@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Phone, MapPin, ChevronDown, MessageCircle, Mail, Clock } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { whatsappUrl } from '../lib/contact';
 import { FACEBOOK_URL, IRDAI_AGENT_LOCATOR, LIC_SAATHI_URL } from '../lib/seo';
 import { AREAS } from '../data/areas';
 import { POST_INDEX } from '../data/postIndex';
 import FooterName from './FooterName';
+import { PAGE_UPDATED, formatPageDate } from '../lib/pageDates';
 
 /**
  * Footer link column. Collapsible below sm so the phone footer is not 2,000px
@@ -38,6 +39,8 @@ function FooterGroup({ title, children }: { title: string; children: React.React
 }
 
 const Footer = () => {
+  const { pathname } = useLocation();
+  const pageUpdated = PAGE_UPDATED[pathname.replace(/\/$/, '') || '/'];
     /** Distinguishes footer traffic from the header CTA in analytics. */
     const footerCta = (to: string) => `footer-${to.replace(/^\/+/, '').replace(/\//g, '-') || 'home'}`
 
@@ -256,6 +259,7 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-white/60 text-sm">
               &copy; {new Date().getFullYear()} Jigisha Kiran Shah. All rights reserved.
+              {pageUpdated && <> · Page updated <time dateTime={pageUpdated}>{formatPageDate(pageUpdated)}</time></>}
             </p>
             <div className="flex items-center gap-5">
               <Link to="/sitemap" data-cta="footer-sitemap" className="inline-flex min-h-6 items-center text-white/60 hover:text-white text-sm transition-colors">
