@@ -1292,7 +1292,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'LIC policy surrender, LIC surrender value, LIC policy surrender value calculator, surrender value calculator LIC, LIC policy surrender process, LIC policy cancellation, LIC surrender, paid up policy LIC, surrender vs paid up LIC, LIC surrender value taxable, LIC policy surrender Ahmedabad',
     targetQuery: 'LIC policy surrender',
     h1: 'Surrendering an LIC Policy',
-    updated: '2026-12-20',
+    updated: '2026-12-23',
     answer:
       'Surrendering ends the policy and pays the higher of its guaranteed or special surrender value, which is usually less than the premiums paid. Before surrendering, check whether a paid-up policy, a loan or revival keeps more of what you have paid for.',
     intro: [

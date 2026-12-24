@@ -159,15 +159,14 @@ for (const loc of locs) {
   if (!lastmod) fail(`${clean}: sitemap entry has no <lastmod>`);
   const schemaModified = html.match(/"dateModified":"([^"]+)"/)?.[1];
   if (!schemaModified) fail(`${clean}: no dateModified in JSON-LD`);
-  else if (
-    lastmod &&
-    /^\/(services|areas|guides|blog)\/[^/]+$/.test(clean) &&
-    schemaModified.slice(0, 10) !== lastmod.slice(0, 10)
-  ) {
+  else if (lastmod && schemaModified.slice(0, 10) !== lastmod.slice(0, 10)) {
     fail(`${clean}: schema dateModified ${schemaModified} disagrees with sitemap lastmod ${lastmod}`);
   }
-  if (/^\/(services|areas|guides|blog)\/[^/]+$/.test(clean) && !/<time\s+datetime="[^"]+"/i.test(html)) {
-    fail(`${clean}: advice page has no visible <time> date`);
+  if (!/<time\s+datetime="[^"]+"/i.test(html)) fail(`${clean}: no visible <time> date`);
+  const metaModified = html.match(/<meta property="article:modified_time" content="([^"]+)"/)?.[1];
+  if (!metaModified) fail(`${clean}: no article:modified_time meta`);
+  else if (lastmod && metaModified.slice(0, 10) !== lastmod.slice(0, 10)) {
+    fail(`${clean}: article:modified_time ${metaModified} disagrees with sitemap lastmod ${lastmod}`);
   }
 }
 
