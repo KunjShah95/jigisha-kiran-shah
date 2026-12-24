@@ -8,8 +8,10 @@ const TILE: Record<string, string> = {
   kanyadaan: 'bg-marigold text-ink lg:col-span-8',
   vidya: 'bg-forest text-white lg:col-span-4',
   parivar: 'bg-emerald text-white lg:col-span-4',
+  pagar: 'bg-white text-ink sm:col-span-2 lg:col-span-4',
   nivrutti: 'bg-sage text-ink lg:col-span-4',
   bachat: 'bg-white text-ink lg:col-span-4',
+  vepar: 'bg-emerald text-white sm:col-span-2 lg:col-span-8',
   varso: 'bg-forest text-white lg:col-span-12',
 }
 
@@ -39,6 +41,11 @@ export default function LifeMoments({ page = false }: { page?: boolean }) {
                   </p>
                   <h3 className={`mx-auto mt-5 max-w-xl text-balance text-center font-display font-bold leading-[1.1] tracking-tight ${wide ? 'text-3xl lg:text-[2.6rem]' : 'text-2xl lg:text-3xl'}`}>{m.headline}</h3>
                   <p className="mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">{m.body}</p>
+                  {m.steps && (
+                    <ol className="mx-auto mt-5 max-w-sm list-decimal space-y-2 pl-5 text-left text-sm leading-relaxed marker:font-bold">
+                      {m.steps.map((step) => <li key={step}>{step}</li>)}
+                    </ol>
+                  )}
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-bold">
                   <a

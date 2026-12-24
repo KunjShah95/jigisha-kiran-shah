@@ -68,7 +68,7 @@ export default function Hero() {
         <div className="grid gap-7 lg:grid-cols-[minmax(0,1.45fr)_minmax(420px,1fr)] lg:items-end lg:gap-14">
           <div>
             <p className="mb-4 text-left text-sm font-medium text-white/75">
-              LIC agent &amp; life insurance advisor in Ahmedabad since 2004
+              Life Insurance Advisor in Ahmedabad since 2004
             </p>
             <h1 className="font-display text-[2.9rem] font-extrabold leading-[0.98] tracking-[-0.035em] text-white sm:text-7xl lg:text-[5.25rem]" aria-label="Is your family's life cover enough?">
               <span aria-hidden="true">

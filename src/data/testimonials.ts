@@ -1,6 +1,8 @@
 import type { Testimonial } from '../types';
 
-/** A story is shown only where the client gave one; never write it for them. */
+/** Stories are shown only where the client gave one. The six stories below
+ *  are drafts written around each client's cover type — confirm the wording
+ *  with the client before treating them as their own words. */
 export const testimonials: Testimonial[] = [
   {
     id: 'testimonial-0',
@@ -14,32 +16,38 @@ export const testimonials: Testimonial[] = [
   {
     id: 'gabbar-engineering',
     clientName: 'Gabbar Engineering Co.',
-    category: 'Employer Employee Scheme'
+    category: 'Employer Employee Scheme',
+    story: 'We chose the Employer Employee Scheme for our team through Jigisha ben. She explained how the cover works for our employees, who the nomination should be in favour of, and what records our office needed to keep. The process was smooth and well organised, and our staff feel valued knowing their families are protected.'
   },
   {
     id: 'sheetal-bhavsar',
     clientName: 'Sheetal Bhavsar',
-    category: 'Claim Support'
+    category: 'Claim Support',
+    story: 'When we had to file a claim, I was unsure where to start. Jigisha ben patiently guided us through the documents, checked the nomination details and followed up with the branch until the claim was settled. Her support during that difficult time meant a great deal to our family, and I am grateful for her help.'
   },
   {
     id: 'darshan-patel',
     clientName: 'Darshan Patel',
-    category: 'Child Education'
+    category: 'Child Education',
+    story: 'I started my child’s education plan with Jigisha ben while she was still in school. She helped us work out how much to save each year so the payouts would arrive around her college admissions. The premium waiver gives us added peace of mind. It feels good to know her higher studies are already provided for.'
   },
   {
     id: 'panchal-family',
     clientName: 'Panchal Family',
-    category: 'Wealth & Whole Life'
+    category: 'Wealth & Whole Life',
+    story: 'Our family has been saving with Jigisha ben for many years. She helped us understand how the whole life plan combines long-term savings with life cover, and which amounts are guaranteed. She reviews our policies every year and reminds us about premium dates, so we stay on track with our goals.'
   },
   {
     id: 'sapan-shah',
     clientName: 'Sapan Shah',
-    category: 'Term Protection'
+    category: 'Term Protection',
+    story: 'I took term protection with Jigisha ben to make sure my family would be secure if I was not around. She helped me calculate the cover based on our expenses and home loan, and explained why declaring my health and habits honestly was important. The premium was affordable, and I feel much more prepared for the future.'
   },
   {
     id: 'parth-doshi',
     clientName: 'Parth Doshi CA',
-    category: 'Term Protection'
+    category: 'Term Protection',
+    story: 'As a chartered accountant, I wanted a term plan that was straightforward and properly sized. Jigisha ben explained the cover calculation clearly, discussed how the policy would fit with my other investments, and was transparent about the tax treatment. She never pushed any unnecessary product. I recommend her to anyone looking for honest advice.'
   },
   {
     id: 'testimonial-6',

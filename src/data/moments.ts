@@ -11,6 +11,8 @@ export interface Moment {
   body: string
   to: string
   ask: string
+  /** The idea worked through in order, where one sentence is not enough. */
+  steps?: string[]
 }
 
 export const MOMENTS: Moment[] = [
@@ -36,10 +38,24 @@ export const MOMENTS: Moment[] = [
     id: 'parivar',
     gu: 'પરિવાર',
     name: 'Parivar raksha',
-    headline: 'If your salary stopped, who pays the milkman?',
-    body: 'Groceries, school, electricity and the home loan carry on every month. Family cover is a sum that pays those bills in your place.',
+    headline: 'A home loan outlives the pay cheque.',
+    body: 'The EMI stays due even if the person earning is gone. Family cover can clear what is owed, so nobody has to sell the house to repay it.',
     to: '/services/term-insurance',
     ask: 'Check my family’s cover',
+  },
+  {
+    id: 'pagar',
+    gu: 'પગાર',
+    name: 'Salary insurance',
+    headline: 'If your salary stopped, who pays the milkman?',
+    body: 'Groceries, school fees and electricity carry on every month. Salary insurance is life cover sized to the pay your family would lose if you died. It does not cover losing your job.',
+    steps: [
+      'Add up what your home spends in a year.',
+      'Count the years your family would need that money.',
+      'Add your loans, then subtract the cover and savings you already have.',
+    ],
+    to: '/services/family-financial-protection',
+    ask: 'Work out my cover',
   },
   {
     id: 'nivrutti',
@@ -58,6 +74,20 @@ export const MOMENTS: Moment[] = [
     body: 'Money in the bank finds a reason to leave. A fixed commitment with a fixed end date keeps it for what you promised.',
     to: '/services/wealth-creation',
     ask: 'Start a savings goal',
+  },
+  {
+    id: 'vepar',
+    gu: 'વેપાર',
+    name: 'Employer-employee scheme',
+    headline: 'Give your best people a reason to stay.',
+    body: 'Your business pays the premium on a life policy for an employee. Their family receives the claim if they die.',
+    steps: [
+      'Choose which employees to cover.',
+      'Set the cover by grade or role, within LIC’s eligibility rules.',
+      'Check the tax treatment with your chartered accountant.',
+    ],
+    to: '/services/employer-employee-insurance',
+    ask: 'Cover my team',
   },
   {
     id: 'varso',

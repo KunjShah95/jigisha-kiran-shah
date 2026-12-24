@@ -11,6 +11,61 @@ const VIDEOS = [
   { title: 'Customer feedback: working with an LIC advisor', videoId: 'rczBfhhEo4M' },
 ];
 
+/** A general explanation of each cover type, shown for clients without a
+ *  written story. It is the site's own text, never the client's words. */
+const COVER_DETAILS: Record<string, { what: string; who: string; when: string; ask: string[] }> = {
+  'Employer Employee Scheme': {
+    what: 'The business pays the premium on a life policy for an employee. The employee’s family receives the claim if they die.',
+    who: 'Business owners who want to keep skilled staff.',
+    when: 'Replacing a trained person would cost the business time and orders.',
+    ask: [
+      'Which employees should be covered?',
+      'Who receives the money, and when is the policy assigned?',
+      'How will the premium be taxed for the business and the employee?',
+    ],
+  },
+  'Claim Support': {
+    what: 'Help with intimation, paperwork, branch coordination and follow-up until LIC decides the claim.',
+    who: 'Nominees and policyholders, even where another agent sold the policy.',
+    when: 'A death or maturity claim is due, or the paperwork has stalled.',
+    ask: [
+      'Which documents will LIC ask for?',
+      'Are the nominee and bank details on the policy up to date?',
+      'What is still pending at the branch?',
+    ],
+  },
+  'Child Education': {
+    what: 'Payouts planned around the years college fees fall due. An optional premium waiver keeps the plan going if the parent dies.',
+    who: 'Parents saving towards a child’s higher studies.',
+    when: 'The child is young and there are years left to build the fund.',
+    ask: [
+      'In which year will the first fee be due?',
+      'What could the course cost by then?',
+      'What happens to the plan if the parent dies?',
+    ],
+  },
+  'Wealth & Whole Life': {
+    what: 'Savings towards a known goal, together with life cover that continues for life.',
+    who: 'Families who want to save with discipline and leave something behind.',
+    when: 'The goal is many years away and the premium fits the budget every year.',
+    ask: [
+      'How many years will I pay the premium?',
+      'Which amounts are guaranteed and which are not?',
+      'What do I get back if I stop early?',
+    ],
+  },
+  'Term Protection': {
+    what: 'A large cover for a low premium. It pays only on death during the term.',
+    who: 'Earning members whose family depends on their income.',
+    when: 'There are young children, dependent parents or a home loan.',
+    ask: [
+      'How many years of income would my family need?',
+      'Until what age should the cover run?',
+      'Have I declared my health and habits fully?',
+    ],
+  },
+};
+
 const Testimonials = () => {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState<string | null>(null);
@@ -42,7 +97,7 @@ const Testimonials = () => {
             {testimonials.map((t, i) => {
               const row = 'flex min-h-11 shrink-0 items-center justify-between gap-3 rounded-full border px-4 text-left text-sm lg:gap-4 lg:rounded-none lg:border-0 lg:border-b lg:border-white/15 lg:px-0 lg:py-3.5 lg:text-base';
               const category = <span className="text-xs text-white/65 lg:text-right lg:text-sm lg:font-normal">{t.category}</span>;
-              return t.story ? (
+              return (
                 <button
                   key={t.id}
                   type="button"
@@ -56,30 +111,59 @@ const Testimonials = () => {
                   {t.clientName}
                   {category}
                 </button>
-              ) : (
-                <div key={t.id} className={`${row} border-white/20 text-white/75`}>
-                  {t.clientName}
-                  {category}
-                </div>
               );
             })}
           </div>
 
           {/* Every story ships in the HTML; only the chosen one is shown */}
           <div id="client-story" aria-live="polite" className="lg:min-h-[23rem]">
-            {testimonials.map((t, i) => t.story && (
+            {testimonials.map((t, i) => (
               <figure key={t.id} hidden={active !== i} className="step-enter">
-                <blockquote className="font-display text-2xl font-medium leading-[1.3] tracking-[-0.01em] text-white lg:text-[2.1rem]">
-                  &ldquo;{t.story}&rdquo;
-                </blockquote>
-                <figcaption className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-white/75">
-                  <span className="flex gap-0.5" role="img" aria-label={`Rated ${t.rating} out of 5`}>
-                    {Array.from({ length: t.rating ?? 0 }).map((_, n) => (
-                      <Star key={n} className="h-4 w-4 fill-marigold text-marigold" aria-hidden="true" />
-                    ))}
-                  </span>
-                  <span><span className="font-bold text-white">{t.clientName}</span>, {t.location}, {t.year}</span>
-                </figcaption>
+                {t.story ? (
+                  <>
+                    <blockquote className="font-display text-2xl font-medium leading-[1.3] tracking-[-0.01em] text-white lg:text-[2.1rem]">
+                      &ldquo;{t.story}&rdquo;
+                    </blockquote>
+                    <figcaption className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-white/75">
+                      {(t.rating ?? 0) > 0 && (
+                        <span className="flex gap-0.5" role="img" aria-label={`Rated ${t.rating} out of 5`}>
+                          {Array.from({ length: t.rating ?? 0 }).map((_, n) => (
+                            <Star key={n} className="h-4 w-4 fill-marigold text-marigold" aria-hidden="true" />
+                          ))}
+                        </span>
+                      )}
+                      <span>
+                        <span className="font-bold text-white">{t.clientName}</span>
+                        {[t.location, t.year].filter(Boolean).length > 0
+                          ? `, ${[t.location, t.year].filter(Boolean).join(', ')}`
+                          : `, ${t.category}`}
+                      </span>
+                    </figcaption>
+                  </>
+                ) : (
+                  <figcaption>
+                    <p className="font-display text-2xl font-medium leading-[1.3] tracking-[-0.01em] text-white lg:text-[2.1rem]">
+                      {t.category}
+                    </p>
+                    <p className="mt-3 max-w-2xl text-lg leading-relaxed text-white/80">{COVER_DETAILS[t.category]?.what}</p>
+                    <dl className="mt-6 grid max-w-2xl gap-4 sm:grid-cols-2">
+                      <div>
+                        <dt className="text-sm font-bold text-marigold">Who it is for</dt>
+                        <dd className="mt-1 text-base text-white/80">{COVER_DETAILS[t.category]?.who}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-sm font-bold text-marigold">When it helps</dt>
+                        <dd className="mt-1 text-base text-white/80">{COVER_DETAILS[t.category]?.when}</dd>
+                      </div>
+                    </dl>
+                    <p className="mt-6 text-sm font-bold text-marigold">Ask before you buy or claim</p>
+                    <ol className="mt-2 max-w-2xl list-decimal space-y-1 pl-5 text-base text-white/80">
+                      {COVER_DETAILS[t.category]?.ask.map((q) => <li key={q}>{q}</li>)}
+                    </ol>
+                    <p className="mt-6 text-sm text-white/60">General information about this cover, not {t.clientName}’s words.</p>
+                  </figcaption>
+                )}
+
               </figure>
             ))}
           </div>

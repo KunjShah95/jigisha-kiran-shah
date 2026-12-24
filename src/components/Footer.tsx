@@ -5,6 +5,7 @@ import { whatsappUrl } from '../lib/contact';
 import { FACEBOOK_URL, IRDAI_AGENT_LOCATOR, LIC_SAATHI_URL } from '../lib/seo';
 import { AREAS } from '../data/areas';
 import { POST_INDEX } from '../data/postIndex';
+import FooterName from './FooterName';
 
 /**
  * Footer link column. Collapsible below sm so the phone footer is not 2,000px
@@ -236,9 +237,7 @@ const Footer = () => {
             </FooterGroup>
           </div>
 
-          <div aria-hidden="true" className="pointer-events-none mt-10 select-none overflow-hidden">
-            <p className="whitespace-nowrap text-center font-display text-[12vw] font-extrabold leading-[1.08] tracking-tight text-white/[0.045] lg:text-[9.5rem]">Jigisha Kiran Shah</p>
-          </div>
+          <FooterName />
 
           <div className="border-t border-white/10 pt-6 flex flex-col gap-4">
             <nav aria-label="Areas served" className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm">
