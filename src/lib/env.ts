@@ -44,9 +44,28 @@ export function applyTrackingOptOut() {
 
 export function isTrackingDisabled(): boolean {
   if (typeof window === 'undefined') return false;
+  if (isAutomatedBrowser()) return true;
   try {
     return window.localStorage.getItem(NOTRACK_KEY) === '1';
   } catch {
     return false;
   }
+}
+
+/**
+ * Do not count automation in any analytics (Vercel, GA4, Clarity).
+ * Vercel already filters known bots server-side by User-Agent; this keeps
+ * headless browsers, preview fetchers and our own scripts out of GA4/Clarity
+ * as well. Deliberately lists crawler tokens rather than a bare "bot" match:
+ * device names such as "Cubot" must still count as human visitors. Never
+ * exclude WhatsApp's in-app browser: forwarded links land there and those
+ * are the warmest visitors we have.
+ */
+const AUTOMATION_UA =
+  /(headlesschrome|phantomjs|puppeteer|playwright|cypress|lighthouse|pagespeed|gtmetrix|bingpreview|facebookexternalhit|slackbot|discordbot|telegrambot|embedly|googlebot|bingbot|yandexbot|duckduckbot|baiduspider|ahrefsbot|semrushbot|mj12bot|dotbot|petalbot|applebot|gptbot|claudebot|perplexitybot|ccbot|bytespider|amazonbot)/i;
+
+export function isAutomatedBrowser(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  if (navigator.webdriver) return true;
+  return AUTOMATION_UA.test(navigator.userAgent || '');
 }

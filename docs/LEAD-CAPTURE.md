@@ -9,7 +9,7 @@ phone and a pre-filled email draft are the only channels an enquiry travels on.*
 | Form | Where | What happens on submit |
 |---|---|---|
 | Contact form | `/contact` | Composes the details and opens WhatsApp; shows a confirmation. A second button opens the same details as an email draft |
-| Assessment form | homepage | Opens WhatsApp with name, phone, goal, age, income |
+| Homepage cover-gap estimator | `/` (section `#cover-gap`) | Four sliders give an instant cover gap; the WhatsApp button carries the visitor's figures (no name/phone fields on the page) |
 | Booking request | `/book` | Opens WhatsApp with the preferred day, time and mode. An email-draft button carries the same details (the visitor adds a phone number there) |
 | Call back | service / area / guide pages | Opens WhatsApp with name and phone, then shows "one tap to finish". An email-draft button and a direct call link sit beside it |
 | Protection Check | `/protection-check` | The calculator runs in the browser; the visitor chooses Book or WhatsApp, and the figures are included in the message |
@@ -35,9 +35,9 @@ deliberate re-introduction, not a configuration flip, and it should come with a
 ## What to watch instead
 
 - **WhatsApp is now the funnel.** Keep response time under an hour during 9–6.
-- **`consultation_form_submit`** still fires on every form submit, plus
-  `protection_check_handoff` and the booking events. Those are your only signal of
-  intent before the visitor presses send.
+- **`consultation_form_submit`** fires on Contact and call-back form submits; `/book`
+  uses the booking events; Protection Check uses `protection_check_*`. Those are your
+  only signal of intent before the visitor presses send.
 - If form submits stay high while actual WhatsApp messages stay low, that gap is the
   cost of not storing leads — and the argument for bringing capture back.
 

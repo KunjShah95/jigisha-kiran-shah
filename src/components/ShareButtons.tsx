@@ -7,8 +7,25 @@ import { MessageCircle, Link2, Check, Share2 } from 'lucide-react';
  * parent or business partner is most likely to be sent. The anchor's
  * `data-cta="share-whatsapp"` makes the delegated analytics listener count
  * it as `share_whatsapp`, so forwards are measurable without new wiring.
+ *
+ * Labels are optional so Gujarati guides can localize the same row without
+ * a second component.
  */
-export default function ShareButtons({ url, text }: { url: string; text: string }) {
+export default function ShareButtons({
+  url,
+  text,
+  shareLabel = 'Share',
+  whatsappLabel = 'Forward on WhatsApp',
+  copyLabel = 'Copy link',
+  copiedLabel = 'Copied!',
+}: {
+  url: string;
+  text: string;
+  shareLabel?: string;
+  whatsappLabel?: string;
+  copyLabel?: string;
+  copiedLabel?: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   const copyLink = async () => {
@@ -38,28 +55,28 @@ export default function ShareButtons({ url, text }: { url: string; text: string 
   return (
     <div className="flex flex-wrap items-center gap-2 mt-5">
       <span className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase tracking-widest mr-1">
-        <Share2 className="w-4 h-4" aria-hidden="true" /> Share
+        <Share2 className="w-4 h-4" aria-hidden="true" /> {shareLabel}
       </span>
       <a
         href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`}
         target="_blank"
         rel="noopener noreferrer"
         data-cta="share-whatsapp"
-        aria-label="Forward on WhatsApp"
+        aria-label={whatsappLabel}
         className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-whatsapp text-white hover:bg-whatsapp-dark hover:-translate-y-0.5 active:scale-95 transition-all min-h-11"
       >
-        <MessageCircle className="w-4 h-4 fill-current" aria-hidden="true" /> Forward on WhatsApp
+        <MessageCircle className="w-4 h-4 fill-current" aria-hidden="true" /> {whatsappLabel}
       </a>
       <button
         type="button"
         onClick={copyLink}
-        aria-label="Copy link"
+        aria-label={copyLabel}
         className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-white border border-border text-midnight hover:border-gold/50 hover:-translate-y-0.5 active:scale-95 transition-all min-h-11"
       >
         {copied ? <Check className="w-4 h-4 text-green-600" aria-hidden="true" /> : <Link2 className="w-4 h-4" aria-hidden="true" />}
-        {copied ? 'Copied!' : 'Copy link'}
+        {copied ? copiedLabel : copyLabel}
       </button>
-      <span role="status" className="sr-only">{copied ? 'Link copied' : ''}</span>
+      <span role="status" className="sr-only">{copied ? copiedLabel : ''}</span>
     </div>
   );
 }

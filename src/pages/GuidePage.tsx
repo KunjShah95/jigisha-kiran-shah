@@ -8,6 +8,7 @@ import { useSEO } from '../hooks/useSEO';
 import { SITE_URL, OG_IMAGE, PHONE_DISPLAY, REVIEW_URL } from '../lib/seo';
 import { getGuide, ALL_GUIDES } from '../data/guides';
 import { whatsappUrl } from '../lib/contact';
+import ShareButtons from '../components/ShareButtons';
 
 const fmt = (iso: string, locale = 'en-IN') =>
   new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -47,6 +48,8 @@ export default function GuidePage() {
         updated: 'અપડેટ',
         minRead: 'મિનિટ વાંચન',
         share: 'શેર કરો',
+        shareLinkedIn: 'LinkedIn પર શેર કરો',
+        shareWhatsApp: 'WhatsApp પર શેર કરો',
         copied: 'કોપી થયું!',
         copyLink: 'લિંક કોપી કરો',
         faq: 'વારંવાર પૂછાતા પ્રશ્નો',
@@ -59,6 +62,9 @@ export default function GuidePage() {
         checkedOn: 'ઉત્પાદનની વિગતો આ તારીખે ચકાસાઈ:',
         keepReading: 'આગળ વાંચો',
         moreGuides: 'વધુ ગાઇડ',
+        shareTitle: 'કોઈને આ જરૂરી લાગે તો?',
+        shareP: 'WhatsApp પર ફોરવર્ડ કરો — મિત્ર, સંબંધી કે સહકર્મીને આ કામ લાગી શકે.',
+        forwardWhatsApp: 'WhatsApp પર મોકલો',
       }
     : {
         home: 'Home',
@@ -72,6 +78,8 @@ export default function GuidePage() {
         updated: 'Updated',
         minRead: 'min read',
         share: 'Share',
+        shareLinkedIn: 'Share on LinkedIn',
+        shareWhatsApp: 'Share on WhatsApp',
         copied: 'Copied!',
         copyLink: 'Copy link',
         faq: 'Frequently asked questions',
@@ -84,8 +92,15 @@ export default function GuidePage() {
         checkedOn: 'Product details checked on',
         keepReading: 'Keep reading',
         moreGuides: 'More guides',
+        shareTitle: 'Know someone who needs this?',
+        shareP: 'Forward it on WhatsApp — it may help a friend, colleague or family member.',
+        forwardWhatsApp: 'Forward on WhatsApp',
       };
-  const shareText = guide ? `${guide.title} — by Jigisha Kiran Shah` : '';
+  const shareText = guide
+    ? isGu
+      ? `${guide.title} — જિગિષા કિરણ શાહ:`
+      : `${guide.title} — by Jigisha Kiran Shah:`
+    : '';
   const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
   const whatsAppUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${pageUrl}`)}`;
 
@@ -172,9 +187,14 @@ export default function GuidePage() {
     );
   }
 
+  // There are 20+ guides in each language. Keep the bottom list to five
+  // same-format reads; curated links in `guide.related` already cover the
+  // exact comparisons, and a 20-link wall buries the next useful click.
   const others = ALL_GUIDES.filter(
     (g) => g.slug !== guide.slug && (g.lang ?? 'en') === (guide.lang ?? 'en'),
-  );
+  )
+    .sort((a, b) => Number(b.kind === guide.kind) - Number(a.kind === guide.kind))
+    .slice(0, 5);
 
   return (
     <article lang={isGu ? 'gu' : undefined} className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
@@ -212,13 +232,13 @@ export default function GuidePage() {
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 uppercase tracking-widest mr-1">
               <Share2 className="w-4 h-4" aria-hidden="true" /> {L.share}
             </span>
-            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-[#0A66C2] text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
+            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label={L.shareLinkedIn} title={L.shareLinkedIn} className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-[#0A66C2] text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <Linkedin className="w-4 h-4" aria-hidden="true" /> LinkedIn
             </a>
-            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-whatsapp text-white hover:bg-whatsapp-dark hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
+            <a href={whatsAppUrl} data-cta="share-whatsapp" target="_blank" rel="noopener noreferrer" aria-label={L.shareWhatsApp} title={L.shareWhatsApp} className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-whatsapp text-white hover:bg-whatsapp-dark hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
             </a>
-            <button type="button" onClick={copyLink} aria-label="Copy link" title="Copy link" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-white border border-border text-midnight hover:border-gold/50 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
+            <button type="button" onClick={copyLink} aria-label={L.copyLink} title={L.copyLink} className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-white border border-border text-midnight hover:border-gold/50 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               {copied ? <Check className="w-4 h-4 text-green-600" aria-hidden="true" /> : <Link2 className="w-4 h-4" aria-hidden="true" />}
               {copied ? L.copied : L.copyLink}
             </button>
@@ -359,6 +379,19 @@ export default function GuidePage() {
         <p className="text-xs text-gray-400 leading-relaxed mb-10">
           {L.disclaimer}
         </p>
+
+        <div className="border-t border-border pt-8 mb-10">
+          <p className="font-display text-xl font-bold text-midnight">{L.shareTitle}</p>
+          <p className="mt-1 text-sm leading-relaxed text-gray-600">{L.shareP}</p>
+          <ShareButtons
+            url={pageUrl}
+            text={shareText}
+            shareLabel={L.share}
+            whatsappLabel={L.forwardWhatsApp}
+            copyLabel={L.copyLink}
+            copiedLabel={L.copied}
+          />
+        </div>
 
         {guide.sources && guide.sources.length > 0 && (
           <section aria-labelledby="guide-sources-heading" className="border-t border-border pt-7 mt-8">

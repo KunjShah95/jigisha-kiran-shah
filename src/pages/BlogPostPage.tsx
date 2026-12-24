@@ -7,6 +7,7 @@ import { useSEO } from '../hooks/useSEO';
 import { SITE_URL, PHONE_DISPLAY, REVIEW_URL, faqJsonLd } from '../lib/seo';
 import { getPost, POSTS } from '../data/posts';
 import { whatsappUrl } from '../lib/contact';
+import ShareButtons from '../components/ShareButtons';
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -75,7 +76,29 @@ export default function BlogPostPage() {
   }
 
   const isStory = post.kind === 'story';
-  const others = POSTS.filter((p) => p.slug !== post.slug).slice(0, 5);
+  const wordsOf = (s: string) =>
+    new Set(
+      s
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length > 4),
+    );
+  const myWords = wordsOf(`${post.title} ${post.targetQuery} ${post.slug}`);
+  // Related reads are ranked by topic overlap and same format, so the next
+  // click continues the visitor's question instead of showing the latest five.
+  const others = POSTS.filter((p) => p.slug !== post.slug)
+    .map((p) => {
+      const theirWords = wordsOf(`${p.title} ${p.targetQuery} ${p.slug}`);
+      let overlap = 0;
+      myWords.forEach((w) => {
+        if (theirWords.has(w)) overlap += 1;
+      });
+      return { post: p, score: overlap + (p.kind === post.kind ? 0.5 : 0) };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((entry) => entry.post);
   const pageUrl = post ? `${SITE_URL}/blog/${post.slug}` : SITE_URL;
   const shareText = post ? `${post.title} — by Jigisha Kiran Shah` : '';
   const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
@@ -132,7 +155,7 @@ export default function BlogPostPage() {
             <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-[#0A66C2] text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <Linkedin className="w-4 h-4" aria-hidden="true" /> LinkedIn
             </a>
-            <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-whatsapp text-white hover:bg-whatsapp-dark hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
+            <a href={whatsAppUrl} data-cta="share-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-whatsapp text-white hover:bg-whatsapp-dark hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
               <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
             </a>
             <a href={xUrl} target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X" className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-3 rounded-lg bg-midnight text-white hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-ui min-h-11">
@@ -319,6 +342,14 @@ export default function BlogPostPage() {
           commentary and not an official LIC communication.
         </p>
 
+        <div className="border-t border-border pt-8 mb-10">
+          <p className="font-display text-xl font-bold text-midnight">Know someone who needs this?</p>
+          <p className="mt-1 text-sm leading-relaxed text-gray-600">
+            Forward it on WhatsApp — it may be the nudge a friend, colleague or family member needs.
+          </p>
+          <ShareButtons url={pageUrl} text={`${post.title} — by Jigisha Kiran Shah:`} />
+        </div>
+
         {others.length > 0 && (
           <div className="border-t border-border pt-8">
             <h2 className="text-lg font-display font-bold text-midnight mb-4">More to read</h2>
@@ -327,10 +358,13 @@ export default function BlogPostPage() {
                 <Link
                   key={p.slug}
                   to={`/blog/${p.slug}`}
-                  className="group flex items-center justify-between gap-4 p-4 bg-white rounded-xl border border-border hover:border-gold/40 transition-colors"
+                  data-cta={`article-next-${p.slug}`}
+                  className="group flex items-center justify-between gap-4 p-4 bg-white rounded-xl border border-border hover:border-gold/40 hover:-translate-y-0.5 active:scale-[0.99] transition-ui"
                 >
                   <span className="font-bold text-midnight text-sm group-hover:text-gold-dark transition-colors">{p.title}</span>
-                  <span className="text-xs text-gray-400 shrink-0">{p.readMinutes} min</span>
+                  <span className="text-xs text-gray-400 shrink-0">
+                    {p.kind === 'story' ? 'Story' : 'Guide'} · {p.readMinutes} min
+                  </span>
                 </Link>
               ))}
             </div>
