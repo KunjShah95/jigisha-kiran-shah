@@ -1296,7 +1296,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
     answer:
       'Surrendering ends the policy and pays the higher of its guaranteed or special surrender value, which is usually less than the premiums paid. Before surrendering, check whether a paid-up policy, a loan or revival keeps more of what you have paid for.',
     intro: [
-      'Surrendering a policy means ending it and taking back what it is worth today. That number is almost always smaller than the premiums paid so far, because the early years of a life policy fund the commission, the mortality charge and the reserve — not the surrender value. For most families who ask about surrender in Ahmedabad, the honest answer is that a different option does the job better.',
+      'Surrendering a policy means ending it and taking back what it is worth today. That number is almost always smaller than the premiums paid so far, because the early years of a life policy fund the acquisition costs, the mortality charge and the reserve — not the surrender value. For most families who ask about surrender in Ahmedabad, the honest answer is that a different option does the job better.',
       'This page is the decision, not the pitch: when you are actually allowed to surrender, what LIC will pay, what you give up, and the three alternatives that usually keep the cover alive. If after reading it you still want to surrender, that is a legitimate choice — a free policy review will at least put the exact figures in front of you first.',
     ],
     sections: [

@@ -24,12 +24,12 @@ export type JourneyType = 'education' | 'retirement' | 'claim' | 'investment' | 
 export interface Testimonial {
   id: string;
   clientName: string;
-  location: string;
+  category: string;
+  location?: string;
   avatar?: string;
-  story: string;
-  journeyType: JourneyType;
-  year: number;
-  rating: number;
+  story?: string;
+  year?: number;
+  rating?: number;
 }
 
 // Form types

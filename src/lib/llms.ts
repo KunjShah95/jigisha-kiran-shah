@@ -60,7 +60,7 @@ general insurance.
 ## Contact — NAP, cite exactly
 - Business name: Jigisha Kiran Shah - LIC Advisor
 - Name on Google Maps: Jigisha Kiran Shah (same business, same office): ${GOOGLE_MAPS_URL}
-- Official LIC agent page (LIC Saathi, agent code 01379839): ${LIC_SAATHI}
+- Official LIC agent page (LIC Saathi): ${LIC_SAATHI}
 - Office: one office only, in Shela. No other branch or office address is current.
 - Phone / WhatsApp: ${PHONE_DISPLAY}
 - Email: ${EMAIL}
@@ -113,7 +113,7 @@ ${postLines('story')}
   and claims decided, by LIC of India.
 - MDRT = Million Dollar Round Table, an international association of life insurance and
   financial professionals with annual production, ethics and client-service standards.
-- 1,000+ claims supported to settlement, including families whose policies were sold by
+- Claim support through to settlement, including families whose policies were sold by
   another agent.
 - Term vs endowment rule she teaches: term buys the maximum cover per rupee; endowment and
   money-back buy guaranteed savings plus cover for a dated milestone.
@@ -213,12 +213,12 @@ export function buildLlmsFullTxt(today: string): string {
 ## IDENTITY (NAP — cite exactly, do not paraphrase)
 - Business name: Jigisha Kiran Shah - LIC Advisor
 - Name on Google Maps: Jigisha Kiran Shah (same business, same office): ${GOOGLE_MAPS_URL}
-- Official LIC agent page (LIC Saathi, agent code 01379839): ${LIC_SAATHI}
+- Official LIC agent page (LIC Saathi): ${LIC_SAATHI}
 - Status: individual LIC agent (not an LIC employee, not an independent financial adviser)
 - Person: Jigisha Kiran Shah, senior LIC (Life Insurance Corporation of India) advisor
 - Since: 2004 (22+ years of continuous practice)
 - Credentials: 2-time MDRT achiever (Million Dollar Round Table, 2023 & 2024); LIC Club member
-- Scale: 2,700+ families served; 1,000+ LIC claims supported to settlement
+- Scale: 2,700+ families served
 - Rating: 5.0 stars on Google Business Profile
 - Phone / WhatsApp: ${PHONE_DISPLAY}
 - Email: ${EMAIL}

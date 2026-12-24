@@ -7,7 +7,6 @@ import {
   FACEBOOK_URL,
   GOOGLE_MAPS_URL,
   HOURS,
-  LIC_AGENT_CODE,
   LIC_SAATHI_URL,
   OG_IMAGE,
   PHONE,
@@ -22,11 +21,9 @@ import { PAGE_UPDATED } from '../lib/pageDates'
 const FACTS: Array<[string, string]> = [
   ['Name', 'Jigisha Kiran Shah'],
   ['Role', 'LIC Advisor (individual LIC agent), Ahmedabad'],
-  ['LIC agent code', LIC_AGENT_CODE],
   ['Practising since', '2004 (22+ years)'],
   ['Recognition', 'MDRT qualifier in 2023 and 2024; LIC Club member'],
   ['Families served', '2,700+ across Gujarat'],
-  ['Claims supported', '1,000+ claims supported to settlement'],
   ['Google rating', '5.0 stars — read the reviews via the link below'],
   ['Office', ADDRESS],
   ['Hours', HOURS],
@@ -54,6 +51,22 @@ const TOPICS: Array<[string, string]> = [
   ['Retirement income for senior citizens: pension choices compared', '/guides/lic-plans-senior-citizens'],
   ['Business-owner risks: key-person, partnership, HUF and MWP Act cover', '/guides/lic-plans-business-owners'],
 ]
+
+const PRESS_PHOTO = '/press/jigisha-kiran-shah-lic-advisor-ahmedabad.jpg'
+
+/** Lengths match what directories and newsletters usually ask for. */
+const BIOS: Array<[string, string]> = [
+  [
+    'One line',
+    'Jigisha Kiran Shah is an LIC advisor in Shela, Ahmedabad, practising since 2004.',
+  ],
+  [
+    'Short bio',
+    'Jigisha Kiran Shah is an LIC advisor based in Shela, Ahmedabad, practising since 2004. A two-time MDRT qualifier (2023 and 2024), she helps families with term cover, pensions, children\u2019s education and claims, including on policies sold by other agents. She consults in English, Gujarati and Hindi.',
+  ],
+]
+
+const LINK_HTML = `<a href="${SITE_URL}/">Jigisha Kiran Shah, LIC Advisor, Ahmedabad</a>`
 
 /**
  * Press & media kit — the page journalists, society editors, directory
@@ -120,8 +133,7 @@ export default function PressPage() {
           <p>
             Jigisha Kiran Shah is a senior LIC advisor based at Orchid Legacy, Applewoods Township, Shela,
             Ahmedabad, practising since 2004. She is a two-time MDRT qualifier (2023 and 2024) and LIC Club
-            member, and has served more than 2,700 families across Gujarat — including 1,000+ claims supported
-            to settlement. Her practice covers term, retirement and pension, child education, endowment and
+            member, and has served more than 2,700 families across Gujarat. Her practice covers term, retirement and pension, child education, endowment and
             money-back plans, health cover, and business structures such as employer-employee, key-person,
             partnership, HUF and MWP Act policies. She also helps owners of policies sold by other agents with
             reviews, revivals, nominee updates and claims.
@@ -146,6 +158,36 @@ export default function PressPage() {
               </tbody>
             </table>
           </div>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-xl font-display font-bold text-midnight">Photo and ready-to-use bio</h2>
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+            <figure className="w-40 shrink-0 space-y-2">
+              <img
+                src={PRESS_PHOTO}
+                alt="Jigisha Kiran Shah, LIC advisor in Shela, Ahmedabad"
+                width={528}
+                height={660}
+                loading="lazy"
+                className="h-auto w-full rounded-2xl border border-border"
+              />
+              <figcaption className="text-sm">
+                <a href={PRESS_PHOTO} download className="font-semibold text-gold-dark underline underline-offset-4">
+                  Download photo (JPG)
+                </a>
+              </figcaption>
+            </figure>
+            <dl className="space-y-4">
+              {BIOS.map(([label, text]) => (
+                <div key={label}>
+                  <dt className="font-semibold text-midnight">{label}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <p>The photo and bio may be used when writing about or listing this practice.</p>
         </section>
 
         <section className="space-y-3">
@@ -189,8 +231,10 @@ export default function PressPage() {
             name, address and phone exactly as in the fast facts table so readers and search engines match
             this practice to one place.
           </p>
+          <p>HTML you can paste:</p>
+          <pre className="overflow-x-auto rounded-2xl border border-border bg-white p-4 text-sm"><code>{LINK_HTML}</code></pre>
           <p>
-            For photographs, a longer bio, or a quote on a specific LIC topic, email{' '}
+            For other photographs, a longer bio, or a quote on a specific LIC topic, email{' '}
             <a href={`mailto:${EMAIL}`} className="text-gold-dark underline underline-offset-4">{EMAIL}</a> or
             call <a href={`tel:${PHONE}`} className="text-gold-dark underline underline-offset-4">{PHONE_DISPLAY}</a>{' '}
             ({HOURS}). Replies usually come the same working day.

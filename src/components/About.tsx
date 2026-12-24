@@ -1,12 +1,12 @@
 import { Award, Star, Users, ArrowRight, CheckCircle, ExternalLink, MapPin, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { LIC_AGENT_CODE, LIC_SAATHI_URL, REVIEW_URL } from '../lib/seo';
+import { LIC_SAATHI_URL, REVIEW_URL } from '../lib/seo';
 
 // ─── Highlights & Stats ───────────────────────────────────────────────────────
 const highlights = [
   'MDRT top-advisor award, 2023 and 2024',
   '22+ Years in LIC Insurance Advisory',
-  'LIC agent code 01379839',
+  'Licensed LIC agent',
   'Office at Orchid Legacy, Shela, Ahmedabad',
 ];
 
@@ -106,8 +106,7 @@ const About = () => {
                 <ul className="space-y-2 text-sm text-gray-700">
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> MDRT (Million Dollar Round Table) qualifier — 2023 &amp; 2024</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> LIC Club member (Life Insurance Corporation of India)</li>
-                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> Licensed LIC agent since 2004 (22+ years of continuous practice) — <a href={LIC_SAATHI_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold-dark">agent code {LIC_AGENT_CODE}</a></li>
-                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> 1,000+ LIC claims supported to settlement</li>
+                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" /> Licensed LIC agent since 2004 (22+ years of continuous practice) — <a href={LIC_SAATHI_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold-dark">official LIC agent page</a></li>
                 </ul>
                 <p className="text-[11px] text-ink/65 mt-3 font-light">Certificate copies available on request. Claims are decided by LIC; figures are from Jigisha's practice records.</p>
               </div>
@@ -182,7 +181,7 @@ const About = () => {
 
             <div className="bg-white p-4 font-bold text-midnight">For the years after</div>
             <div className="bg-white p-4 text-gray-600">Servicing means branch queues or a helpline that does not know your file.</div>
-            <div className="bg-white p-4 text-gray-700">One person who knows your policies: nominee updates, revival, maturity tracking and claim paperwork — 1,000+ claims supported to settlement.</div>
+            <div className="bg-white p-4 text-gray-700">One person who knows your policies: nominee updates, revival, maturity tracking and claim paperwork followed through to LIC’s decision.</div>
           </div>
 
           <div className="space-y-3 md:hidden">
@@ -200,7 +199,7 @@ const About = () => {
               {
                 aspect: 'For the years after',
                 alone: 'Servicing means branch queues or a helpline that does not know your file.',
-                with: 'One person who knows your policies: nominee updates, revival, maturity tracking and claim paperwork — 1,000+ claims supported to settlement.',
+                with: 'One person who knows your policies: nominee updates, revival, maturity tracking and claim paperwork followed through to LIC’s decision.',
               },
             ].map((row) => (
               <div key={row.aspect} className="rounded-2xl border border-border bg-white p-4">
@@ -212,7 +211,7 @@ const About = () => {
           </div>
 
           <p className="mt-5 text-xs leading-relaxed text-gray-500">
-            Either way the policy is LIC&rsquo;s and every claim is LIC&rsquo;s decision. This is a service difference, not a product one — and Jigisha&rsquo;s agent code {LIC_AGENT_CODE} can be verified on LIC Saathi before you decide anything.
+            Either way the policy is LIC&rsquo;s and every claim is LIC&rsquo;s decision. This is a service difference, not a product one — and Jigisha can be verified on LIC Saathi before you decide anything.
           </p>
         </div>
       </section>

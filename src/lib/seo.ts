@@ -12,11 +12,10 @@ export const REVIEW_URL = 'https://share.google/VQAFgVhdk114U2ozd';
 export const GOOGLE_MAPS_URL = 'https://maps.google.com/?cid=181314826673022619';
 export const FACEBOOK_URL = 'https://www.facebook.com/jigisha.kiran.shah';
 export const EMAIL = 'jkshahlic@gmail.com';
-/** Her official LIC agent page (LIC Saathi, agent code 01379839). */
+/** Her official LIC agent page (LIC Saathi). */
 export const LIC_SAATHI_URL = 'https://saathi.licindia.co.in/s/jigisha-kiran-shah-life-insurace-advisor/01379839';
 /** IRDAI's public agent locator — the regulator's own lookup. */
 export const IRDAI_AGENT_LOCATOR = 'https://agencyportal.irdai.gov.in/PublicAccess/AgentLocator.aspx';
-export const LIC_AGENT_CODE = '01379839';
 export const ADDRESS = 'Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057';
 export const HOURS = 'Monday–Saturday, 9:00 AM–6:00 PM IST';
 
@@ -31,7 +30,7 @@ export const SAME_AS = [
   'https://www.youtube.com/@jigishakiranshah4636',
   'https://www.linkedin.com/in/jigisha-kiran-shah-4b48851b2',
   FACEBOOK_URL,
-  // Her official LIC agent page (LIC Saathi, agent code 01379839). The Google
+  // Her official LIC agent page (LIC Saathi). The Google
   // Maps listing currently links here.
   LIC_SAATHI_URL,
 ];
@@ -88,7 +87,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'How do I find an LIC agent in Ahmedabad?',
-    a: `Check the agent code on LIC’s or IRDAI’s own lookup, ask whether they handle servicing and claims for policies they did not sell, and read reviews for claim-time mentions rather than only sales. Jigisha Kiran Shah (agent code ${LIC_AGENT_CODE}) is based at Orchid Legacy, Shela, and serves all Ahmedabad areas by WhatsApp, phone or in person.`,
+    a: `Check the agent code on LIC’s or IRDAI’s own lookup, ask whether they handle servicing and claims for policies they did not sell, and read reviews for claim-time mentions rather than only sales. Jigisha Kiran Shah is based at Orchid Legacy, Shela, and serves all Ahmedabad areas by WhatsApp, phone or in person.`,
   },
   {
     q: 'What does MDRT mean?',
@@ -104,7 +103,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'How does Jigisha Kiran Shah get paid? Is the consultation really free?',
-    a: 'Yes. The first consultation is free, about 20 minutes, with no obligation. There is no fee for advice: if you buy a policy, LIC pays the agent’s commission, and the premium is set by LIC, the same whichever LIC agent you buy through. Ask and she will tell you the commission on any plan.',
+    a: 'Yes. The first consultation is free, about 20 minutes, with no obligation. There is no fee for advice, and the premium is set by LIC, the same whichever LIC agent you buy through.',
   },
   {
     q: 'How can I contact Jigisha Kiran Shah?',
@@ -120,7 +119,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'Does Jigisha Kiran Shah help with LIC claims?',
-    a: 'Yes. She has supported 1,000+ claims to settlement — intimation, paperwork, hospital/branch coordination and follow-up until LIC decides the claim. Help is available for existing policyholders too, even if another agent sold the policy.',
+    a: 'Yes. She supports claims through to settlement — intimation, paperwork, hospital/branch coordination and follow-up until LIC decides the claim. Help is available for existing policyholders too, even if another agent sold the policy.',
   },
   {
     q: 'Can Jigisha Kiran Shah review LIC policies I already have?',
@@ -269,7 +268,7 @@ export function personJsonLd() {
     jobTitle: 'LIC Advisor',
     hasOccupation: { '@type': 'Occupation', name: 'Life insurance agent', occupationLocation: { '@type': 'City', name: 'Ahmedabad' } },
     description:
-      'Senior LIC advisor in Ahmedabad since 2004. 2-time MDRT achiever (2023 & 2024). 2,700+ families served, 1,000+ claims supported to settlement.',
+      'Senior LIC advisor in Ahmedabad since 2004. 2-time MDRT achiever (2023 & 2024). 2,700+ families served.',
     url: `${SITE_URL}/about`,
     telephone: PHONE,
     email: EMAIL,

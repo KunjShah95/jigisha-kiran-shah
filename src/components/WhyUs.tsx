@@ -3,7 +3,7 @@ const PILLARS = [
     id: 'claim-assistance',
     title: 'Help when a claim comes up',
     description:
-      'Jigisha has helped families through 1,000+ claims. She fills in the forms, gathers the documents and follows up at the LIC branch. LIC makes the final decision on every claim.',
+      'Jigisha helps families through their claims. She fills in the forms, gathers the documents and follows up at the LIC branch. LIC makes the final decision on every claim.',
   },
   {
     id: 'expertise',

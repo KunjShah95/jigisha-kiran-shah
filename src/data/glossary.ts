@@ -306,7 +306,7 @@ export const GLOSSARY: GlossaryGroup[] = [
         id: 'lic-agent',
         term: 'LIC agent',
         answer: 'An LIC agent is an individual licensed by LIC to sell and service its policies. An agent is not an LIC employee, and policies are issued and claims decided by LIC of India.',
-        example: 'Ask for the agent code and verify it on LIC\'s official portal. Jigisha Kiran Shah\'s agent code is 01379839.',
+        example: 'Ask for the agent code and verify it on LIC\'s official portal.',
         href: '/about',
       },
       {
