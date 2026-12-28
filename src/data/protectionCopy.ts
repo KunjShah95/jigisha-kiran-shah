@@ -139,7 +139,7 @@ const en = {
   name: 'Name',
   phone: 'Phone',
   callbackSend: 'Request a call back',
-  callbackSent: 'Thank you — Jigisha will call you back, Mon–Sat 9 AM–6 PM.',
+  callbackSent: 'Thank you — Jigisha will call you back, Mon–Sat 9 AM–9 PM, Sun 9 AM–2 PM.',
   callbackFailed: 'Could not send right now. Please use WhatsApp or call +91 98240 25435.',
 
   disclaimer:
@@ -282,7 +282,7 @@ const gu: Copy = {
   name: 'નામ',
   phone: 'ફોન',
   callbackSend: 'કૉલ બેક માંગો',
-  callbackSent: 'આભાર — જીગીશાબેન તમને કૉલ કરશે, સોમ–શનિ સવારે 9 થી સાંજે 6.',
+  callbackSent: 'આભાર — જીગીશાબેન તમને કૉલ કરશે, સોમ–શનિ સવારે 9 થી રાત્રે 9, રવિવારે સવારે 9 થી બપોરે 2.',
   callbackFailed: 'હમણાં મોકલી શકાયું નથી. કૃપા કરી WhatsApp કરો અથવા +91 98240 25435 પર કૉલ કરો.',
 
   disclaimer:

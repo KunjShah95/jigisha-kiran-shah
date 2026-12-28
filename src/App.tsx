@@ -70,7 +70,7 @@ function NotFound() {
         <p className="text-sm text-gray-600">
           Prefer to talk? Call{' '}
           <a href="tel:+919824025435" data-cta="404-call" className="font-semibold text-gold-dark underline underline-offset-2 hover:text-gold">+91 98240 25435</a>{' '}
-          (Mon–Sat, 9 AM–6 PM).
+          (Mon–Sat 9 AM–9 PM, Sun 9 AM–2 PM).
         </p>
       </div>
     </main>

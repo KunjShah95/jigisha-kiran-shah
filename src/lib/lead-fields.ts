@@ -17,7 +17,8 @@ export const INCOME_OPTIONS = [
 export const TIME_OPTIONS = [
   { value: 'morning', label: 'Morning (9 AM–12 PM)' },
   { value: 'afternoon', label: 'Afternoon (12–3 PM)' },
-  { value: 'evening', label: 'Late afternoon (3–6 PM)' },
+  { value: 'late-afternoon', label: 'Late afternoon (3–6 PM)' },
+  { value: 'evening', label: 'Evening (6–9 PM, Mon–Sat)' },
 ];
 
 // Objective-first funnel: same list powers the homepage picker and WhatsApp prefill.

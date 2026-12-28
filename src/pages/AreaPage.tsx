@@ -3,7 +3,7 @@ import { Phone, MessageCircle, MapPin, Star, ArrowRight } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useSpotlight } from '../hooks/useSpotlight';
 import { useSEO } from '../hooks/useSEO';
-import { SITE_URL, PHONE_DISPLAY, ADDRESS, REVIEW_URL } from '../lib/seo';
+import { SITE_URL, PHONE_DISPLAY, ADDRESS, HOURS, REVIEW_URL } from '../lib/seo';
 import { AREA_UPDATED, formatPageDate } from '../lib/pageDates';
 import { AREAS, getArea } from '../data/areas';
 import { whatsappUrl } from '../lib/contact';
@@ -214,7 +214,7 @@ export default function AreaPage() {
                 <MapPin className="w-4 h-4 text-gold-dark shrink-0 mt-0.5" aria-hidden="true" />
                 {ADDRESS}
               </p>
-              <p className="text-sm text-gray-600 mb-4">Open Monday–Saturday, 9:00 AM–6:00 PM IST</p>
+              <p className="text-sm text-gray-600 mb-4">Open {HOURS}</p>
               <a
                 href={REVIEW_URL}
                 target="_blank"

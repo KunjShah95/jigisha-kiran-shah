@@ -281,7 +281,7 @@ export default function SiteMapPage() {
           <a href="tel:+919824025435" data-cta="sitemap-call-text" className="font-semibold text-gold-dark underline underline-offset-2 hover:text-gold">
             +91 98240 25435
           </a>{' '}
-          (Mon–Sat, 9 AM–6 PM).
+          (Mon–Sat 9 AM–9 PM, Sun 9 AM–2 PM).
         </p>
       </div>
     </section>

@@ -19,7 +19,7 @@ const PROOF = [
   { value: '70+', label: 'Google reviews' },
 ] as const
 
-/** Office hours are Mon–Sat 9 AM–6 PM IST (see seo.ts HOURS). Computed in
+/** Office hours are Mon–Sat 9 AM–9 PM, Sun 9 AM–2 PM IST (see seo.ts HOURS). Computed in
  *  Asia/Kolkata so it is right wherever the visitor is; rendered only after
  *  mount so prerendered HTML stays neutral. */
 function officeStatus(): { open: boolean; text: string } {
@@ -32,12 +32,10 @@ function officeStatus(): { open: boolean; text: string } {
   const wd = parts.find((p) => p.type === 'weekday')?.value ?? ''
   const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? 0)
   const dayIdx = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(wd)
-  const isWorkday = dayIdx >= 1 && dayIdx <= 6
-  if (isWorkday && hour >= 9 && hour < 18) return { open: true, text: 'Open now · office hours till 6 PM' }
-  if (isWorkday && hour < 9) return { open: false, text: 'Closed now · opens today at 9 AM' }
-  const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-  const next = dayIdx === 6 || dayIdx === 0 ? 1 : dayIdx + 1
-  return { open: false, text: `Closed now · opens ${names[next]} at 9 AM` }
+  // Sunday closes at 2 PM, every other day at 9 PM. Open every day from 9 AM.
+  const closes = dayIdx === 0 ? 14 : 21
+  if (hour >= 9 && hour < closes) return { open: true, text: `Open now · office hours till ${closes - 12} PM` }
+  return { open: false, text: `Closed now · opens ${hour < 9 ? 'today' : 'tomorrow'} at 9 AM` }
 }
 
 type OfficeStatus = ReturnType<typeof officeStatus>
@@ -125,7 +123,7 @@ export default function Hero() {
                 aria-hidden="true"
                 className={`h-2 w-2 shrink-0 rounded-full ${status?.open ? 'bg-emerald-bright' : 'bg-white/40'}`}
               />
-              {status ? status.text : 'Office hours: Monday–Saturday, 9 AM–6 PM'}
+              {status ? status.text : 'Office hours: Mon–Sat 9 AM–9 PM, Sun 9 AM–2 PM'}
             </p>
             <a
               href="#cover-gap"

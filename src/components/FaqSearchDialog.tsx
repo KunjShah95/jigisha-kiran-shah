@@ -145,7 +145,7 @@ export default function FaqSearchDialog({ onClose }: { onClose: () => void }) {
           </ul>
         ) : (
           <p className="mt-5 text-sm leading-relaxed text-ink/65">
-            No exact answer for &ldquo;{query}&rdquo; yet. Ask Jigisha directly — she replies herself, Mon–Sat morning to evening.
+            No exact answer for &ldquo;{query}&rdquo; yet. Ask Jigisha directly — she replies herself, every day in office hours.
           </p>
         )}
 

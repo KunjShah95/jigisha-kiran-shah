@@ -29,7 +29,7 @@ export const AREAS: Area[] = [
       },
       {
         q: 'Do you offer home visits in Shela?',
-        a: 'Yes. Home visits within Shela and Applewoods Township can be arranged by appointment, Monday to Saturday, 9 AM to 6 PM. Phone and WhatsApp consultations are also available.',
+        a: 'Yes. Home visits within Shela and Applewoods Township can be arranged by appointment. The office is open Monday to Saturday, 9 AM to 9 PM, and Sunday, 9 AM to 2 PM. Phone and WhatsApp consultations are also available.',
       },
     ],
   },
@@ -222,7 +222,7 @@ export const AREAS: Area[] = [
       },
       {
         q: 'Do you offer evening consultations for Naranpura working couples?',
-        a: 'Yes. Evening phone and WhatsApp appointments run Monday to Saturday, 9 AM to 6 PM window plus on-request evening slots. Call +91 98240 25435.',
+        a: 'Yes. Evening phone and WhatsApp appointments run until 9 PM, Monday to Saturday. Sunday hours are 9 AM to 2 PM. Call +91 98240 25435.',
       },
     ],
   },
@@ -302,7 +302,7 @@ export const AREAS: Area[] = [
       },
       {
         q: 'Can you meet at my office on Corporate Road?',
-        a: 'Yes. Office meetings in Prahlad Nagar can be booked Monday to Saturday, 9 AM to 6 PM. Many business owners start with a short phone call and meet once the numbers are ready.',
+        a: 'Yes. Office meetings in Prahlad Nagar can be booked by appointment, any day of the week. Many business owners start with a short phone call and meet once the numbers are ready.',
       },
     ],
   },

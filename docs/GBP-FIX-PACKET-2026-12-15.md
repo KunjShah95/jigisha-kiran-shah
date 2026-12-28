@@ -1,5 +1,8 @@
 # GBP + directory fix packet — 15 Dec 2026 (owner actions, ~45 minutes)
 
+> **28 Dec 2026, owner decision:** the Google hours are the source of truth (Mon–Sat 9 AM–9 PM, Sunday 9 AM–2 PM).
+> The website now matches them. Ignore every instruction below to change the hours on Google.
+
 Prepared from live verification (treg Maps place lookup + web search, 15 Dec 2026) and the
 owner's confirmed facts. **The website is correct on every conflict below; the listings are wrong.**
 Jigisha manages the Google Business Profile personally (confirmed 15 Dec 2026), so steps 1–2 are

@@ -21,6 +21,7 @@ import TrustStrip from '../components/TrustStrip';
 const DAY_OPTIONS = [
   { value: 'weekday', label: 'Weekday (Mon–Fri)' },
   { value: 'saturday', label: 'Saturday' },
+  { value: 'sunday', label: 'Sunday (9 AM–2 PM)' },
   { value: 'any', label: 'Any day' },
 ];
 const MODES = [
@@ -88,7 +89,7 @@ function WhatsAppBookingForm({ objective, from }: { objective: string; from: str
         </div>
         <h3 className="text-center text-xl font-display font-bold text-midnight mb-2">Your message is ready in WhatsApp</h3>
         <p className="text-sm text-gray-600 max-w-sm mx-auto mb-5">
-          Press <strong>send</strong> in WhatsApp and Jigisha will confirm the exact time with you (Mon–Sat, 9 AM–6 PM).
+          Press <strong>send</strong> in WhatsApp and Jigisha will confirm the exact time with you (Mon–Sat 9 AM–9 PM, Sun 9 AM–2 PM).
         </p>
         <p className="text-sm text-gray-600 max-w-sm mx-auto mb-4">
           Spouse, parent or partner joining the call?{' '}
@@ -125,7 +126,7 @@ function WhatsAppBookingForm({ objective, from }: { objective: string; from: str
           <SelectField id="bk-day" name="day" value={d.day} onChange={change} placeholder="Any day" options={DAY_OPTIONS} />
         </Field>
         <Field id="bk-time" label="Preferred time (optional)">
-          <SelectField id="bk-time" name="time" value={d.time} onChange={change} placeholder="Any time, 9 AM–6 PM" options={TIME_OPTIONS} />
+          <SelectField id="bk-time" name="time" value={d.time} onChange={change} placeholder="Any time in office hours" options={TIME_OPTIONS} />
         </Field>
       </div>
       <fieldset>
