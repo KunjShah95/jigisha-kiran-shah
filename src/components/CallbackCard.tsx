@@ -204,7 +204,7 @@ export default function CallbackCard({
       </form>
 
       <p className="mt-3 text-[11px] text-white/45 leading-relaxed">
-        Opens WhatsApp with your name and number — nothing is stored on this website. Mon–Sat, 9 AM–6 PM IST.{' '}
+        Opens WhatsApp with your name and number — nothing is stored on this website. Mon–Sat 9 AM–9 PM, Sun 9 AM–2 PM IST.{' '}
         <Link to="/privacy" className="underline underline-offset-2 hover:text-white">Privacy</Link>
         {' · '}Prefer to chat?{' '}
         <a

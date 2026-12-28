@@ -32,6 +32,8 @@ export interface Guide {
   sources?: { label: string; url: string }[];
   faqs: GuideFaq[];
   related: { label: string; to: string }[];
+  /** Page-specific WhatsApp ask, shown after the comparison and in the closing CTA. */
+  whatsapp?: { heading: string; body: string; button: string; message: string };
   /** Content language; omitted means English. A Gujarati guide shares the
    *  English slug and is served at /gu/guides/<slug> (hreflang pair). */
   lang?: 'gu';
@@ -479,244 +481,298 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "jeevan-akshay-vs-jeevan-umang",
-    title: "Pension now or income later: which does your retirement need?",
-    seoTitle: "Pension Now or Income Later? Retirement Planning, Ahmedabad",
-    metaDescription: "Retiring this year needs a different answer from retiring in fifteen. How pension now and income later work, in plain words. Free advice: +91 98240 25435.",
-    date: "2024-09-13",
-    updated: "2026-12-23",
-    readMinutes: 3,
-    targetQuery: "pension planning Ahmedabad",
-    kind: "checklist",
+    slug: 'jeevan-akshay-vs-jeevan-umang',
+    title: 'Jeevan Akshay vs Jeevan Umang: pension now, or income for life later?',
+    seoTitle: 'Jeevan Akshay vs Jeevan Umang: Which Fits You Now?',
+    metaDescription:
+      'Jeevan Akshay VII is now withdrawn. Compare LIC’s current immediate pension, Smart Pension, with Jeevan Umang’s 8% yearly income. Free advice: +91 98240 25435.',
+    date: '2024-09-13',
+    updated: '2026-12-28',
+    readMinutes: 5,
+    targetQuery: 'Jeevan Akshay vs Jeevan Umang',
+    kind: 'comparison',
     intro: [
-      "Two people ask me for a pension. One retires in March with a provident fund cheque in hand. The other is 42 and has twenty years of salary ahead. They need different things.",
-      "If you already hold the money, you need it turned into monthly income. If you are still earning, you need to build that income while your family stays covered."
+      'First, an update: LIC lists Jeevan Akshay VII (Plan 857) among the plans withdrawn in 2025–26, so you cannot buy it new. If you already hold one, your policy continues on its own terms. For a pension that starts within a month, the LIC plan to look at today is Smart Pension.',
+      'The choice itself has not changed. An immediate pension such as Smart Pension is for money you already hold. Jeevan Umang is for income you still want to build, with life cover along the way.',
     ],
+    comparison: {
+      columns: ['Feature', 'LIC Smart Pension (immediate pension)', 'Jeevan Umang · Plan 745'],
+      rows: [
+        { label: 'What you pay', first: 'One lump sum; the minimum through an agent is ₹1 lakh', second: 'Premiums for 15, 20, 25 or 30 years' },
+        { label: 'When income starts', first: 'One month after you buy if paid monthly; 3, 6 or 12 months for other frequencies', second: 'At the end of the premium-paying term' },
+        { label: 'How much', first: 'Annuity rate guaranteed when you buy', second: '8% of Basic Sum Assured every year, plus possible bonuses on death or maturity' },
+        { label: 'After you', first: 'Depends on the option: joint life, return of purchase price, or neither', second: 'Death benefit to your nominee' },
+        { label: 'Best suited for', first: 'Someone retiring now with a lump sum in hand', second: 'Someone still earning, with 15 or more years to pay' },
+      ],
+    },
     sections: [
       {
-        heading: "If you are retiring now",
+        heading: 'If you are retiring now: an immediate pension',
         paras: [
-          "You hand over a lump sum once and receive a pension for life. The rate is fixed on the day you buy, so a later fall in interest rates does not change your payment.",
-          "Two choices change the amount. The pension can continue to your husband or wife after you, and the original money can go back to your nominee. Both lower the pension. In LIC’s own brochure example for a 60-year-old, a full joint-life pension is about 14% lower than a single-life one. Getting the money back at the end makes it about 26% lower."
-        ]
-      },
-      {
-        heading: "If you are still earning",
-        paras: [
-          "You pay from your salary for a set number of years. Later, the policy pays you a regular income and your life cover carries on beside it.",
-          "This suits someone who can keep paying for many years. Stopping early can cost you a good part of what you put in."
-        ]
-      },
-      {
-        heading: "Work out your gap first",
-        paras: [
-          "The amount matters more than the product. Do this on paper before you speak to anyone."
+          'You hand over a lump sum once, often from provident fund, gratuity or a matured policy, and receive a pension for life. The rate is fixed when you buy, so a later fall in interest rates does not change your payment.',
+          'Two choices change the amount. The pension can continue to your husband or wife after you, and the purchase price can go back to your nominee. Both lower the pension, so compare the options side by side. The option cannot be changed once chosen.',
         ],
-        items: [
-          "Write down what the house spends in a month.",
-          "Subtract any pension or rent you are sure of.",
-          "What is left is your gap. That is the figure a pension has to fill.",
-          "Keep about a year of expenses in the bank, outside the pension."
-        ]
       },
       {
-        heading: "Then ask which plan",
+        heading: 'If you are still earning: Jeevan Umang',
         paras: [
-          "WhatsApp +91 98240 25435 with your age, the amount and the year you need it. Jigisha will show you which LIC plan fits, with the official document to read."
-        ]
-      }
+          'Umang is a whole-life plan. Once you have paid for 15, 20, 25 or 30 years, it pays 8% of the Basic Sum Assured every year, up to the policy anniversary before maturity at age 100. The first payment comes at the end of the premium-paying term.',
+          'The maximum entry age depends on the paying term: 55 for 15 years, falling to 40 for 30 years. Bonuses may be added if LIC declares them, and nobody can promise the amount.',
+        ],
+      },
+      {
+        heading: 'Can they work together?',
+        paras: [
+          'Yes. Some families build income with Umang while they are earning, and use part of their retirement money for an immediate pension later. Keep about a year of expenses somewhere you can reach it first, because money in a pension is hard to take back.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'LIC Smart Pension brochure (UIN 512N386V01)', url: 'https://licindia.in/documents/20121/1350069/Smart+Pension+Individual_Sales+Brochure+Eng+.pdf/c4a8df82-70f2-ada0-ed09-6c2a0e803b3c?t=1739879169312' },
+      { label: 'LIC Jeevan Umang Plan 745 brochure (UIN 512N312V03)', url: 'https://licindia.in/documents/20121/1248984/LIC_Jeevan+Umang_Sales+Brochure_Eng_Single_26112026.pdf/fcfb20d0-a66b-0be9-abc9-7597b2b2a73c?t=1795684681021' },
+      { label: 'LIC list of withdrawn plans', url: 'https://licindia.in/withdrawn-plans' },
     ],
     faqs: [
       {
-        q: "Can my spouse keep receiving the pension after me?",
-        a: "Yes, if you choose a joint-life option when you buy. The pension is lower because it may be paid for longer. You can choose for your spouse to receive half of it or all of it."
+        q: 'Can I still buy Jeevan Akshay VII?',
+        a: 'No. LIC lists Jeevan Akshay VII (Plan 857) among the plans withdrawn in 2025–26. For a new immediate pension, look at LIC’s Smart Pension. Existing Akshay policies continue on their own terms.',
       },
       {
-        q: "Does my family get the original money back?",
-        a: "Only if you choose an option that returns it. Those options pay a lower pension during your lifetime."
+        q: 'Which is better for a monthly pension after retirement?',
+        a: 'If you already have the lump sum, an immediate pension such as Smart Pension fits, because monthly income starts one month after you buy, at a rate fixed that day. Jeevan Umang pays yearly income only after 15 to 30 years of premiums.',
       },
       {
-        q: "Should I put all my savings into a pension?",
-        a: "No. With LIC’s immediate pension, only the options that return the purchase price can be surrendered, and you can lose money doing it. Keep enough aside for emergencies and medical bills."
-      }
+        q: 'Can my spouse keep receiving the pension after me?',
+        a: 'Yes, if you choose a joint-life option when you buy. Your spouse can receive half of the pension or all of it, depending on the option. The starting pension is lower because it may be paid for longer.',
+      },
+      {
+        q: 'At what age can I start Jeevan Umang?',
+        a: 'The maximum entry age is 55 with a 15-year paying term, 50 with 20 years, 45 with 25 years and 40 with 30 years, according to LIC’s current brochure.',
+      },
     ],
+    whatsapp: {
+      heading: 'Want both worked out for you?',
+      body: 'Send your age and the amount you have in mind. Jigisha will send both LIC illustrations, Smart Pension and Jeevan Umang.',
+      button: 'Send age + amount',
+      message: 'Hi Jigisha ben, please send me both illustrations: LIC Smart Pension and Jeevan Umang.\nMy age: \nAmount or yearly budget (₹): ',
+    },
     related: [
-      {
-        label: "Income for life: what to ask first",
-        to: "/guides/jeevan-utsav-vs-jeevan-umang"
-      },
-      {
-        label: "Pension story: the retired teacher",
-        to: "/blog/the-pension-that-arrived-before-the-milk"
-      },
-      {
-        label: "Retirement and pension planning",
-        to: "/services/retirement"
-      },
-      {
-        label: "Book a free consultation",
-        to: "/contact"
-      }
-    ]
+      { label: 'Jeevan Utsav vs Jeevan Umang: which is better?', to: '/guides/jeevan-utsav-vs-jeevan-umang' },
+      { label: 'Retirement and pension planning', to: '/services/retirement' },
+      { label: 'Retirement checklist for your 50s', to: '/blog/retirement-planning-ahmedabad-50s-checklist' },
+      { label: 'Book a free consultation', to: '/contact' },
+    ],
   },
   {
-    slug: "jeevan-labh-vs-jeevan-tarun",
-    title: "College fees: one big cheque, or money every year?",
-    seoTitle: "Child Education Planning: Lump Sum or Yearly Payouts?",
-    metaDescription: "Should a child’s education fund arrive as one lump sum or in yearly payments? How to decide, and why a premium waiver matters. Free advice: +91 98240 25435.",
-    date: "2024-09-13",
-    updated: "2026-12-23",
-    readMinutes: 3,
-    targetQuery: "child education planning Ahmedabad",
-    kind: "checklist",
+    slug: 'jeevan-labh-vs-jeevan-tarun',
+    title: 'Jeevan Labh vs Jeevan Tarun: which LIC plan for your child’s education?',
+    seoTitle: 'Jeevan Labh vs Jeevan Tarun for Child Education',
+    metaDescription:
+      'Jeevan Labh pays one lump sum at maturity. Jeevan Tarun can pay yearly from age 20 to 24, then at 25. Compare both for your child. Free advice: +91 98240 25435.',
+    date: '2024-09-13',
+    updated: '2026-12-28',
+    readMinutes: 5,
+    targetQuery: 'Jeevan Labh vs Jeevan Tarun',
+    kind: 'comparison',
     intro: [
-      "Colleges ask for money in two ways. There is the large payment at admission, and there are the fees that come back every year.",
-      "A child’s fund can be shaped for either one. Decide which bill worries you more, and the choice of plan gets much easier."
+      'Short answer: choose Jeevan Labh if you want one lump sum in a year you pick. Choose Jeevan Tarun if you want money spread over the college years, from age 20 to 25.',
+      'There is a second difference that matters more. Labh is usually taken on the parent’s life, while Tarun is always on the child’s life. That decides what happens if the parent dies.',
     ],
+    comparison: {
+      columns: ['Feature', 'Jeevan Labh · Plan 736', 'Jeevan Tarun'],
+      rows: [
+        { label: 'Payout', first: 'One lump sum at maturity: Basic Sum Assured plus any bonuses', second: 'Yearly payments at ages 20 to 24 (0%, 5%, 10% or 15% of Basic Sum Assured), then the balance plus any bonuses at 25' },
+        { label: 'Policy term', first: '16, 21 or 25 years, paying for 10, 15 or 16 years', second: 'Runs until the child is 25' },
+        { label: 'Entry age', first: '8 to 59 years; the upper limit is lower for longer terms', second: 'Child aged 30 days to 12 years' },
+        { label: 'Whose life is insured', first: 'The person insured, usually the earning parent', second: 'The child' },
+        { label: 'If the parent dies', first: 'Death benefit is paid to the nominee, if the parent is the person insured', second: 'No death payment. Premiums are waived only if the Premium Waiver Benefit Rider was added' },
+        { label: 'Best suited for', first: 'A large admission payment in a known year', second: 'Fees that come back every year' },
+      ],
+    },
     sections: [
       {
-        heading: "One cheque in the admission year",
+        heading: 'Jeevan Labh: one cheque in the year you choose',
         paras: [
-          "The full amount arrives in a year you pick at the start. It works well for a large admission payment or a professional course.",
-          "You will have to keep the rest safe for the later years yourself. Think about that honestly before you choose it."
-        ]
+          'You choose a 16, 21 or 25-year term so that maturity lands near the admission year. You finish paying years before that. It works well for a large admission payment or a professional course.',
+          'You will have to keep the rest safe for the later years yourself. Think about that honestly before you choose it.',
+        ],
       },
       {
-        heading: "Payments spread over the college years",
+        heading: 'Jeevan Tarun: money across the college years',
         paras: [
-          "The money comes in parts while your child is studying, closer to the way fees are charged.",
-          "No single payment is large, so it may not cover a big admission demand by itself."
-        ]
+          'A parent or grandparent can buy it for a child up to 12. You pick one of four payout options at the start. The more you take between 20 and 24, the less is left for age 25.',
+          'Payments begin at 20. If your child starts college at 17 or 18, plan the first two years separately.',
+        ],
       },
       {
-        heading: "The question most parents forget",
+        heading: 'The question most parents forget',
         paras: [
-          "Ask whose life is insured. If it is yours, the policy pays your nominee when you die. If it is your child’s, your death does not trigger a payment. The Premium Waiver Benefit Rider can then waive the premiums and keep the policy going. It is an optional extra, it is available only while your child is a minor, and it has an age limit for the parent."
-        ]
+          'Ask whose life is insured. If it is yours, the policy pays your nominee when you die. If it is your child’s, your death does not trigger a payment. The Premium Waiver Benefit Rider can then waive the premiums and keep the policy going. It is an optional extra, it is available only while your child is a minor, and it has an age limit for the parent.',
+        ],
       },
       {
-        heading: "How much to aim for",
+        heading: 'How much to aim for',
         paras: [
-          "Education costs have been rising by roughly 8–10% a year. At 10%, a course that costs ₹10 lakh today would cost about ₹31 lakh in 12 years.",
-          "You do not have to fund all of it. Pick the share you want to be sure of, and build that first.",
-          "WhatsApp +91 98240 25435 with your age, the amount and the year you need it. Jigisha will show you which LIC plan fits, with the official document to read."
-        ]
-      }
+          'Education costs have been rising by roughly 8–10% a year. At 10%, a course that costs ₹10 lakh today would cost about ₹31 lakh in 12 years.',
+          'You do not have to fund all of it. Pick the share you want to be sure of, and build that first.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'LIC Jeevan Labh Plan 736 brochure (UIN 512N304V03)', url: 'https://licindia.in/documents/20121/1319704/LIC_Jeevan+labh_Sales+Brochure_Eng.pdf/cafcd0b7-8f9d-6b65-f5e9-b2aad0788c98?t=1762495060800' },
+      { label: 'LIC Jeevan Tarun brochure (UIN 512N299V03)', url: 'https://licindia.in/documents/20121/1319704/LIC%27s+Jeevan+Tarun+Eng+Brochure_201025.pdf/a822f990-6428-2dbc-6dbf-8a08fd8a0f5e?t=1760943373447' },
     ],
     faqs: [
       {
-        q: "When should I start a child education plan?",
-        a: "As early as you can manage the payment. A child of 4 gives you 14 years before college. A child of 12 gives you 6, so the same goal needs a much larger payment."
+        q: 'Which is better for child education, Jeevan Labh or Jeevan Tarun?',
+        a: 'For a single lump sum in a known year, Jeevan Labh. For payments spread from age 20 to 25, Jeevan Tarun. Your child’s age today and how the fees fall due decide it.',
       },
       {
-        q: "What happens to the plan if the parent dies?",
-        a: "If the parent’s life is insured, the nominee receives the death benefit. If the child’s life is insured, the policy continues only if premiums are paid or a premium waiver rider was added. Check which one you have before you sign."
+        q: 'What happens to the plan if the parent dies?',
+        a: 'If the parent’s life is insured, the nominee receives the death benefit. If the child’s life is insured, as in Jeevan Tarun, the policy continues only if premiums are paid or a premium waiver rider was added. Check which one you have before you sign.',
       },
       {
-        q: "Can the money be used for something other than college?",
-        a: "Yes. If the policy is on your child’s life, it passes into your child’s name after age 18, so the money is then theirs to use."
-      }
+        q: 'When should I start a child education plan?',
+        a: 'As early as you can manage the payment. A child of 4 gives you 14 years before college. A child of 12 gives you 6, so the same goal needs a much larger payment. Jeevan Tarun cannot be started after age 12.',
+      },
+      {
+        q: 'Can the money be used for something other than college?',
+        a: 'Yes. Jeevan Tarun passes into your child’s name after age 18, so the money is then theirs to use.',
+      },
     ],
+    whatsapp: {
+      heading: 'Want both worked out for your child?',
+      body: 'Send your age, your child’s age and your budget. Jigisha will send both LIC illustrations, Jeevan Labh and Jeevan Tarun.',
+      button: 'Send ages + budget',
+      message: 'Hi Jigisha ben, please send me both illustrations: Jeevan Labh and Jeevan Tarun.\nMy age: \nMy child’s age: \nYearly budget (₹): ',
+    },
     related: [
-      {
-        label: "The shopkeeper and the alarm clock",
-        to: "/blog/jeevan-labh-or-the-alarm-clock"
-      },
-      {
-        label: "Child education planning",
-        to: "/services/child-education"
-      },
-      {
-        label: "Kanyadaan: planning for a daughter",
-        to: "/services/kanyadaan"
-      },
-      {
-        label: "Book a free consultation",
-        to: "/contact"
-      }
-    ]
+      { label: 'Child education planning', to: '/services/child-education' },
+      { label: 'The shopkeeper and the alarm clock', to: '/blog/jeevan-labh-or-the-alarm-clock' },
+      { label: 'Jeevan Labh vs New Endowment', to: '/guides/jeevan-labh-vs-new-endowment' },
+      { label: 'Kanyadaan: planning for a daughter', to: '/services/kanyadaan' },
+      { label: 'Book a free consultation', to: '/contact' },
+    ],
   },
   {
-    slug: "jeevan-utsav-vs-jeevan-umang",
-    title: "Income for life: what to ask before you sign",
-    seoTitle: "Lifelong Income Plans: 5 Questions to Ask Before You Buy",
-    metaDescription: "A percentage on a brochure tells you very little. Five questions to ask about any lifelong income plan before you sign. Free advice: +91 98240 25435.",
-    date: "2026-10-11",
-    updated: "2026-12-23",
-    readMinutes: 3,
-    targetQuery: "lifelong income plan LIC",
-    kind: "checklist",
+    slug: 'jeevan-utsav-vs-jeevan-umang',
+    title: 'LIC Jeevan Utsav vs Jeevan Umang: compare income, bonuses and premium terms',
+    seoTitle: 'LIC Jeevan Utsav vs Jeevan Umang: Which Is Better?',
+    metaDescription:
+      'Jeevan Utsav vs Jeevan Umang — which is better? Utsav: fixed 10% income, no bonus. Umang: 8% + possible bonuses. Compare both. Free advice: +91 98240 25435.',
+    date: '2026-10-11',
+    updated: '2026-12-28',
+    readMinutes: 5,
+    targetQuery: 'Jeevan Utsav vs Jeevan Umang',
+    kind: 'comparison',
     intro: [
-      "“You will get this much per cent every year for life.” It sounds simple. Two plans can quote different percentages and the lower one can still suit you better.",
-      "The percentage is only one part. What it is a percentage of, when it starts and how long you must pay all matter as much."
+      'LIC Jeevan Utsav (Plan 771) and Jeevan Umang (Plan 745) both combine life cover with a future income, but their income and bonus rules differ. Utsav has a guaranteed income benefit of 10% of Basic Sum Assured under its terms and no bonus; Umang has an 8% survival benefit and may receive bonuses declared by LIC. Neither is a substitute for term cover sized to your family’s needs.',
+      'Short answer: there is no single better plan. Choose Jeevan Utsav if you want a shorter premium commitment and a fixed income that does not depend on bonuses. Choose Jeevan Umang if you can pay for 15–30 years and want a participating plan with possible bonus growth and a maturity benefit at age 100.',
+      'The comparison below uses LIC’s current brochures for Utsav UIN 512N363V02 and Umang UIN 512N312V03, checked on 28 December 2026. Premiums, eligibility and benefits depend on age, chosen term and policy conditions. Read the latest brochure and personalized benefit illustration before applying.',
     ],
+    comparison: {
+      columns: ['Feature', 'Jeevan Utsav · Plan 771', 'Jeevan Umang · Plan 745'],
+      rows: [
+        { label: 'Plan type', first: 'Non-participating; no bonus or share in surplus', second: 'Participating; bonuses may be declared and are not guaranteed' },
+        { label: 'Income benefit', first: 'Regular or Flexi Income Benefit equal to 10% of Basic Sum Assured, subject to policy terms', second: 'Annual survival benefit equal to 8% of Basic Sum Assured after the premium-paying term' },
+        { label: 'When income starts', first: 'Start year depends on premium term: policy year 11 for 5–8 years paid, up to year 19 for a 16-year term', second: 'After the selected 15, 20, 25 or 30-year premium-paying term' },
+        { label: 'How long benefits continue', first: 'Whole-life plan; no maturity benefit', second: 'Survival benefits up to the policy anniversary before age 100; maturity benefit at age 100' },
+        { label: 'Premium-paying terms', first: '5 to 16 years', second: '15, 20, 25 or 30 years' },
+        { label: 'Best suited for', first: 'A shorter commitment with predictable, fixed income', second: 'A longer commitment with income plus possible bonus growth' },
+      ],
+    },
     sections: [
       {
-        heading: "Five questions for any agent, including me",
+        heading: 'What the current Jeevan Utsav plan offers',
         paras: [
-          "Ask these with the benefit illustration open in front of you."
+          'The current Jeevan Utsav is Plan 771 (UIN 512N363V02), a non-participating whole-life savings plan. LIC’s brochure says its benefits are fixed by the contract and it does not receive discretionary bonuses. The earlier Plan 871 was withdrawn on 1 October 2024; use the current Plan 771 brochure when comparing a new purchase.',
+          'The premium-paying term is 5 to 16 years. For an in-force policy, the 10% Regular Income or Flexi Income Benefit begins in a policy year tied to the chosen premium term: for example, year 11 after a 5–8 year term, or year 19 after a 16-year term. Guaranteed additions accrue during the premium-paying term. There is no maturity benefit.',
+          'Regular Income is paid as it becomes due. Flexi Income can be deferred and accumulated under the interest and withdrawal rules in the policy. Check the brochure for the current rate and detailed conditions; these are contract features, not an investment-return comparison.',
+        ],
+      },
+      {
+        heading: 'How it differs from Jeevan Umang',
+        paras: [
+          'Jeevan Umang is a participating whole-life plan. Its current brochure lists 15, 20, 25 and 30-year premium terms, with an annual survival benefit of 8% of Basic Sum Assured after the premium-paying term. The policy can also receive bonuses declared by LIC; future bonus amounts are not guaranteed.',
+          'Compare the cash-flow dates as well as the percentages. Utsav’s 10% benefit does not start immediately when premiums end; the start year follows LIC’s table. Umang’s 8% survival benefit runs up to the policy anniversary before age 100, with a maturity benefit at age 100. The two percentages alone do not tell you which policy provides better value.',
+        ],
+      },
+      {
+        heading: 'Quick verdict: which plan fits which situation',
+        paras: [
+          'Match the plan to the commitment you can keep for the full term, not to the percentage headline. The 10% and 8% figures start in different policy years and apply under different rules.',
         ],
         items: [
-          "A percentage of what? It is normally the sum assured, and not the total you have paid.",
-          "In which year does the first payment reach me?",
-          "How many years do I have to pay, and what happens if I stop?",
-          "Which figures are guaranteed, and which depend on bonuses?",
-          "What will my family receive if I die in year 5, and in year 25?"
-        ]
+          'You want to stop paying in 5–16 years and prefer a fixed income: look at Jeevan Utsav (Plan 771).',
+          'You can pay for 15–30 years and want a participating plan with a maturity benefit at 100: look at Jeevan Umang (Plan 745).',
+          'You need income to start next month from a lump sum you already hold: neither plan fits. That is an immediate pension, such as LIC’s Smart Pension.',
+          'You have a home loan or young dependants: size term cover first. Neither savings plan substitutes for it.',
+        ],
       },
       {
-        heading: "Fixed income or possible bonuses",
+        heading: 'How to decide which plan to examine',
         paras: [
-          "Some plans fix the income in the contract, and you know the figure from the first day. Others may add bonuses that LIC declares each year. Those can go up or down and nobody can promise them.",
-          "If an uncertain figure would keep you awake, choose the fixed one."
-        ]
+          'Start with the date you need income, the premium you can sustain, how long you can pay, and whether you want a non-participating plan or are comfortable with bonuses that may vary. Ask for both official benefit illustrations using the same age, Basic Sum Assured and payment frequency, then compare total premiums, benefit start dates, surrender terms and the death benefit.',
+          'Do not compare only “10% versus 8%”: each percentage is applied to Basic Sum Assured under its own timing and policy rules. First make sure your family has adequate life cover for loans and dependants. These savings plans are designed for a different job.',
+          'For an illustration, call or WhatsApp +91 98240 25435. Review the assumptions and current LIC policy documents before making a decision; an illustration is not a promise of a future bonus or a personalized recommendation.',
+        ],
       },
-      {
-        heading: "When this is the wrong purchase",
-        paras: [
-          "If you have a home loan or small children and little cover, get term cover first. A lifelong income plan is a slow way to protect a young family.",
-          "If you need income next month, you need a pension that starts straight away."
-        ]
-      },
-      {
-        heading: "Compare them side by side",
-        paras: [
-          "Two illustrations for the same age and the same yearly payment will tell you more than any website. WhatsApp +91 98240 25435 with your age, the amount and the year you need it. Jigisha will show you which LIC plan fits, with the official document to read."
-        ]
-      }
+    ],
+    sources: [
+      { label: 'LIC Jeevan Utsav Plan 771 brochure (UIN 512N363V02)', url: 'https://licindia.in/documents/20121/1319704/Jeevan+Utsav+Sales+Brochure_141025.pdf/da84d78a-ef72-c80f-b8df-83bb7565f087?t=1760429620376' },
+      { label: 'LIC Jeevan Umang Plan 745 brochure (UIN 512N312V03)', url: 'https://licindia.in/documents/20121/1248984/LIC_Jeevan+Umang_Sales+Brochure_Eng_Single_26112026.pdf/fcfb20d0-a66b-0be9-abc9-7597b2b2a73c?t=1795684681021' },
+      { label: 'LIC current whole-life plan list', url: 'https://www.licindia.in/en/web/guest/whole-life-plans' },
     ],
     faqs: [
       {
-        q: "Is a higher percentage always better?",
-        a: "No. The percentages may start in different years and follow different rules. Compare the total you pay, the year income starts and what your family receives."
+        q: 'Jeevan Utsav or Jeevan Umang: which is better?',
+        a: 'Neither is better for everyone. Jeevan Utsav suits someone who wants a fixed income with no dependence on bonuses and a shorter 5–16 year premium term. Jeevan Umang suits someone who can pay for 15–30 years and accepts bonuses that may vary. Compare both official illustrations at the same age and sum assured.',
       },
       {
-        q: "Are bonuses guaranteed?",
-        a: "Future bonuses are not guaranteed. LIC declares them, and an illustration only shows what could happen."
+        q: 'Jeevan Umang vs Jeevan Utsav: which is better?',
+        a: 'Start from the premium term you can sustain and the year you need income to begin. Utsav (5–16 years of premiums, fixed 10% income benefit from a later policy year, no bonus) fits a shorter commitment; Umang (15–30 years of premiums, 8% survival benefit plus whatever bonuses LIC declares) fits a longer one. Ask for both benefit illustrations back-to-back — same age, same sum assured — and compare total premiums against benefit start dates.',
       },
       {
-        q: "Can I stop paying after a few years?",
-        a: "You can, but you may lose a good part of the benefits. Choose a payment you can keep up for the full period."
-      }
+        q: 'What is the current LIC Jeevan Utsav plan number?',
+        a: 'LIC currently lists Jeevan Utsav as Plan 771 (UIN 512N363V02). Plan 871 (UIN 512N363V01) was withdrawn on 1 October 2024. Check the current LIC brochure before comparing a new purchase.',
+      },
+      {
+        q: 'Is the Jeevan Utsav income guaranteed?',
+        a: 'The current Plan 771 brochure describes Regular or Flexi Income Benefits and guaranteed additions under the policy terms. The first income year depends on the premium-paying term. Read the brochure and personalized illustration for the conditions that apply to your case.',
+      },
+      {
+        q: 'What is the difference between Regular Income and Flexi Income in Jeevan Utsav?',
+        a: 'Regular Income is paid when due. Flexi Income can be deferred and accumulated under the interest and withdrawal rules in the policy. Check the current Plan 771 brochure for the applicable rate and conditions.',
+      },
+      {
+        q: 'Does Jeevan Utsav replace term insurance?',
+        a: 'No. Its life cover is modest compared with a term plan for the same premium. Families with loans or young dependants should size term cover first, then use Jeevan Utsav for a defined income goal.',
+      },
+      {
+        q: 'Jeevan Utsav vs Jeevan Umang: which gives more income?',
+        a: 'The headline rates are 10% of Basic Sum Assured for Utsav and 8% for Umang, but they begin in different policy years and Umang may add bonuses while Utsav does not. Do not compare the percentages alone: ask LIC for both benefit illustrations at the same age and Basic Sum Assured, then compare the annual income in each year.',
+      },
+      {
+        q: 'Is Jeevan Utsav or Jeevan Umang better for retirement?',
+        a: 'Neither is a pure retirement product. If you need pension income to start immediately from a corpus, an immediate pension such as LIC’s Smart Pension fits better. If you are still earning and want whole-life income after a premium term, compare Utsav and Umang illustrations on the date you want income to start.',
+      },
+      {
+        q: 'Can I hold both Jeevan Utsav and Jeevan Umang?',
+        a: 'Multiple LIC policies can be held together, but more savings policies also mean more annual premium. Check total premium against your income, keep term cover and an emergency fund in place, and run the illustration for each before deciding.',
+      },
     ],
+    whatsapp: {
+      heading: 'Which one pays you more? See your own numbers.',
+      body: 'Send your age and yearly budget. Jigisha will send both LIC illustrations, Jeevan Utsav and Jeevan Umang, for the same age and sum assured.',
+      button: 'Send age + budget',
+      message: 'Hi Jigisha ben, please send me both illustrations: Jeevan Utsav and Jeevan Umang.\nMy age: \nYearly budget (₹): ',
+    },
     related: [
-      {
-        label: "Pension now or income later",
-        to: "/guides/jeevan-akshay-vs-jeevan-umang"
-      },
-      {
-        label: "Retirement and pension planning",
-        to: "/services/retirement"
-      },
-      {
-        label: "How much cover does my family need?",
-        to: "/services/term-insurance"
-      },
-      {
-        label: "Book a free consultation",
-        to: "/contact"
-      }
-    ]
+      { label: 'Jeevan Akshay vs Jeevan Umang', to: '/guides/jeevan-akshay-vs-jeevan-umang' },
+      { label: 'Retirement & pension plans in Ahmedabad', to: '/services/retirement' },
+      { label: 'Term insurance vs endowment', to: '/guides/term-vs-endowment' },
+      { label: 'Book a free consultation', to: '/contact' },
+    ],
   },
   {
     slug: 'lic-plans-salaried-employees',
@@ -911,7 +967,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: [
-      { label: 'Pension now or income later', to: '/guides/jeevan-akshay-vs-jeevan-umang' },
+      { label: 'Jeevan Akshay vs Jeevan Umang', to: '/guides/jeevan-akshay-vs-jeevan-umang' },
       { label: 'Pension story: the retired teacher', to: '/blog/the-pension-that-arrived-before-the-milk' },
       { label: 'LIC advisor in Shela', to: '/areas/shela' },
       { label: 'Book a free consultation', to: '/contact' },
@@ -1741,86 +1797,97 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: "jeevan-labh-vs-new-endowment",
-    title: "Saving for a date: finish paying early, or pay less each year?",
-    seoTitle: "Endowment Savings: Pay for Fewer Years or Pay Less a Year?",
-    metaDescription: "Two ways to save towards a fixed date with life cover: finish paying early, or spread it out. How to choose the one you can keep up. Call +91 98240 25435.",
-    date: "2026-12-22",
-    updated: "2026-12-23",
-    readMinutes: 3,
-    targetQuery: "endowment savings plan Ahmedabad",
-    kind: "checklist",
+    slug: 'jeevan-labh-vs-new-endowment',
+    title: 'Jeevan Labh vs New Endowment: which LIC savings plan fits your goal?',
+    seoTitle: 'Jeevan Labh vs New Endowment Plan: Which LIC Endowment to Choose',
+    metaDescription:
+      'Two LIC endowment plans with maturity plus bonuses. Jeevan Labh finishes premiums early over 16/21/25-year terms; New Endowment runs longer terms. How to pick.',
+    date: '2026-12-22',
+    updated: '2026-12-28',
+    readMinutes: 5,
+    targetQuery: 'jeevan labh vs new endowment',
+    kind: 'comparison',
     intro: [
-      "You know the year you need the money. The next question is how you want to pay for it.",
-      "You can pay more each year and finish early, or pay less each year for longer. In both cases the money comes on the date you chose, and your life cover runs until then."
+      'Short answer: both are savings-with-cover plans that pay the sum assured plus bonuses on maturity. Jeevan Labh (Plan 736) is a limited-premium plan with 16, 21 or 25-year terms and premiums paid over a shorter period, so it suits a dated goal. New Endowment (Plan 714) offers longer terms with the premium spread across the whole term, so it suits a longer horizon and a lower yearly outgo for the same cover.',
+      'Neither is a term plan or a high-return investment. If you have no dependants’ cover yet, term insurance comes first; I explain that order on every consultation.',
     ],
+    comparison: {
+      columns: ['Feature', 'Jeevan Labh · Plan 736', 'New Endowment · Plan 714'],
+      rows: [
+        { label: 'Premium paying', first: 'Limited: 10, 15 or 16 years, matched to a 16, 21 or 25-year term', second: 'Spread across the policy term' },
+        { label: 'Policy term', first: '16, 21 or 25 years', second: '12 to 35 years' },
+        { label: 'What you get', first: 'Sum assured plus bonuses at maturity', second: 'Sum assured plus bonuses at maturity' },
+        { label: 'Best for', first: 'A milestone with a known year: a child’s college, a home down payment', second: 'A long, flexible horizon where yearly premium matters' },
+        { label: 'Life cover', first: 'Through the policy term', second: 'Through the policy term' },
+        { label: 'Maximum entry age', first: '59 years; lower for longer terms', second: '50 years' },
+      ],
+    },
     sections: [
       {
-        heading: "Finish paying early",
+        heading: 'Where Jeevan Labh wins',
         paras: [
-          "You pay for part of the term and then wait for the date. This suits a business owner in good years, or a parent who wants payments over before college starts.",
-          "Each payment is larger. Check that you could still make it in a bad year."
-        ]
-      },
-      {
-        heading: "Pay less, for longer",
-        paras: [
-          "The cost is spread across the whole term, so each year is lighter. This suits a steady salary and a goal that is far away.",
-          "You will still be paying close to the end. If you plan to retire before then, count those years carefully."
-        ]
-      },
-      {
-        heading: "What this kind of saving will not do",
-        paras: [
-          "Growth is modest. In LIC’s own brochure example for a 25-year endowment, the maturity amount works out to roughly 2% a year in the lower scenario and 5% in the higher one, before tax on premiums. Neither scenario is guaranteed. Other investments may grow more.",
-          "The life cover is also small for the premium. If your family depends on your income, buy term cover first."
-        ]
-      },
-      {
-        heading: "Decide in one sitting",
-        paras: [
-          "WhatsApp +91 98240 25435 with your age, the amount and the year you need it. Jigisha will show you which LIC plan fits, with the official document to read."
+          'Labh is built for a deadline. Because premiums stop years before maturity, the policy becomes emotionally and financially lighter: you finish paying, then wait for the date. If your goal is “₹X in 2038”, a 16-year term with 10 years of premium lines up well.',
         ],
+      },
+      {
+        heading: 'Where New Endowment wins',
+        paras: [
+          'New Endowment gives you more term for the same sum assured, which lowers the yearly premium, and it stretches the cover further into the future. For someone planning for retirement age or a very long horizon, that flexibility is worth more than an early finish.',
+        ],
+      },
+      {
+        heading: 'What neither plan does',
+        paras: [
+          'Neither replaces term insurance: for the same premium, term cover is many times larger, and it is what your family actually needs if the earner dies. Neither is built for high returns either. Bonuses are not guaranteed, so judge the plan on the figures LIC marks as guaranteed.',
+        ],
+      },
+      {
+        heading: 'How to choose in one sitting',
+        paras: [],
         items: [
-          "Name the goal and its year.",
-          "Write the yearly payment you could manage even in a poor year.",
-          "Check your term cover.",
-          "Compare the maturity amount with the cost of the goal."
-        ]
-      }
+          'Name the goal and the year you need the money. A known year favours Jeevan Labh.',
+          'Compare the yearly premium with what you can comfortably pay for the whole paying period, not just this year.',
+          'Check the family’s term cover first. If it is thin, fix that before adding savings.',
+          'Ask for both LIC illustrations at your age and the sum assured you want, then compare the maturity amount against the goal, not just against each other.',
+        ],
+      },
     ],
     faqs: [
       {
-        q: "What happens if I miss payments?",
-        a: "You get a grace period of 30 days, or 15 days if you pay monthly. After that the policy lapses. It can be revived within 5 years of the first missed premium, subject to LIC’s conditions. If you have paid at least one full year, it can continue with reduced benefits."
+        q: 'Which is better, Jeevan Labh or New Endowment?',
+        a: 'Neither is universally better. Jeevan Labh suits a dated milestone because premiums finish early; New Endowment suits a long horizon with a lower yearly premium. Decide by goal year and cash flow, and compare official LIC illustrations at your own age.',
       },
       {
-        q: "Can I take the money out early?",
-        a: "LIC’s current endowment plans can be surrendered after the first policy year if a full year’s premium is paid, but you will usually get back much less than you paid. The guaranteed part is only 30% of premiums in year 2 and 50% in years 4 to 7. A loan against the policy may cost you less."
+        q: 'Can I have both?',
+        a: 'Yes, and some families do: New Endowment for a long-term base and Jeevan Labh timed to a specific milestone. Keep the total premium affordable across both, and protect them with enough term cover.',
       },
       {
-        q: "Is the maturity amount guaranteed?",
-        a: "The sum assured is payable under the policy terms if premiums are paid. Bonuses are declared by LIC and are not guaranteed."
-      }
+        q: 'Do these plans have a premium calculator?',
+        a: 'There is no single premium figure: it depends on your age, sum assured, term and the plan. Online calculators that ignore those inputs mislead. LIC’s illustration for your exact numbers is the only reliable quote.',
+      },
+      {
+        q: 'Are endowment plans taxable?',
+        a: 'Qualifying policies are usually tax-free at maturity under the current rules, and the premiums may qualify for deduction. High-premium policies have limits. The tax guide on this site covers the 2026–27 position; confirm with your tax advisor.',
+      },
     ],
+    sources: [
+      { label: 'LIC Jeevan Labh Plan 736 brochure (UIN 512N304V03)', url: 'https://licindia.in/documents/20121/1319704/LIC_Jeevan+labh_Sales+Brochure_Eng.pdf/cafcd0b7-8f9d-6b65-f5e9-b2aad0788c98?t=1762495060800' },
+      { label: 'LIC New Endowment Plan 714 brochure (UIN 512N277V03)', url: 'https://licindia.in/documents/20121/1319704/LIC%27s+NEW+ENDOWMENT+PLAN+714.pdf/77f3167c-ae64-a1ea-d348-1c66f4455aed?t=1760357386313' },
+      { label: 'LIC India — policy conditions', url: 'https://licindia.in/policy-conditions' },
+    ],
+    whatsapp: {
+      heading: 'Want both worked out for your goal?',
+      body: 'Send your age, yearly budget and the year you need the money. Jigisha will send both LIC illustrations, Jeevan Labh and New Endowment.',
+      button: 'Send age + budget',
+      message: 'Hi Jigisha ben, please send me both illustrations: Jeevan Labh and New Endowment.\nMy age: \nYearly budget (₹): \nYear I need the money: ',
+    },
     related: [
-      {
-        label: "College fees: one cheque or yearly money?",
-        to: "/guides/jeevan-labh-vs-jeevan-tarun"
-      },
-      {
-        label: "Savings and endowment planning",
-        to: "/services/wealth-creation"
-      },
-      {
-        label: "Revive, surrender or paid-up?",
-        to: "/guides/lic-revival-vs-surrender-vs-paid-up"
-      },
-      {
-        label: "Book a free consultation",
-        to: "/contact"
-      }
-    ]
+      { label: 'Savings & endowment plans in Ahmedabad', to: '/services/wealth-creation' },
+      { label: 'Jeevan Labh vs Jeevan Tarun', to: '/guides/jeevan-labh-vs-jeevan-tarun' },
+      { label: 'Term vs endowment', to: '/guides/term-vs-endowment' },
+      { label: 'LIC and income tax in 2026–27', to: '/guides/lic-tax-benefit-80c-section-123' },
+      { label: 'Free protection check', to: '/protection-check' },
+    ],
   },
 ];
 

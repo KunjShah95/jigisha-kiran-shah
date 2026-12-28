@@ -477,7 +477,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       },
       {
         q: 'Do you visit units in GIDC Vatva?',
-        a: 'Yes. Meetings can be held at your unit in Vatva by appointment (Mon–Sat, 9 AM–6 PM), at the Shela office, or over phone and WhatsApp. Book a time at jigishakiranshah.in/book.',
+        a: 'Yes. Meetings can be held at your unit in Vatva by appointment, at the Shela office, or over phone and WhatsApp. Book a time at jigishakiranshah.in/book.',
       },
     ],
   },

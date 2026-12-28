@@ -17,7 +17,17 @@ export const LIC_SAATHI_URL = 'https://saathi.licindia.co.in/s/jigisha-kiran-sha
 /** IRDAI's public agent locator — the regulator's own lookup. */
 export const IRDAI_AGENT_LOCATOR = 'https://agencyportal.irdai.gov.in/PublicAccess/AgentLocator.aspx';
 export const ADDRESS = 'Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057';
-export const HOURS = 'Monday–Saturday, 9:00 AM–6:00 PM IST';
+/** Same hours as the Google Business Profile (checked 28 Dec 2026). Change both together. */
+export const HOURS = 'Monday–Saturday, 9:00 AM–9:00 PM; Sunday, 9:00 AM–2:00 PM IST';
+const OPENING_HOURS = [
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '09:00',
+    closes: '21:00',
+  },
+  { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '09:00', closes: '14:00' },
+];
 
 /**
  * Every profile that points at the same real-world person/business. These are
@@ -75,7 +85,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'Where is the office of Jigisha Kiran Shah, LIC advisor?',
-    a: 'Office at Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057. Call +91 98240 25435 or WhatsApp for appointments. Open Monday to Saturday, 9 AM to 6 PM. Get directions via Google Business profile.',
+    a: 'Office at Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057. Call +91 98240 25435 or WhatsApp for appointments. Open Monday to Saturday, 9 AM to 9 PM, and Sunday, 9 AM to 2 PM. Get directions via Google Business profile.',
   },
   {
     q: 'What LIC plans does Jigisha Kiran Shah offer?',
@@ -107,7 +117,7 @@ export const FAQS: FAQItem[] = [
   },
   {
     q: 'How can I contact Jigisha Kiran Shah?',
-    a: 'The quickest way is WhatsApp: message +91 98240 25435 and Jigisha replies herself, Monday to Saturday, 9 AM to 6 PM. You can also call the same number, email jkshahlic@gmail.com or visit the Shela office. The first chat is free and carries no obligation to buy.',
+    a: 'The quickest way is WhatsApp: message +91 98240 25435 and Jigisha replies herself, Monday to Saturday, 9 AM to 9 PM, and Sunday, 9 AM to 2 PM. You can also call the same number, email jkshahlic@gmail.com or visit the Shela office. The first chat is free and carries no obligation to buy.',
   },
   {
     q: 'Do I have to visit the office, or can I just message on WhatsApp?',
@@ -172,14 +182,7 @@ export function localBusinessJsonLd() {
     // value (22.9734, 72.5) was ~4 km off, towards Sarkhej/Makarba.
     geo: { '@type': 'GeoCoordinates', latitude: 22.995914, longitude: 72.465441 },
     hasMap: GOOGLE_MAPS_URL,
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '09:00',
-        closes: '18:00',
-      },
-    ],
+    openingHoursSpecification: OPENING_HOURS,
     currenciesAccepted: 'INR',
     // No aggregateRating here on purpose. A hand-typed count drifts from the
     // live Google profile (it said 73 while the page said 70+), and Google
@@ -197,13 +200,8 @@ export function localBusinessJsonLd() {
         email: EMAIL,
         areaServed: 'IN',
         availableLanguage: ['English', 'Hindi', 'Gujarati'],
-        description: 'Phone and WhatsApp on the same number. Monday to Saturday, 9:00 AM to 6:00 PM IST.',
-        hoursAvailable: {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-          opens: '09:00',
-          closes: '18:00',
-        },
+        description: 'Phone and WhatsApp on the same number. Monday to Saturday, 9:00 AM to 9:00 PM IST; Sunday, 9:00 AM to 2:00 PM IST.',
+        hoursAvailable: OPENING_HOURS,
       },
     ],
     founder: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Jigisha Kiran Shah', jobTitle: 'LIC Advisor', url: `${SITE_URL}/about` },

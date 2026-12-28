@@ -76,7 +76,7 @@ export function SelectField({
 export function NextSteps({ dark = false }: { dark?: boolean }) {
   const steps = [
     'WhatsApp opens with your name, phone and goal filled in — press send there to reach Jigisha.',
-    'You get a reply on WhatsApp or a call back, Mon–Sat, 9 AM–6 PM.',
+    'You get a reply on WhatsApp or a call back, Mon–Sat 9 AM–9 PM, Sun 9 AM–2 PM.',
     'First consultation is free — by phone, on WhatsApp, or in person at the Shela office.',
   ];
   return (

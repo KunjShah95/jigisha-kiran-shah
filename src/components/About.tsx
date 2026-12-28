@@ -52,7 +52,7 @@ const About = () => {
                 </p>
                 <p className="mt-2 flex items-start gap-3 text-left text-base text-white/80">
                   <Clock className="mt-1 h-5 w-5 shrink-0 text-marigold" aria-hidden="true" />
-                  Monday to Saturday, 9 AM to 6 PM
+                  Mon–Sat 9 AM–9 PM, Sun 9 AM–2 PM
                 </p>
               </div>
             </div>

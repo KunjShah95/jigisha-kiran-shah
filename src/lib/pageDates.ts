@@ -16,17 +16,17 @@ import { SITE_URL } from './seo';
 
 /** Static (hub) routes, in sitemap order, with content-change dates. */
 export const STATIC_ROUTES: Array<{ path: string; updated: string; priority: number }> = [
-  { path: '/', updated: '2026-12-24', priority: 1.0 },
-  { path: '/gu', updated: '2026-12-22', priority: 0.9 },
-  { path: '/hi', updated: '2026-12-20', priority: 0.9 },
+  { path: '/', updated: '2026-12-28', priority: 1.0 },
+  { path: '/gu', updated: '2026-12-28', priority: 0.9 },
+  { path: '/hi', updated: '2026-12-28', priority: 0.9 },
   { path: '/services', updated: '2026-12-15', priority: 0.9 },
-  { path: '/contact', updated: '2026-12-20', priority: 0.9 },
-  { path: '/book', updated: '2026-12-16', priority: 0.9 },
+  { path: '/contact', updated: '2026-12-28', priority: 0.9 },
+  { path: '/book', updated: '2026-12-28', priority: 0.9 },
   { path: '/protection-check', updated: '2026-12-16', priority: 0.9 },
-  { path: '/about', updated: '2026-12-23', priority: 0.8 },
+  { path: '/about', updated: '2026-12-28', priority: 0.8 },
   { path: '/reviews', updated: '2026-12-24', priority: 0.7 },
   { path: '/areas', updated: '2026-12-15', priority: 0.8 },
-  { path: '/guides', updated: '2026-12-16', priority: 0.8 },
+  { path: '/guides', updated: '2026-12-28', priority: 0.8 },
   { path: '/resources', updated: '2026-12-23', priority: 0.7 },
   { path: '/calculators', updated: '2026-12-24', priority: 0.7 },
   { path: '/policy-card', updated: '2026-11-09', priority: 0.8 },
@@ -34,7 +34,7 @@ export const STATIC_ROUTES: Array<{ path: string; updated: string; priority: num
   { path: '/glossary', updated: '2026-12-23', priority: 0.7 },
   { path: '/gallery', updated: '2026-12-16', priority: 0.5 },
   { path: '/sitemap', updated: '2026-12-15', priority: 0.6 },
-  { path: '/press', updated: '2026-12-24', priority: 0.6 },
+  { path: '/press', updated: '2026-12-28', priority: 0.6 },
   { path: '/privacy', updated: '2026-12-24', priority: 0.3 },
 ];
 
@@ -44,7 +44,7 @@ export const PAGE_UPDATED: Record<string, string> = Object.fromEntries(
 );
 
 /** Every area page shares one template; office-address H1s added 20 Dec 2026. */
-export const AREA_UPDATED = '2026-12-23';
+export const AREA_UPDATED = '2026-12-28';
 
 /**
  * A service page's date: its own `updated` in the data when the copy last

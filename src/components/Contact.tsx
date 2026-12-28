@@ -115,7 +115,7 @@ const Contact = () => {
               Contact Your <span className="text-emerald">LIC Advisor</span> in Ahmedabad
             </h1>
             <p className="text-base lg:text-lg text-gray-600 mb-8 lg:mb-10 leading-relaxed font-light">
-              The easiest way to reach Jigisha is a WhatsApp message. Ask your question in your own words, in English, Hindi or Gujarati, and she replies herself. Open Monday to Saturday, 9 AM to 6 PM.
+              The easiest way to reach Jigisha is a WhatsApp message. Ask your question in your own words, in English, Hindi or Gujarati, and she replies herself. Open Monday to Saturday, 9 AM to 9 PM, and Sunday, 9 AM to 2 PM.
             </p>
 
             <a
@@ -223,7 +223,7 @@ const Contact = () => {
                     name="time"
                     value={formData.time}
                     onChange={handleChange}
-                    placeholder="Any time, Mon–Sat"
+                    placeholder="Any time in office hours"
                     options={TIME_OPTIONS}
                   />
                 </Field>

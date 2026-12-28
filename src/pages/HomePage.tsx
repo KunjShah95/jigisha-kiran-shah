@@ -120,7 +120,7 @@ export default function HomePage() {
                 Talk to Jigisha <span className="text-marigold">today.</span>
               </h2>
               <p className="mx-auto mt-5 max-w-md text-base text-white/75">
-                Free to ask. Open Mon–Sat, 9 AM–6 PM. Office at Orchid Legacy, Shela, Ahmedabad.
+                Free to ask. Open Mon–Sat 9 AM–9 PM, Sun 9 AM–2 PM. Office at Orchid Legacy, Shela, Ahmedabad.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">

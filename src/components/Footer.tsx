@@ -131,7 +131,7 @@ const Footer = () => {
                 </a>
                 <div className="flex items-start gap-3 text-sm text-white/60">
                     <Clock className="w-5 h-5 text-emerald-bright shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>Monday to Saturday, 9 AM to 6 PM</span>
+                    <span>Mon–Sat 9 AM–9 PM, Sun 9 AM–2 PM</span>
                 </div>
                 <a href="mailto:jkshahlic@gmail.com" data-cta="footer-email" className="flex min-h-11 items-center gap-3 text-sm text-white/60 group hover:text-emerald-bright transition-colors">
                     <Mail className="w-5 h-5 text-emerald-bright shrink-0" aria-hidden="true" />
