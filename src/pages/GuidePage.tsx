@@ -298,6 +298,16 @@ export default function GuidePage() {
           </div>
         )}
 
+        {guide.whatsapp && (
+          <aside aria-labelledby="guide-illustration-heading" className="rounded-2xl border border-emerald/30 bg-sage/40 p-5 sm:p-6 mb-10">
+            <h2 id="guide-illustration-heading" className="text-xl font-display font-bold text-midnight mb-2">{guide.whatsapp.heading}</h2>
+            <p className="text-[15px] text-gray-700 leading-relaxed mb-4">{guide.whatsapp.body}</p>
+            <a href={whatsappUrl(guide.whatsapp.message)} data-cta="guide-illustration" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-3 px-5 rounded-xl text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-ui min-h-11">
+              <MessageCircle className="w-4 h-4" aria-hidden="true" /> {guide.whatsapp.button}
+            </a>
+          </aside>
+        )}
+
         {guide.sections.map((sec, i) => (
           <section key={i} className="mb-10">
             <h2 className="text-2xl lg:text-3xl font-display font-extrabold tracking-tight text-ink mb-4 mt-2">{sec.heading}</h2>
@@ -367,7 +377,7 @@ export default function GuidePage() {
             <a href="tel:+919824025435" className="inline-flex items-center gap-2 bg-gold text-midnight font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-gold-light active:scale-[0.98] transition-ui min-h-11">
               <Phone className="w-4 h-4" aria-hidden="true" /> {PHONE_DISPLAY}
             </a>
-            <a href={whatsappUrl(isGu ? `નમસ્તે જિગિષા બેન, મેં તમારી ગાઇડ "${guide.title}" વાંચી અને એક પ્રશ્ન છે.` : `Hi Jigisha ben, I read your guide "${guide.title}" and have a question.`)} data-cta="guide-whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-ui min-h-11">
+            <a href={whatsappUrl(guide.whatsapp ? guide.whatsapp.message : isGu ? `નમસ્તે જિગિષા બેન, મેં તમારી ગાઇડ "${guide.title}" વાંચી અને એક પ્રશ્ન છે.` : `Hi Jigisha ben, I read your guide "${guide.title}" and have a question.`)} data-cta="guide-whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-ui min-h-11">
               <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
             </a>
             <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-white/10 text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-white/20 active:scale-[0.98] transition-ui min-h-11">
