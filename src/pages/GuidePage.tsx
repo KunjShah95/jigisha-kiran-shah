@@ -374,7 +374,7 @@ export default function GuidePage() {
             {L.ctaP}
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="tel:+919824025435" className="inline-flex items-center gap-2 bg-gold text-midnight font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-gold-light active:scale-[0.98] transition-ui min-h-11">
+            <a href="tel:+919824025435" className="inline-flex items-center gap-2 bg-gold text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-gold-dark active:scale-[0.98] transition-ui min-h-11">
               <Phone className="w-4 h-4" aria-hidden="true" /> {PHONE_DISPLAY}
             </a>
             <a href={whatsappUrl(guide.whatsapp ? guide.whatsapp.message : isGu ? `નમસ્તે જિગિષા બેન, મેં તમારી ગાઇડ "${guide.title}" વાંચી અને એક પ્રશ્ન છે.` : `Hi Jigisha ben, I read your guide "${guide.title}" and have a question.`)} data-cta="guide-whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-whatsapp-dark active:scale-[0.98] transition-ui min-h-11">

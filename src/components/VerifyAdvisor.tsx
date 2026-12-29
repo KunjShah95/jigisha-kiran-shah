@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
-import { BadgeCheck, ExternalLink, MapPin, ShieldCheck, Star } from 'lucide-react';
+import { ExternalLink, MapPin, ShieldCheck, Star } from 'lucide-react';
 import {
   ADDRESS,
   GOOGLE_MAPS_URL,
   HOURS,
   IRDAI_AGENT_LOCATOR,
-  LIC_SAATHI_URL,
   REVIEW_URL,
 } from '../lib/seo';
 
@@ -13,22 +12,15 @@ import {
  * Anti-scam credibility block.
  *
  * Why this exists: a visitor cannot tell a genuine LIC agent from a lead farm by
- * the design alone. What they can do is check four public records in two minutes.
+ * the design alone. What they can do is check three public records in two minutes.
  * So this section links out to the records instead of adding another badge:
- * LIC's own agent page, the Google reviews, IRDAI's agent locator and the office.
+ * the Google reviews, IRDAI's agent locator and the office.
  *
  * Keep every link here pointing at an official third party. A self-referential
  * "verified" badge is exactly the pattern this section is meant to avoid.
  */
 
 const CHECKS = [
-  {
-    icon: BadgeCheck,
-    title: 'LIC’s own agent page',
-    text: 'My agent page is on LIC’s website. Anyone can look it up, and any LIC branch can confirm it.',
-    href: LIC_SAATHI_URL,
-    cta: 'Open LIC Saathi',
-  },
   {
     icon: Star,
     title: '5.0 on Google · 70+ reviews',
@@ -61,7 +53,7 @@ export default function VerifyAdvisor() {
             Don’t take my word for it. <span className="text-emerald">Verify.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-base text-ink/70">
-            Two minutes of checking is worth more than any badge on a website. These four checks
+            Two minutes of checking is worth more than any badge on a website. These three checks
             work for any LIC agent, including me.
           </p>
         </div>

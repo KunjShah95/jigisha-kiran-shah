@@ -10,6 +10,33 @@ import { MessageCircle } from 'lucide-react'
 import { whatsappUrl } from '../lib/contact'
 import { SERVICE_PAGES } from '../data/servicePages'
 
+/** Jobs on a policy someone already owns. Everything else here is new cover. */
+const SERVICING = new Set([
+  'policy-review-claims',
+  'lic-policy-revival',
+  'nominee-change',
+  'lic-policy-tracing',
+  'nri-lic-services',
+  'lic-policy-loan',
+  'lic-address-name-change',
+  'lic-surrender',
+])
+
+const DETAILED = SERVICE_PAGES.filter((p) => p.sections?.length)
+const GROUPS = [
+  {
+    heading: 'Servicing an existing LIC policy',
+    intro:
+      'Already hold a LIC policy — yours, a parent’s, or one whose agent has disappeared? These are the jobs that decide whether a claim is paid in weeks or in months, and they are handled for any LIC policy regardless of who sold it.',
+    pages: DETAILED.filter((p) => SERVICING.has(p.slug)),
+  },
+  {
+    heading: 'Cover for your family and business',
+    intro: 'Starting something new? Each page explains one goal in plain words before you talk about a plan.',
+    pages: DETAILED.filter((p) => !SERVICING.has(p.slug)),
+  },
+]
+
 export default function ServicesPage() {
   const onMove = useSpotlight()
   useSEO({
@@ -49,34 +76,34 @@ export default function ServicesPage() {
           they are trying to fix, find or claim something. */}
       <section className="py-16 lg:py-24 bg-white">
         <div className="container">
-          <h2 className="text-4xl lg:text-5xl font-display font-extrabold leading-[1.05] tracking-[-0.03em] text-ink mb-4">
-            Servicing an existing LIC policy
-          </h2>
-          <p className="text-base text-gray-600 font-light leading-relaxed max-w-3xl mb-8">
-            Already hold a LIC policy — yours, a parent’s, or one whose agent has disappeared? These
-            are the jobs that decide whether a claim is paid in weeks or in months, and they are
-            handled for any LIC policy regardless of who sold it.
-          </p>
-          <div className="grid md:grid-cols-2 gap-4">
-            {SERVICE_PAGES.filter((p) => p.sections?.length).map((p) => (
-              <Link
-                key={p.slug}
-                to={`/services/${p.slug}`}
-                onMouseMove={onMove}
-                className="spotlight-card group flex flex-col justify-between bg-white rounded-2xl border border-border p-6 hover:border-gold/40 hover:shadow-lg transition-ui relative overflow-hidden"
-              >
-                <div className="relative z-10">
-                  <h3 className="font-display font-bold text-lg text-midnight mb-2 group-hover:text-gold-dark transition-colors">
-                    {p.h1}
-                  </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed font-light">{p.description}</p>
-                </div>
-                <span className="relative z-10 inline-flex items-center gap-2 mt-4 text-sm font-bold text-gold-dark">
-                  What it involves <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
+          {GROUPS.map((group) => (
+          <div key={group.heading} className="mb-16 last:mb-0">
+            <h2 className="text-4xl lg:text-5xl font-display font-extrabold leading-[1.05] tracking-[-0.03em] text-ink mb-4">
+              {group.heading}
+            </h2>
+            <p className="text-base text-gray-600 font-light leading-relaxed max-w-3xl mb-8">{group.intro}</p>
+            <div className="grid md:grid-cols-2 gap-4">
+              {group.pages.map((p) => (
+                <Link
+                  key={p.slug}
+                  to={`/services/${p.slug}`}
+                  onMouseMove={onMove}
+                  className="spotlight-card group flex flex-col justify-between bg-white rounded-2xl border border-border p-6 hover:border-gold/40 hover:shadow-lg transition-ui relative overflow-hidden"
+                >
+                  <div className="relative z-10">
+                    <h3 className="font-display font-bold text-lg text-midnight mb-2 group-hover:text-gold-dark transition-colors">
+                      {p.h1}
+                    </h3>
+                    <p className="text-sm text-gray-600 leading-relaxed font-light">{p.description}</p>
+                  </div>
+                  <span className="relative z-10 inline-flex items-center gap-2 mt-4 text-sm font-bold text-gold-dark">
+                    What it involves <ArrowRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
+          ))}
         </div>
       </section>
 

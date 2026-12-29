@@ -136,7 +136,7 @@ export default function CallbackCard({
 
   return (
     <div className={`rounded-2xl border border-border bg-midnight p-6 md:p-7 ${className}`}>
-      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold mb-2">
+      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-bright mb-2">
         Free call back
       </p>
       <p className="font-display font-bold text-xl text-white mb-1">
@@ -187,7 +187,7 @@ export default function CallbackCard({
         <button
           type="submit"
           disabled={state === 'sending'}
-          className="inline-flex items-center justify-center gap-2 bg-gold text-midnight font-bold py-3 px-6 rounded-full text-sm hover:bg-gold-light transition-colors min-h-11 disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 bg-gold text-white font-bold py-3 px-6 rounded-full text-sm hover:bg-gold-dark transition-colors min-h-11 disabled:opacity-60"
         >
           {state === 'sending' ? (
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -212,19 +212,19 @@ export default function CallbackCard({
           data-cta="callback-whatsapp"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-gold underline underline-offset-2 hover:text-white"
+          className="text-emerald-bright underline underline-offset-2 hover:text-white"
         >
           WhatsApp instead
         </a>
         {' · '}No WhatsApp?{' '}
         <a
           href={emailUrl('Call-back request from your website', emailBody)}
-          className="text-gold underline underline-offset-2 hover:text-white"
+          className="text-emerald-bright underline underline-offset-2 hover:text-white"
         >
           Email your number
         </a>{' '}
         or{' '}
-        <a href="tel:+919824025435" className="text-gold underline underline-offset-2 hover:text-white">
+        <a href="tel:+919824025435" className="text-emerald-bright underline underline-offset-2 hover:text-white">
           call {PHONE_DISPLAY}
         </a>
         .

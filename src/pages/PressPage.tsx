@@ -7,7 +7,6 @@ import {
   FACEBOOK_URL,
   GOOGLE_MAPS_URL,
   HOURS,
-  LIC_SAATHI_URL,
   OG_IMAGE,
   PHONE,
   PHONE_DISPLAY,
@@ -34,7 +33,6 @@ const FACTS: Array<[string, string]> = [
 ]
 
 const PROFILES: Array<[string, string]> = [
-  ['Official LIC agent page (LIC Saathi)', LIC_SAATHI_URL],
   ['Google Maps listing', GOOGLE_MAPS_URL],
   ['Google reviews', REVIEW_URL],
   ['LinkedIn profile', 'https://www.linkedin.com/in/jigisha-kiran-shah-4b48851b2'],

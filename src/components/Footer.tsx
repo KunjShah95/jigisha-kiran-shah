@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Phone, MapPin, ChevronDown, MessageCircle, Mail, Clock } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { whatsappUrl } from '../lib/contact';
-import { FACEBOOK_URL, IRDAI_AGENT_LOCATOR, LIC_SAATHI_URL } from '../lib/seo';
+import { FACEBOOK_URL, IRDAI_AGENT_LOCATOR } from '../lib/seo';
 import { AREAS } from '../data/areas';
 import { POST_INDEX } from '../data/postIndex';
 import FooterName from './FooterName';
@@ -90,7 +90,6 @@ const Footer = () => {
 
     const resources: Array<{ label: string; to?: string; href?: string }> = [
       { label: 'LIC Official Website', href: 'https://licindia.in/' },
-      { label: 'Official LIC Agent Page', href: LIC_SAATHI_URL },
       { label: 'IRDAI Agent Locator', href: IRDAI_AGENT_LOCATOR },
       { label: 'Claim Assistance', to: '/services/policy-review-claims' },
       { label: 'Claim Documents Checklist', to: '/guides/lic-claim-documents-checklist' },

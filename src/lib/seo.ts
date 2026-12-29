@@ -12,8 +12,6 @@ export const REVIEW_URL = 'https://share.google/VQAFgVhdk114U2ozd';
 export const GOOGLE_MAPS_URL = 'https://maps.google.com/?cid=181314826673022619';
 export const FACEBOOK_URL = 'https://www.facebook.com/jigisha.kiran.shah';
 export const EMAIL = 'jkshahlic@gmail.com';
-/** Her official LIC agent page (LIC Saathi). */
-export const LIC_SAATHI_URL = 'https://saathi.licindia.co.in/s/jigisha-kiran-shah-life-insurace-advisor/01379839';
 /** IRDAI's public agent locator — the regulator's own lookup. */
 export const IRDAI_AGENT_LOCATOR = 'https://agencyportal.irdai.gov.in/PublicAccess/AgentLocator.aspx';
 export const ADDRESS = 'Orchid Legacy, D3-1303, Applewoods Township, Shela, Ahmedabad, Gujarat 380057';
@@ -40,9 +38,6 @@ export const SAME_AS = [
   'https://www.youtube.com/@jigishakiranshah4636',
   'https://www.linkedin.com/in/jigisha-kiran-shah-4b48851b2',
   FACEBOOK_URL,
-  // Her official LIC agent page (LIC Saathi). The Google
-  // Maps listing currently links here.
-  LIC_SAATHI_URL,
 ];
 
 /** The LIC product families offered — reused in schema, llms.txt and the footer. */

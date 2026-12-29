@@ -1181,7 +1181,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'A note about this site',
         paras: [
-          'Jigisha Kiran Shah is an LIC agent in Shela, Ahmedabad, practising since 2004. She is a two-time MDRT qualifier (2023 and 2024) and has served more than 2,700 families. The checks above apply to her too — verify her on LIC Saathi, ask the seven questions, and compare the answers with what you need.',
+          'Jigisha Kiran Shah is an LIC agent in Shela, Ahmedabad, practising since 2004. She is a two-time MDRT qualifier (2023 and 2024) and has served more than 2,700 families. The checks above apply to her too — look her up on IRDAI’s agent locator, ask the seven questions, and compare the answers with what you need.',
           'Policies are issued by LIC of India and claims are decided by LIC. This is the practice site of an individual agent, not an official LIC communication.',
         ],
       },

@@ -323,7 +323,7 @@ export default function BlogPostPage() {
             child&rsquo;s milestone year. Serving Shela, South Bopal, Bopal, Satellite, SG Highway &amp; all Ahmedabad.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="tel:+919824025435" className="inline-flex items-center gap-2 bg-gold text-midnight font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-gold-light transition-colors min-h-11">
+            <a href="tel:+919824025435" className="inline-flex items-center gap-2 bg-gold text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-gold-dark transition-colors min-h-11">
               <Phone className="w-4 h-4" aria-hidden="true" /> {PHONE_DISPLAY}
             </a>
             <a href={whatsappUrl(`Hi Jigisha ben, I read your article "${post.title}" and have a question.`)} data-cta="article-whatsapp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp text-white font-bold py-2.5 px-5 rounded-xl text-sm hover:bg-whatsapp-dark transition-colors min-h-11">

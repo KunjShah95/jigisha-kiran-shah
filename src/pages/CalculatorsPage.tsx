@@ -162,7 +162,7 @@ const Result = ({ label, value, highlight }: { label: string; value: number; hig
   return (
     <div className={`flex items-center justify-between gap-4 ${highlight ? 'py-2' : ''}`}>
       <span className={`text-sm ${highlight ? 'font-bold text-white' : 'text-white/70'}`}>{label}</span>
-      <span className={`font-display font-bold tabular-nums ${highlight ? 'text-gold text-xl' : 'text-white text-base'}`}>{fmt(animated)}</span>
+      <span className={`font-display font-bold tabular-nums ${highlight ? 'text-emerald-bright text-xl' : 'text-white text-base'}`}>{fmt(animated)}</span>
     </div>
   );
 };
@@ -191,7 +191,7 @@ export default function CalculatorsPage() {
         <p className="text-base lg:text-lg text-gray-600 mb-8 leading-relaxed font-light max-w-3xl mx-auto text-center">
           Two quick, transparent calculators so you can see the size of the goal before you
           choose a plan. Numbers are illustrative — Jigisha can size a pension
-          pension or a child education plan to your number in a free review.
+          or a child education plan to your number in a free review.
         </p>
 
         <div className="flex gap-2 mb-8" role="tablist" aria-label="Calculator type">

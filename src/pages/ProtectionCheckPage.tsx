@@ -320,7 +320,7 @@ export default function ProtectionCheckPage() {
           state={{ objective: OBJECTIVE[goal], from: 'check' }}
           data-cta={`check-book-${place}`}
           onClick={() => trackEvent('protection_check_handoff', { goal, via: 'book', place })}
-          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold text-midnight font-bold text-sm hover:bg-gold-light active:scale-[0.98] transition-ui min-h-11"
+          className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold text-white font-bold text-sm hover:bg-gold-dark active:scale-[0.98] transition-ui min-h-11"
         >
           <Calendar className="w-4 h-4" aria-hidden="true" /> {t.ctaBook}
         </Link>
