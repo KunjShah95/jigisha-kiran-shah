@@ -22,6 +22,9 @@ const fail = (m) => failures.push(m);
 const warn = (m) => warnings.push(m);
 
 const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+if (!sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') || !sitemap.trimEnd().endsWith('</urlset>')) {
+  fail('sitemap.xml must be an XML sitemap URL set');
+}
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (locs.length === 0) fail('sitemap.xml has no <loc> entries');
 const lastmodByPath = new Map(
@@ -51,6 +54,7 @@ const seenCanonicals = new Map();
 for (const loc of locs) {
   const { pathname } = new URL(loc);
   const clean = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
+  if (loc !== SITE + clean) fail(`sitemap: noncanonical URL ${loc}`);
   if (seenPaths.has(clean)) fail(`sitemap: duplicate URL ${clean}`);
   seenPaths.add(clean);
 
@@ -72,8 +76,8 @@ for (const loc of locs) {
 
   const desc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1];
   if (!desc) fail(`${clean}: missing meta description`);
-  else if (desc.length < 70 || desc.length > 175) {
-    warn(`${clean}: description is ${desc.length} chars (aim 70–160)`);
+  else if (desc.length < 100 || desc.length > 175) {
+    warn(`${clean}: description is ${desc.length} chars (aim 100–160)`);
   }
 
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
@@ -108,7 +112,7 @@ for (const loc of locs) {
   // A share card that 404s shows an empty preview on WhatsApp and LinkedIn.
   const ogImage = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/)?.[1];
   if (!ogImage) fail(`${clean}: missing og:image`);
-  else if (ogImage.startsWith(SITE) && !existsSync(join(DIST, new URL(ogImage).pathname))) {
+  else if (ogImage.startsWith(SITE) && !existsSync(join(DIST, decodeURIComponent(new URL(ogImage).pathname)))) {
     fail(`${clean}: og:image ${ogImage} does not exist (for blog posts run: node scripts/og-cards.mjs)`);
   }
 
@@ -142,6 +146,7 @@ for (const loc of locs) {
   for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
     if (/\.[a-z0-9]{2,5}$/i.test(href)) continue; // files: feed.xml, llms.txt, .vcf, assets
     const target = href === '/' ? '/' : href.replace(/\/$/, '');
+    if (href !== target) fail(`${clean}: link to redirecting URL ${href}`);
     if (!allSitemapPaths.has(target)) fail(`${clean}: internal link to non-sitemap ${href}`);
   }
 
@@ -157,12 +162,20 @@ for (const loc of locs) {
   // read from lib/pageDates, so this holds them to that single source.
   const lastmod = lastmodByPath.get(clean);
   if (!lastmod) fail(`${clean}: sitemap entry has no <lastmod>`);
-  const schemaModified = html.match(/"dateModified":"([^"]+)"/)?.[1];
+  // A list page can also have nested article dates. Only the page's own
+  // top-level date counts, even if a child happens to have the same date.
+  const schemaModified = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map(([, raw]) => { try { return JSON.parse(raw)?.dateModified; } catch { return undefined; } })
+    .find(Boolean);
   if (!schemaModified) fail(`${clean}: no dateModified in JSON-LD`);
   else if (lastmod && schemaModified.slice(0, 10) !== lastmod.slice(0, 10)) {
     fail(`${clean}: schema dateModified ${schemaModified} disagrees with sitemap lastmod ${lastmod}`);
   }
-  if (!/<time\s+datetime="[^"]+"/i.test(html)) fail(`${clean}: no visible <time> date`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod) || !Number.isFinite(Date.parse(lastmod)) ||
+      new Date(lastmod).toISOString().slice(0, 10) !== lastmod) fail(`${clean}: invalid lastmod ${lastmod}`);
+  const times = [...html.matchAll(/<time\b[^>]*\bdatetime="([^"]+)"/gi)];
+  if (!times.some(([, value]) => value === lastmod)) fail(`${clean}: visible date does not match lastmod ${lastmod}`);
+  if (!html.includes(`<meta property="og:updated_time" content="${lastmod}"`)) fail(`${clean}: og:updated_time disagrees with lastmod`);
   const metaModified = html.match(/<meta property="article:modified_time" content="([^"]+)"/)?.[1];
   if (!metaModified) fail(`${clean}: no article:modified_time meta`);
   else if (lastmod && metaModified.slice(0, 10) !== lastmod.slice(0, 10)) {
@@ -255,7 +268,10 @@ else {
     else if (has(group, 'disallow', '/')) fail(`robots.txt blocks ${bot} with "Disallow: /"`);
     else if (!has(group, 'allow', '/')) fail(`robots.txt group for ${bot} is missing "Allow: /"`);
   }
-  if (!/^\s*Sitemap:\s*https?:\/\//im.test(robots)) fail('robots.txt does not declare a Sitemap');
+  const advertised = [...robots.matchAll(/^Sitemap:[ \t]*(\S+)/gim)].map(([, url]) => url);
+  if (advertised.length !== 1 || advertised[0] !== SITE + '/sitemap.xml') {
+    fail('robots.txt must advertise only the canonical XML sitemap');
+  }
 }
 
 // Every service page must be discoverable from the one business entity:

@@ -36,7 +36,7 @@ export const ROUTES: RouteInfo[] = [
   ...STATIC_ROUTES,
   ...SERVICE_PAGES.map((s) => ({
     path: `/services/${s.slug}`,
-    updated: serviceUpdated(s.slug, s.updated),
+    updated: serviceUpdated(s),
     priority: 0.9,
   })),
   ...AREAS.map((a) => ({ path: `/areas/${a.slug}`, updated: AREA_UPDATED, priority: 0.8 })),

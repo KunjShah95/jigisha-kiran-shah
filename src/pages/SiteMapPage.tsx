@@ -8,6 +8,7 @@ import { SERVICE_PAGES } from '../data/servicePages';
 import { GUIDES } from '../data/guides';
 import { POSTS } from '../data/posts';
 import { AREAS } from '../data/areas';
+import { GALLERY } from '../data/gallery';
 
 /**
  * Human-readable map of the whole site. The footer already links most pages,
@@ -32,7 +33,7 @@ const START_HERE: PageLink[] = [
   { label: 'Plain-English LIC glossary', to: '/glossary', note: 'Sum assured, nominee, revival, surrender value and 35+ terms in one sentence each.' },
   { label: 'About Jigisha Kiran Shah', to: '/about', note: 'LIC advisor since 2004, 2-time MDRT. Her history, awards and how she works.' },
   { label: 'Reviews', to: '/reviews', note: '5.0 stars on Google — read client reviews and watch video testimonials.' },
-  { label: 'Gallery', to: '/gallery', note: 'Recognition, events and certificates.' },
+  { label: 'Gallery', to: '/gallery', note: 'Illustrated stories about family finances.' },
   { label: 'ગુજરાતી માર્ગદર્શન', to: '/gu', note: 'LIC guidance in Gujarati for Ahmedabad and Gujarat families.' },
   { label: 'हिंदी में सलाह', to: '/hi', note: 'LIC term insurance advice in Hindi — cover size, family goals, nominee.' },
   { label: 'Privacy policy', to: '/privacy', note: 'What this website does and does not store. Forms open WhatsApp; nothing is saved here.' },
@@ -44,6 +45,11 @@ const GROUPS: Array<{ heading: string; intro: string; links: PageLink[] }> = [
     heading: 'Start here — talk to Jigisha',
     intro: 'Book, contact, check your cover, and the tools that take a few minutes.',
     links: START_HERE,
+  },
+  {
+    heading: 'Gallery',
+    intro: 'Family milestones and everyday expenses in pictures.',
+    links: GALLERY.map(({ id, title, story }) => ({ label: title, to: '/gallery/' + id, note: story })),
   },
   {
     heading: 'LIC plans & advice',

@@ -1,219 +1,149 @@
-import { useState, useRef } from 'react';
-import { Image as ImageIcon, Upload, X, Calendar } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { GALLERY } from '../data/gallery';
 import { useSEO } from '../hooks/useSEO';
-import { useScrollReveal } from '../hooks/useScrollReveal';
-import { useSpotlight } from '../hooks/useSpotlight';
-import { GALLERY, type GalleryItem } from '../data/gallery';
-import { cldUrl, cldSrcSet, hasCloudinary, cloudName, getCloudinaryWidget } from '../lib/cloudinary';
+import { whatsappUrl } from '../lib/contact';
+import { SITE_URL } from '../lib/seo';
 
-const uploadPreset = (): string | undefined =>
-  (import.meta as { env?: Record<string, string> }).env?.VITE_CLOUDINARY_UPLOAD_PRESET;
+type Picture = (typeof GALLERY)[number];
 
-const resolveSrc = (item: GalleryItem): string => {
-  if (item.publicId && hasCloudinary()) return cldUrl(item.publicId, 600);
-  return item.src ?? '';
-};
-
-const MAX_BYTES = 4 * 1024 * 1024;
-const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-
-const fmt = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-
-export default function GalleryPage() {
-  useSEO({
-    title: 'Gallery | Client Moments with Jigisha Kiran Shah',
-    description:
-      'A visual gallery of client moments and behind-the-scenes stories from 22+ years of LIC advising in Ahmedabad. Each image carries a short story.',
-    path: '/gallery',
-    keywords: 'LIC advisor gallery Ahmedabad, Jigisha Kiran Shah photos, insurance stories images',
-    breadcrumbLabel: 'Gallery',
-  });
-  useScrollReveal();
-  const onMove = useSpotlight();
-
-  const [items, setItems] = useState<GalleryItem[]>(GALLERY);
-  const [preview, setPreview] = useState<string | null>(null);
-  const [caption, setCaption] = useState('');
-  const [story, setStory] = useState('');
-  const [consent, setConsent] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
-
-  const handleFile = (file: File | null) => {
-    setError(null);
-    if (!file) return;
-    if (!ALLOWED.includes(file.type)) {
-      setError('Please choose a JPG, PNG, WebP or GIF image.');
-      return;
-    }
-    if (file.size > MAX_BYTES) {
-      setError('Image is larger than 4 MB. Please compress it first.');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => setPreview(reader.result as string);
-    reader.onerror = () => setError('Could not read the image. Try another file.');
-    reader.readAsDataURL(file);
-  };
-
-  const handleAdd = () => {
-    if (!preview || !consent) return;
-    const newItem: GalleryItem = {
-      id: `local-${Date.now()}`,
-      src: preview,
-      alt: caption || 'Uploaded gallery image',
-      title: caption || 'Untitled moment',
-      story: story || 'A short story for this image is yet to be written.',
-      date: new Date().toISOString().slice(0, 10),
-    };
-    setItems((prev) => [newItem, ...prev]);
-    setPreview(null);
-    setCaption('');
-    setStory('');
-    setConsent(false);
-    if (fileRef.current) fileRef.current.value = '';
-  };
-
-  const openCloudinaryWidget = () => {
-    const cloud = cloudName();
-    const preset = uploadPreset();
-    if (!cloud || !preset) {
-      setError('Set VITE_CLOUDINARY_CLOUD_NAME and VITE_CLOUDINARY_UPLOAD_PRESET in .env first.');
-      return;
-    }
-    const loadScript = () =>
-      new Promise<void>((resolve, reject) => {
-        if (getCloudinaryWidget()) return resolve();
-        const s = document.createElement('script');
-        s.src = 'https://upload-widget.cloudinary.com/global/all.js';
-        s.async = true;
-        s.onload = () => resolve();
-        s.onerror = () => reject(new Error('Failed to load Cloudinary widget'));
-        document.body.appendChild(s);
-      });
-
-    loadScript()
-      .then(() => {
-        const widgetApi = getCloudinaryWidget();
-        if (!widgetApi) {
-          setError('Could not load Cloudinary upload widget.');
-          return;
-        }
-        const widget = widgetApi.createUploadWidget(
-          { cloudName: cloud, uploadPreset: preset, multiple: false, sources: ['local', 'url', 'camera'] },
-          (err: unknown, result) => {
-            if (err) {
-              setError('Upload failed. Check your upload preset.');
-              return;
-            }
-            if (result?.event === 'success' && result.info) {
-              const info = result.info;
-              const newItem: GalleryItem = {
-                id: info.public_id,
-                publicId: info.public_id,
-                alt: info.original_filename || 'Uploaded image',
-                title: caption || info.original_filename || 'Uploaded moment',
-                story: story || 'A short story for this image is yet to be written.',
-                date: new Date().toISOString().slice(0, 10),
-              };
-              setItems((prev) => [newItem, ...prev]);
-              setCaption('');
-              setStory('');
-              setConsent(false);
-            }
-          },
-        );
-        widget.open();
-      })
-      .catch(() => setError('Could not load Cloudinary upload widget.'));
-  };
-
-  const handleClear = () => {
-    setPreview(null);
-    setCaption('');
-    setStory('');
-    setConsent(false);
-    setError(null);
-    if (fileRef.current) fileRef.current.value = '';
-  };
+function GalleryImage({ picture, lazy = false }: { picture: Picture; lazy?: boolean }) {
   return (
-    <section className="pt-20 lg:pt-24 pb-16 lg:pb-24 bg-cream relative overflow-hidden">
-      <div className="container relative z-10">
-        <div className="max-w-3xl mb-10">
-          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-gold-dark mb-3">Gallery</p>
-          <h1 className="text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">Stories in pictures</h1>
-          <p className="text-base lg:text-lg text-gray-600 leading-relaxed font-light">Moments from 22+ years of advising Ahmedabad families — each image carries a short story. Upload your own moment below; previews stay in this browser until you save them elsewhere.</p>
-        </div>
+    <img
+      src={picture.src}
+      alt={picture.alt}
+      width={1402}
+      height={1122}
+      loading={lazy ? 'lazy' : 'eager'}
+      className="w-full h-auto rounded-2xl"
+      onError={event => {
+        const image = event.currentTarget;
+        if (image.getAttribute('src') !== picture.local) image.src = picture.local;
+      }}
+    />
+  );
+}
 
-        <div className="bg-white rounded-2xl border border-border shadow-sm p-6 lg:p-8 mb-12">
-          <h2 className="text-xl font-display font-bold text-midnight mb-4 flex items-center gap-2">
-            <Upload className="w-5 h-5 text-gold-dark" aria-hidden="true" /> Add a moment
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-bold text-midnight mb-2" htmlFor="gallery-file">Image</label>
-              <input id="gallery-file" ref={fileRef} type="file" accept="image/*" onChange={(e) => handleFile(e.target.files?.[0] ?? null)} className="block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-midnight file:text-white hover:file:bg-gold cursor-pointer" />
-              {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
-              <p className="mt-2 text-xs text-gray-500">JPG, PNG, WebP or GIF, up to 4 MB.</p>
-              {preview && (
-                <div className="mt-4 relative inline-block">
-                  <img src={preview} alt="Preview" className="max-h-48 rounded-xl border border-border object-cover" />
-                  <button type="button" onClick={handleClear} className="absolute -top-2 -right-2 bg-midnight text-white rounded-full p-1 hover:bg-gold" aria-label="Remove preview">
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-              )}
+export default function GalleryPage({ index }: { index?: number }) {
+  const picture = index === undefined ? undefined : GALLERY[index];
+  useSEO({
+    title: (picture?.title ?? 'Gallery of family planning stories') + ' | Jigisha Kiran Shah',
+    description: picture?.story ?? 'Explore illustrated stories about retirement, education, weddings and everyday family expenses with Jigisha Kiran Shah, LIC advisor in Ahmedabad.',
+    path: picture ? '/gallery/' + picture.id : '/gallery',
+    breadcrumbLabel: picture?.title ?? 'Gallery',
+    ogImage: new URL((picture ?? GALLERY[0]).src, SITE_URL).href,
+  });
+
+  if (picture && index !== undefined) {
+    const previous = GALLERY[(index + GALLERY.length - 1) % GALLERY.length];
+    const next = GALLERY[(index + 1) % GALLERY.length];
+    return (
+      <article className="bg-cream pt-28 lg:pt-36 pb-20 lg:pb-28">
+        <div className="container max-w-none!">
+          <header>
+            <Link to="/gallery" className="mx-auto flex w-fit min-h-11 items-center gap-2 font-bold text-midnight hover:underline">
+              <ArrowLeft size={18} aria-hidden="true" /> All stories
+            </Link>
+            <h1 className="text-center font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-midnight mt-5">{picture.title}</h1>
+            <p className="prose-justify text-lg lg:text-2xl leading-relaxed lg:leading-relaxed text-ink mt-6">{picture.story}</p>
+          </header>
+
+          {/* Printed-page layout: the picture floats and the text fills every line edge to edge. */}
+          <div className="mt-10 lg:mt-14 flow-root">
+            <div className="mb-8 lg:float-left lg:mb-6 lg:mr-12 lg:w-[46%]">
+              <GalleryImage key={picture.id} picture={picture} />
             </div>
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-bold text-midnight mb-2" htmlFor="gallery-caption">Title / caption</label>
-                <input id="gallery-caption" type="text" value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="A short title for this moment" className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-gold" />
-              </div>
-              <div>
-                <label className="block text-sm font-bold text-midnight mb-2" htmlFor="gallery-story">Short story</label>
-                <textarea id="gallery-story" value={story} onChange={(e) => setStory(e.target.value)} rows={4} placeholder="What happened in this moment?" className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-gold resize-none" />
-              </div>
-              <label className="flex items-start gap-2 text-xs text-gray-600">
-                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
-                <span>I confirm I have the subject's consent to publish this image and story (required).</span>
-              </label>
-              <button type="button" onClick={handleAdd} disabled={!preview || !consent} className="inline-flex items-center justify-center px-6 py-3 bg-midnight text-white text-sm font-bold rounded-full hover:bg-gold active:scale-[0.98] transition-ui min-h-11 disabled:opacity-40 disabled:cursor-not-allowed">Add to gallery</button>
-              {cloudName() && uploadPreset() && (
-                <button type="button" onClick={openCloudinaryWidget} className="inline-flex items-center justify-center px-6 py-3 bg-gold text-midnight text-sm font-bold rounded-full hover:bg-gold-dark active:scale-[0.98] transition-ui min-h-11">
-                  Upload to Cloudinary
-                </button>
-              )}
-            </div>
-          </div>
-          <p className="mt-4 text-xs text-gray-500 font-light">Note: uploads are kept in memory for this session. To publish them permanently, store the image in <code className="px-1">public/</code> and add an entry to <code className="px-1">src/data/gallery.ts</code>.</p>
-        </div>
-        {items.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-border p-10 text-center">
-            <ImageIcon className="w-10 h-10 text-gold-dark mx-auto mb-3" aria-hidden="true" />
-            <p className="text-lg font-display font-bold text-midnight mb-2">No moments yet</p>
-            <p className="text-sm text-gray-600 font-light">Upload your first image above.</p>
-          </div>
-        ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {items.map((item) => (
-              <article key={item.id} onMouseMove={onMove} className="spotlight-card group relative bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg transition-ui overflow-hidden flex flex-col">
-                <div className="relative z-10 flex flex-col flex-1">
-                  <div className="aspect-[4/3] overflow-hidden bg-gray-100">
-                    <img src={resolveSrc(item)} srcSet={item.publicId && hasCloudinary() ? cldSrcSet(item.publicId) : undefined} sizes={item.publicId && hasCloudinary() ? '(max-width: 768px) 100vw, 33vw' : undefined} alt={item.alt} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  </div>
-                  <div className="p-5 flex flex-col flex-1">
-                    <h2 className="text-lg font-display font-bold text-midnight mb-2 leading-snug">{item.title}</h2>
-                    <p className="text-sm text-gray-600 leading-relaxed font-light flex-1">{item.story}</p>
-                    <span className="inline-flex items-center gap-1.5 mt-4 text-xs text-gray-500">
-                      <Calendar className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" /> {fmt(item.date)}
-                    </span>
-                  </div>
-                </div>
-              </article>
+            {picture.sections.map((section, i) => (
+              <section key={section.heading} className={i ? 'mt-10' : ''}>
+                <h2 className="text-center font-display font-bold text-3xl lg:text-4xl text-midnight">{section.heading}</h2>
+                {section.paragraphs.map(text => (
+                  <p key={text} className="prose-justify mt-5 text-lg leading-8 lg:text-xl lg:leading-9 text-gray-700">{text}</p>
+                ))}
+              </section>
             ))}
           </div>
-        )}
+
+          <section className="mt-16 lg:mt-24 rounded-3xl bg-forest px-6 py-12 lg:px-14 lg:py-16 text-center text-white">
+            <h2 className="text-center font-display font-bold text-3xl lg:text-4xl">Three questions to ask at home</h2>
+            <ol className="mt-8 lg:mt-10 grid gap-8 lg:grid-cols-3 lg:gap-12">
+              {picture.questions.map((question, i) => (
+                <li key={question}>
+                  <span className="block font-display text-3xl font-bold text-marigold" aria-hidden="true">{i + 1}</span>
+                  <span className="mt-2 block text-lg leading-relaxed text-balance">{question}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mx-auto mt-10 max-w-xl text-white/85">
+              Send me your answers, or just the one you’re stuck on. It’s free to ask.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 text-sm font-bold">
+              <a
+                href={whatsappUrl(`Hi Jigisha ben, I read “${picture.title}” on your website. I would like to talk about: ${picture.ask}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta={`gallery-${picture.id}`}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 text-ink transition-ui hover:bg-sage"
+              >
+                <MessageCircle size={18} className="shrink-0" aria-hidden="true" /> {picture.ask}
+              </a>
+              <Link to={picture.service.to} className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4">
+                {picture.service.label} <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+
+          <p className="prose-justify mt-6 text-sm text-gray-700">
+            The people in this story are imagined and the figures are examples. Benefits depend on the plan you choose and its policy document.
+          </p>
+
+          <nav aria-label="More stories" className="mt-12 grid gap-4 sm:grid-cols-2">
+            {[
+              { story: previous, label: 'Previous story' },
+              { story: next, label: 'Next story' },
+            ].map(({ story, label }) => (
+              <Link
+                key={label}
+                to={'/gallery/' + story.id}
+                className="group rounded-2xl border border-border px-6 py-7 text-center transition-ui hover:bg-white"
+              >
+                <span className="block text-sm text-gray-700">{label}</span>
+                <span className="mt-1 block font-display text-xl font-bold text-midnight group-hover:underline">{story.title}</span>
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <section className="bg-cream pt-28 lg:pt-36 pb-24">
+      <div className="container max-w-none!">
+        <header>
+          <h1 className="text-center font-display font-bold text-5xl lg:text-7xl text-midnight">Gallery</h1>
+          <p className="prose-justify text-lg lg:text-2xl leading-relaxed lg:leading-relaxed text-gray-700 mt-6">
+            A father’s two quiet minutes before the wedding. A fridge that gives up on the ninth of the month.
+            Each picture here opens into a short story about an ordinary family, with the sums worked out and three questions to take home.
+          </p>
+        </header>
+        <div className="mt-14 lg:mt-20 grid gap-16 lg:gap-24">
+          {GALLERY.map((item, i) => (
+            <article key={item.id} className="min-w-0">
+              <Link to={'/gallery/' + item.id} className="group grid items-center gap-7 lg:grid-cols-2 lg:gap-16">
+                <div className={`min-w-0 ${i % 2 ? 'lg:order-2' : ''}`}>
+                  <GalleryImage picture={item} lazy={i > 0} />
+                </div>
+                <div>
+                  <h2 className="text-center font-display text-3xl lg:text-5xl font-bold text-midnight">{item.title}</h2>
+                  <p className="prose-justify text-lg lg:text-xl text-gray-700 leading-relaxed mt-5">{item.story}</p>
+                  <span className="mx-auto flex w-fit items-center gap-2 mt-6 font-bold text-midnight group-hover:underline">
+                    Read the story <ArrowRight size={18} aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

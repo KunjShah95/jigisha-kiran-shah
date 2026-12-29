@@ -12,9 +12,21 @@ jobs:
   submit:
     if: github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Production')
     runs-on: ubuntu-latest
+    concurrency: indexnow-production
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-state.json
+          key: indexnow-production-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-production-
       - run: node scripts/indexnow.mjs
+        env:
+          INDEXNOW_STATE: .indexnow-state.json
+      - uses: actions/cache/save@v4
+        with:
+          path: .indexnow-state.json
+          key: indexnow-production-${{ github.run_id }}-${{ github.run_attempt }}

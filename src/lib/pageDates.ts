@@ -12,29 +12,34 @@
  * (Google has said exactly this), and Ahrefs' AI "Freshness signals"
  * score checks that 1–3 above agree.
  */
+import { GALLERY } from '../data/gallery';
 import { SITE_URL } from './seo';
+
+// Applies only where the hours are part of the page content or its callback form.
+const HOURS_UPDATED = '2026-12-28';
 
 /** Static (hub) routes, in sitemap order, with content-change dates. */
 export const STATIC_ROUTES: Array<{ path: string; updated: string; priority: number }> = [
-  { path: '/', updated: '2026-12-28', priority: 1.0 },
-  { path: '/gu', updated: '2026-12-28', priority: 0.9 },
-  { path: '/hi', updated: '2026-12-28', priority: 0.9 },
-  { path: '/services', updated: '2026-12-15', priority: 0.9 },
-  { path: '/contact', updated: '2026-12-28', priority: 0.9 },
-  { path: '/book', updated: '2026-12-28', priority: 0.9 },
-  { path: '/protection-check', updated: '2026-12-16', priority: 0.9 },
-  { path: '/about', updated: '2026-12-28', priority: 0.8 },
+  { path: '/', updated: '2026-12-29', priority: 1.0 },
+  { path: '/gu', updated: HOURS_UPDATED, priority: 0.9 },
+  { path: '/hi', updated: HOURS_UPDATED, priority: 0.9 },
+  { path: '/services', updated: '2026-12-29', priority: 0.9 },
+  { path: '/contact', updated: HOURS_UPDATED, priority: 0.9 },
+  { path: '/book', updated: HOURS_UPDATED, priority: 0.9 },
+  { path: '/protection-check', updated: HOURS_UPDATED, priority: 0.9 },
+  { path: '/about', updated: '2026-12-29', priority: 0.8 },
   { path: '/reviews', updated: '2026-12-24', priority: 0.7 },
-  { path: '/areas', updated: '2026-12-15', priority: 0.8 },
+  { path: '/areas', updated: '2026-12-20', priority: 0.8 },
   { path: '/guides', updated: '2026-12-28', priority: 0.8 },
   { path: '/resources', updated: '2026-12-23', priority: 0.7 },
-  { path: '/calculators', updated: '2026-12-24', priority: 0.7 },
-  { path: '/policy-card', updated: '2026-11-09', priority: 0.8 },
+  { path: '/calculators', updated: '2026-12-29', priority: 0.7 },
+  { path: '/policy-card', updated: '2026-11-10', priority: 0.8 },
   { path: '/blog', updated: '2026-12-23', priority: 0.7 },
   { path: '/glossary', updated: '2026-12-23', priority: 0.7 },
-  { path: '/gallery', updated: '2026-12-16', priority: 0.5 },
-  { path: '/sitemap', updated: '2026-12-15', priority: 0.6 },
-  { path: '/press', updated: '2026-12-28', priority: 0.6 },
+  ...GALLERY.map(({ id }) => ({ path: '/gallery/' + id, updated: '2026-12-29', priority: 0.4 })),
+  { path: '/gallery', updated: '2026-12-29', priority: 0.5 },
+  { path: '/sitemap', updated: '2026-12-29', priority: 0.6 },
+  { path: '/press', updated: '2026-12-29', priority: 0.6 },
   { path: '/privacy', updated: '2026-12-24', priority: 0.3 },
 ];
 
@@ -43,19 +48,14 @@ export const PAGE_UPDATED: Record<string, string> = Object.fromEntries(
   STATIC_ROUTES.map((r) => [r.path, r.updated]),
 );
 
-/** Every area page shares one template; office-address H1s added 20 Dec 2026. */
-export const AREA_UPDATED = '2026-12-28';
+export const AREA_UPDATED = HOURS_UPDATED;
 
 /**
- * A service page's date: its own `updated` in the data when the copy last
- * changed, else the template change that touched it (share row 15 Dec;
- * calculator FAQs added 16 Dec on a subset). Mirrors sitemap ROUTES.
+ * Every service renders the callback form. Its hours, page edits and the
+ * policy review are independent. ISO calendar dates sort chronologically.
  */
-export function serviceUpdated(slug: string, updated?: string): string {
-  if (updated) return updated;
-  return ['retirement', 'child-education', 'wealth-creation', 'money-back'].includes(slug)
-    ? '2026-12-16'
-    : '2026-12-15';
+export function serviceUpdated(service: { updated?: string; edited?: string }): string {
+  return [HOURS_UPDATED, service.updated ?? '', service.edited ?? ''].sort().pop()!;
 }
 
 /** `{ path, updated }` → canonical URL, for WebPage schema ids. */

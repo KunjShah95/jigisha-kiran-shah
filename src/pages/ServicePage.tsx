@@ -67,7 +67,7 @@ export default function ServicePage() {
   const meta = getServicePage(slug);
   const service = services.find((s) => s.id === (meta?.productsFrom ?? slug));
   // Same date as sitemap lastmod (lib/pageDates) — schema and byline agree.
-  const pageUpdated = meta ? serviceUpdated(meta.slug, meta.updated) : undefined;
+  const pageUpdated = meta ? serviceUpdated(meta) : undefined;
 
   useSEO({
     title: meta ? meta.title : 'Service not found',
@@ -362,14 +362,14 @@ export default function ServicePage() {
               className="group flex items-center justify-between gap-4 mt-6 p-5 bg-midnight rounded-2xl border border-white/10 hover:border-gold/40 transition-colors"
             >
               <span>
-                <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-gold mb-1">
+                <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-bright mb-1">
                   Related reading
                 </span>
-                <span className="font-bold text-white group-hover:text-gold transition-colors">
+                <span className="font-bold text-white group-hover:text-emerald-bright transition-colors">
                   {meta.relatedPost.label}
                 </span>
               </span>
-              <ArrowRight className="w-5 h-5 text-gold shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              <ArrowRight className="w-5 h-5 text-emerald-bright shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </Link>
           )}
           {meta.articles && (

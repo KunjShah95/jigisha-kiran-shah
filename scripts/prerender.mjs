@@ -17,6 +17,7 @@
  * Run: wired into `npm run build` after the client and SSR builds.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -36,7 +37,11 @@ const safeJson = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 // Pristine client shell. The static homepage JSON-LD is stripped: every
 // page (home included) now injects its own blocks from useSEO.
-const template = readFileSync(join(DIST, 'index.html'), 'utf8').replace(
+const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
+// A second pass must start from the Vite shell, not the previous homepage.
+const shellPath = join(ROOT, 'dist-ssr', 'client-shell.html');
+if (shell.includes('<div id="root"></div>')) writeFileSync(shellPath, shell);
+const template = readFileSync(shellPath, 'utf8').replace(
   /\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g,
   '',
 );
@@ -81,17 +86,29 @@ function buildPage(body, head) {
   return html;
 }
 
+// Compare published page content across deployments, ignoring CSS, hashed
+// bundles and site-wide navigation. Only public paths and hashes are emitted.
+const revisions = {};
 let count = 0;
 for (const r of ROUTES) {
   const { html: body, head } = await render(r.path);
   if (!head) throw new Error(`prerender: ${r.path} rendered without calling useSEO`);
   if (head.noindex) throw new Error(`prerender: ${r.path} rendered as noindex (missing data?)`);
   if (!/<h1[\s>]/.test(body)) throw new Error(`prerender: ${r.path} has no <h1>`);
+  const main = body.split('<main id="main-content">')[1]?.split('</main>').slice(0, -1).join('</main>');
+  if (!main) throw new Error(`prerender: ${r.path} has no main content`);
+  const text = main.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const references = [...main.matchAll(/\s(?:href|alt|src)="[^"]+"/g)].map(m => m[0]);
+  revisions[r.path] = {
+    updated: r.updated,
+    hash: createHash('sha256').update(JSON.stringify([head.title, head.description, text, references])).digest('hex'),
+  };
   const outDir = join(DIST, r.path.slice(1));
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'index.html'), buildPage(body, head));
   count++;
 }
+writeFileSync(join(DIST, 'page-revisions.json'), JSON.stringify(revisions));
 
 // Real 404 page — Vercel serves dist/404.html with status 404 for unknown URLs.
 {

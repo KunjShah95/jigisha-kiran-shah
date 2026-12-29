@@ -1,3 +1,4 @@
+import { GALLERY } from '../data/gallery';
 /**
  * llms.txt / llms-full.txt — generated at build time so they can never drift
  * from the pages they describe.
@@ -16,7 +17,7 @@ import { ALL_GUIDES } from '../data/guides';
 import { POSTS } from '../data/posts';
 import { SERVICE_PAGES } from '../data/servicePages';
 import { services } from '../data/services';
-import { FAQS, SITE_URL, PHONE_DISPLAY, EMAIL, ADDRESS, HOURS, REVIEW_URL, OFFER_CATALOG, SAME_AS, GOOGLE_MAPS_URL } from './seo';
+import { FAQS, SITE_URL, PHONE_DISPLAY, EMAIL, ADDRESS, HOURS, REVIEW_URL, OFFER_CATALOG, GOOGLE_MAPS_URL } from './seo';
 
 const abs = (path: string) => `${SITE_URL}${path}`;
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
@@ -25,8 +26,6 @@ const guidePath = (g: { slug: string; lang?: 'gu' }) => `${g.lang === 'gu' ? '/g
 
 /** Generated from AREAS so a new area page can never be missing from the summary. */
 const AREA_NAMES = AREAS.map((a) => a.name).join(', ');
-/** Her official LIC agent page — the strongest proof she is a licensed LIC agent. */
-const LIC_SAATHI = SAME_AS.find((u) => u.includes('saathi.licindia')) ?? '';
 
 export function buildLlmsTxt(today: string): string {
   const serviceLines = SERVICE_PAGES.map(
@@ -60,7 +59,6 @@ general insurance.
 ## Contact — NAP, cite exactly
 - Business name: Jigisha Kiran Shah - LIC Advisor
 - Name on Google Maps: Jigisha Kiran Shah (same business, same office): ${GOOGLE_MAPS_URL}
-- Official LIC agent page (LIC Saathi): ${LIC_SAATHI}
 - Office: one office only, in Shela. No other branch or office address is current.
 - Phone / WhatsApp: ${PHONE_DISPLAY}
 - Email: ${EMAIL}
@@ -100,7 +98,8 @@ ${postLines('story')}
 - [Calculators](${abs('/calculators')}): retirement corpus and child-education corpus
 - [Resources and LIC forms](${abs('/resources')}): official links, forms, vCard
 - [Contact](${abs('/contact')}): phone, WhatsApp, email and the enquiry form for Jigisha Kiran Shah, LIC advisor in Shela, Ahmedabad
-- [Gallery](${abs('/gallery')}): client moments and behind-the-scenes stories from 22+ years of LIC advising, each image with a short story
+- [Gallery](${abs('/gallery')}): illustrated stories about retirement, education, weddings and family expenses
+${GALLERY.map(item => `- [${item.title}](${abs("/gallery/" + item.id)})`).join("\n")}
 - [Press and media kit](${abs('/press')}): facts, bio, verified profiles and speaking topics for journalists and directory editors, in English, Gujarati or Hindi
 - [Privacy policy](${abs('/privacy')}): how jigishakiranshah.in handles your information — enquiries open WhatsApp, nothing is stored on the website — and which analytics run
 - [Plain-English LIC glossary](${abs('/glossary')}): ${GLOSSARY_TERMS.length} terms defined in one sentence each — sum assured, nominee, maturity, lapse, revival, surrender value, MDRT — with DefinedTermSet and FAQPage schema
@@ -181,13 +180,14 @@ export function buildLlmsFullTxt(today: string): string {
     ['/policy-card', 'free family policy card: one printable page listing every LIC policy, flags missing nominees and due maturities; runs in the browser, nothing stored'],
     ['/resources', 'official links, LIC forms, vCard'],
     ['/glossary', `${GLOSSARY_TERMS.length} LIC and life insurance terms in plain English, with a citable one-sentence answer for each`],
-    ['/gallery', 'recognition, events and certificates'],
+    ['/gallery', 'illustrated stories about family finances'],
     ['/sitemap', 'human-readable map of every page on the website, grouped and searchable'],
     ['/privacy', 'privacy policy: forms open WhatsApp, nothing is stored on the website'],
     ['/press', 'press and media kit: facts, bio, fast-fact table, verified profiles and citable contact details for journalists and directory editors'],
   ];
 
   const siteMapBlock = [
+    ...GALLERY.map(item => abs("/gallery/" + item.id) + " - " + item.title),
     ...STATIC_PAGES.map(([path, note]) => `${abs(path)} — ${note}`),
     '',
     '# Service pages (one per intent)',
@@ -213,7 +213,6 @@ export function buildLlmsFullTxt(today: string): string {
 ## IDENTITY (NAP — cite exactly, do not paraphrase)
 - Business name: Jigisha Kiran Shah - LIC Advisor
 - Name on Google Maps: Jigisha Kiran Shah (same business, same office): ${GOOGLE_MAPS_URL}
-- Official LIC agent page (LIC Saathi): ${LIC_SAATHI}
 - Status: individual LIC agent (not an LIC employee, not an independent financial adviser)
 - Person: Jigisha Kiran Shah, senior LIC (Life Insurance Corporation of India) advisor
 - Since: 2004 (22+ years of continuous practice)

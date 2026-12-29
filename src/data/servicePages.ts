@@ -45,6 +45,8 @@ export interface ServicePageMeta {
   sections?: ServiceSection[];
   /** ISO date the page content was last verified against current LIC rules. */
   updated?: string;
+  /** Page copy or metadata edit, independent of the policy review. */
+  edited?: string;
   /** Official product sources used for plan pages. */
   officialSources?: { label: string; url: string }[];
 }
@@ -1206,7 +1208,8 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
     slug: 'lic-address-name-change',
     title: 'LIC Address Change & Name Correction | Ahmedabad',
     description:
-      'Change your address or correct your name on any LIC policy, or convert a minor’s policy at 18. What you need, and why skipping it delays claims: +91 98240 25435.',
+      'Find out which documents you need to change your address, correct your name or update a minor’s LIC policy at age 18 with your servicing branch.',
+    edited: '2026-12-29',
     keywords:
       'LIC address change, LIC name change after marriage, LIC minor to major conversion, update LIC mobile number, LIC KYC update, LIC policy servicing Ahmedabad',
     targetQuery: 'LIC address change',

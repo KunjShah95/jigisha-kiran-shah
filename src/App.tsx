@@ -1,3 +1,4 @@
+import { GALLERY } from './data/gallery'
 import { lazy } from 'react'
 import { Routes, Route, Link } from 'react-router-dom'
 import Layout from './components/Layout'
@@ -103,6 +104,9 @@ function App() {
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/guides" element={<GuidesIndexPage />} />
         <Route path="/guides/:slug" element={<GuidePage />} />
+        {GALLERY.map((photo, index) => (
+          <Route key={photo.id} path={`/gallery/${photo.id}`} element={<GalleryPage index={index} />} />
+        ))}
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/sitemap" element={<SiteMapPage />} />
         <Route path="/press" element={<PressPage />} />
