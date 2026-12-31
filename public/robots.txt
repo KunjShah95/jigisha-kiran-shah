@@ -8,120 +8,157 @@
 # Verify after any change: npm run check:seo (asserts every required bot is
 # still allowed) or paste the live URL into any robots.txt validator.
 #
+# Content-Signal (contentsignals.org) states the same policy as a usage
+# preference: search, AI answers and AI training are all welcome. It is repeated
+# in every group because a bot with its own group ignores `User-agent: *`.
+#
 # Machine-readable map for AI answer engines:
 #   https://www.jigishakiranshah.in/llms.txt        — summary + citation NAP
 #   https://www.jigishakiranshah.in/llms-full.txt   — complete site reference
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ── OpenAI (ChatGPT search + training) ────────────────────────────────────────
 User-agent: GPTBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: OAI-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: ChatGPT-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ── Anthropic (Claude) ────────────────────────────────────────────────────────
 User-agent: ClaudeBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Claude-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Claude-Web
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: anthropic-ai
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ── Perplexity ────────────────────────────────────────────────────────────────
 User-agent: PerplexityBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Perplexity-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ── Google (Search, Images, Gemini grounding/training) ───────────────────────
 # Google-Extended does not affect Search ranking or AI Overviews; it is the
 # Gemini training/grounding switch. Allowed deliberately.
 User-agent: Googlebot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Googlebot-Image
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Google-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ── Microsoft / Bing (also powers several AI assistants) ─────────────────────
 User-agent: Bingbot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ── Apple (Siri, Spotlight, Apple Intelligence) ──────────────────────────────
 User-agent: Applebot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Applebot-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ── DuckDuckGo (DuckAssist answers) ──────────────────────────────────────────
 User-agent: DuckDuckBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: DuckAssistBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ── Meta AI ──────────────────────────────────────────────────────────────────
 User-agent: meta-externalagent
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: meta-externalfetcher
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ── Amazon / Alexa ───────────────────────────────────────────────────────────
 User-agent: Amazonbot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ── Common Crawl (feeds many models and research datasets) ───────────────────
 User-agent: CCBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # ── Other answer engines and research crawlers ───────────────────────────────
 User-agent: cohere-ai
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: MistralAI-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: YouBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Diffbot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: AI2Bot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: AI2Bot-Dolma
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: ImagesiftBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Timpibot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: omgili
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: omgilibot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Bytespider
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://www.jigishakiranshah.in/sitemap.xml

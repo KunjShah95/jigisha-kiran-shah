@@ -268,11 +268,24 @@ else {
     else if (has(group, 'disallow', '/')) fail(`robots.txt blocks ${bot} with "Disallow: /"`);
     else if (!has(group, 'allow', '/')) fail(`robots.txt group for ${bot} is missing "Allow: /"`);
   }
+  for (const g of groups) {
+    if (!has(g, 'content-signal', 'search=yes, ai-input=yes, ai-train=yes')) {
+      fail(`robots.txt group for ${g.agents.join(', ')} is missing its Content-Signal`);
+    }
+  }
   const advertised = [...robots.matchAll(/^Sitemap:[ \t]*(\S+)/gim)].map(([, url]) => url);
   if (advertised.length !== 1 || advertised[0] !== SITE + '/sitemap.xml') {
     fail('robots.txt must advertise only the canonical XML sitemap');
   }
 }
+
+// The homepage Link header (RFC 8288) points agents at these files. A target
+// that is not in dist/ would advertise a 404.
+const vercel = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8'));
+const linkHeader = vercel.headers.find((h) => h.source === '/')?.headers.find((h) => h.key === 'Link')?.value ?? '';
+const linkTargets = [...linkHeader.matchAll(/<([^>]+)>/g)].map((m) => m[1]);
+if (!linkTargets.includes('/llms.txt')) fail('homepage Link header does not advertise /llms.txt');
+for (const t of linkTargets) if (!existsSync(join(DIST, t))) fail(`homepage Link header points to missing ${t}`);
 
 // Every service page must be discoverable from the one business entity:
 // the homepage OfferCatalog is what search engines and LLMs read as the menu.
