@@ -12,6 +12,7 @@ const navLinks = [
   { to: '/services', label: 'Family goals' },
   { to: '/about', label: 'About' },
   { to: '/reviews', label: 'Reviews' },
+  { to: '/gallery', label: 'Gallery' },
   { to: '/book', label: 'Book a call' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -25,7 +26,6 @@ const moreLinks = [
   { to: '/policy-card', label: 'Family policy card', cta: 'nav-policy-card' },
   { to: '/resources', label: 'Resources & forms', cta: 'nav-resources' },
   { to: '/glossary', label: 'Glossary', cta: 'nav-glossary' },
-  { to: '/gallery', label: 'Gallery', cta: 'nav-gallery' },
   { to: '/areas', label: 'Areas served', cta: 'nav-areas' },
   { to: '/sitemap', label: 'Browse all pages', cta: 'nav-sitemap' },
   { to: '/gu', label: 'ગુજરાતી', cta: 'nav-gujarati' },
