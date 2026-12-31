@@ -63,6 +63,64 @@
   src: url('/fonts/satoshi-italic-400.woff2') format('woff2');
 }
 
+/* Fallbacks sized to match the brand fonts, so text does not reflow when they
+   arrive (the hero shift measured CLS 0.174 without this). Values are computed
+   from the woff2 metrics against Arial; recompute if a font file changes. */
+@font-face {
+  font-family: 'Cabinet Grotesk Fallback';
+  font-weight: 500;
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  size-adjust: 96.85%;
+  ascent-override: 89.83%;
+  descent-override: 28.91%;
+  line-gap-override: 9.29%;
+}
+@font-face {
+  font-family: 'Cabinet Grotesk Fallback';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 91.23%;
+  ascent-override: 95.37%;
+  descent-override: 30.69%;
+  line-gap-override: 9.87%;
+}
+@font-face {
+  font-family: 'Cabinet Grotesk Fallback';
+  font-weight: 800;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 92.61%;
+  ascent-override: 93.94%;
+  descent-override: 30.23%;
+  line-gap-override: 9.72%;
+}
+@font-face {
+  font-family: 'Satoshi Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  size-adjust: 98.16%;
+  ascent-override: 102.9%;
+  descent-override: 24.45%;
+  line-gap-override: 10.19%;
+}
+@font-face {
+  font-family: 'Satoshi Fallback';
+  font-weight: 500;
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  size-adjust: 101.07%;
+  ascent-override: 99.93%;
+  descent-override: 23.75%;
+  line-gap-override: 9.89%;
+}
+@font-face {
+  font-family: 'Satoshi Fallback';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 96.89%;
+  ascent-override: 104.24%;
+  descent-override: 24.77%;
+  line-gap-override: 10.32%;
+}
+
 @theme {
   /* ── Brand system: evergreen ink + porcelain + one emerald accent ──
      New names are canonical. The legacy names (midnight/cream/gold)
@@ -114,10 +172,10 @@
   --color-destructive: #b3261e;
   --color-destructive-foreground: #ffffff;
 
-  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-playfair: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-inter: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Satoshi", "Satoshi Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cabinet Grotesk", "Cabinet Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-playfair: "Cabinet Grotesk", "Cabinet Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-inter: "Satoshi", "Satoshi Fallback", ui-sans-serif, system-ui, sans-serif;
 
   --radius-4xl: 2rem;
 

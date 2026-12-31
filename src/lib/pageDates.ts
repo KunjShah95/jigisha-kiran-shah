@@ -22,7 +22,7 @@ const HOURS_UPDATED = '2026-12-28';
 export const STATIC_ROUTES: Array<{ path: string; updated: string; priority: number }> = [
   { path: '/', updated: '2026-12-29', priority: 1.0 },
   { path: '/gu', updated: HOURS_UPDATED, priority: 0.9 },
-  { path: '/hi', updated: HOURS_UPDATED, priority: 0.9 },
+  { path: '/hi', updated: '2026-12-31', priority: 0.9 },
   { path: '/services', updated: '2026-12-29', priority: 0.9 },
   { path: '/contact', updated: HOURS_UPDATED, priority: 0.9 },
   { path: '/book', updated: HOURS_UPDATED, priority: 0.9 },

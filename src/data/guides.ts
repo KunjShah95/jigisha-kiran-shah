@@ -47,7 +47,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'Four ways out when an LIC policy is lapsed or unaffordable: revive, make it paid-up, borrow against it or surrender. What each keeps, what it costs and when it fits.',
     date: '2026-11-09',
-    updated: '2026-11-09',
+    updated: '2026-12-31',
     readMinutes: 6,
     targetQuery: 'LIC revival vs surrender vs paid up',
     kind: 'comparison',
@@ -59,7 +59,7 @@ export const GUIDES: Guide[] = [
       columns: ['Option', 'What you keep', 'What you give up'],
       rows: [
         { label: 'Revive (lapsed policy)', first: 'Full sum assured, the original policy date and the nominee; bonuses resume', second: 'Arrears plus interest, and usually a health declaration; must be within the revival period, usually five years and before maturity' },
-        { label: 'Make it paid-up', first: 'Life cover at a reduced sum assured, payable at the original maturity date, plus bonuses already declared', second: 'Future bonuses, and the gap between the full and the reduced sum assured; needs at least two full years of premiums' },
+        { label: 'Make it paid-up', first: 'Life cover at a reduced sum assured, payable at the original maturity date, plus bonuses already declared', second: 'Future bonuses, and the gap between the full and the reduced sum assured; needs one full year of premium on plans sold since October 2024, usually two or more on older policies' },
         { label: 'Loan against the policy', first: 'Full cover, bonuses and the maturity date', second: 'Interest at LIC’s declared rate; loan and interest are deducted from the maturity or claim if not repaid. Not available on term plans' },
         { label: 'Surrender', first: 'A one-time payout: the higher of the guaranteed and special surrender value, minus any loan', second: 'The life cover, future bonuses and the maturity amount, permanently; usually less than the premiums paid' },
       ],
@@ -70,7 +70,7 @@ export const GUIDES: Guide[] = [
         paras: [],
         items: [
           'Is the need for money temporary — fees, a medical bill, a business gap? A policy loan keeps everything intact and is usually cheaper than a personal loan.',
-          'Can you no longer afford the premium, but still want some cover? Make it paid-up, if at least two years’ premiums are paid.',
+          'Can you no longer afford the premium, but still want some cover? Make it paid-up, if enough premium has been paid: one full year of premium on plans sold since October 2024, usually two or more on older policies.',
           'Has the policy already lapsed, and does your family still need the full cover? Revive it while the revival period is open. Reviving is usually cheaper than buying the same cover at an older age.',
           'Is the policy simply the wrong product — wrong term, wrong goal? Surrender, but only after comparing the surrender value with the paid-up value.',
         ],
@@ -90,7 +90,7 @@ export const GUIDES: Guide[] = [
         heading: 'Two mistakes to avoid',
         paras: [
           'Letting a policy lapse to avoid repaying a loan. Unpaid loan and interest can grow until LIC forecloses the policy, which turns a manageable debt into a permanent loss of cover.',
-          'Surrendering in the first years. Early premiums fund costs rather than surrender value, so an early surrender often returns much less than was paid. Before two full years of premiums, a policy usually has no surrender value at all.',
+          'Surrendering in the first years. Early premiums fund costs rather than surrender value, so an early surrender often returns much less than was paid. On older policies there is usually no surrender value before two full years of premiums; plans sold since October 2024 have one after the first policy year.',
         ],
       },
     ],
@@ -105,7 +105,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'Can I take a loan instead of surrendering my LIC policy?',
-        a: 'Yes, on endowment, money-back and whole-life policies with a surrender value, usually after two full years of premiums. The cover continues and the loan plus interest is deducted at maturity if not repaid. Term plans have no surrender value, so no loan.',
+        a: 'Yes, on endowment, money-back and whole-life policies with a surrender value, after one full year of premium on plans sold since October 2024, usually two or more on older policies. The cover continues and the loan plus interest is deducted at maturity if not repaid. Term plans have no surrender value, so no loan.',
       },
       {
         q: 'How much will LIC pay if I surrender my policy?',
@@ -132,7 +132,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'When LIC pays your maturity amount, what to submit (Form 3825, policy bond, NEFT details), what to do if the bond is lost, and how money-back payouts differ.',
     date: '2026-11-09',
-    updated: '2026-11-09',
+    updated: '2026-12-31',
     readMinutes: 5,
     targetQuery: 'LIC maturity claim process',
     kind: 'checklist',
@@ -145,7 +145,7 @@ export const GUIDES: Guide[] = [
         heading: 'The timeline',
         paras: [],
         items: [
-          'About two months before the maturity date, the servicing branch sends a maturity intimation with the discharge form (Form 3825).',
+          'Two to three months before the maturity date, the servicing branch sends a maturity intimation with the discharge form (Form 3825).',
           'Submit the completed form with the original policy bond at least one month before the due date.',
           'LIC processes the claim in advance and pays by NEFT into your bank account on the due date.',
           'No intimation within two months of maturity? Contact your servicing branch straight away. A changed address is the usual reason.',
@@ -208,6 +208,9 @@ export const GUIDES: Guide[] = [
         q: 'Can I claim LIC maturity if the policy bond is lost?',
         a: 'Yes. Apply at the servicing branch for a duplicate policy with a notarised indemnity bond, identity and residence proof and the fee. Start two to three months before maturity so the payout is not delayed.',
       },
+      { q: 'How many days does an LIC maturity claim take?', a: 'LIC processes it in advance and pays on the due date if the form, policy bond, KYC and bank details arrive in time. LIC’s site says the branch writes to you about three months before that date. Late papers are the usual cause of a delay.' },
+      { q: 'Can an LIC maturity claim be submitted at any branch or online?', a: 'Plan on the servicing branch, because it holds the policy record and handles the payout. LIC may release some maturity amounts without the form or bond when your bank account is already registered and verified. Ask the servicing branch whether yours qualifies before you travel.' },
+      { q: 'Is an LIC maturity claim taxable?', a: 'Often not, but there are limits. For policies issued since April 2012, the yearly premium must usually stay within 10% of the sum assured. For non-ULIP policies issued since April 2023, maturity can be taxable if total yearly premiums cross ₹5 lakh. Death claims are outside the ₹5 lakh limit. See our LIC tax guide and confirm with your chartered accountant.' },
     ],
     sources: [
       { label: 'LIC — FAQs: maturity claims and Form 3825', url: 'https://licindia.in/faqs' },
@@ -423,7 +426,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'Term vs endowment LIC in Ahmedabad: term gives max cover per rupee, endowment gives guaranteed savings + cover. Free mapping: +91 98240 25435.',
     date: '2024-09-13',
-    updated: '2026-12-16',
+    updated: '2026-12-31',
     readMinutes: 5,
     targetQuery: 'term vs endowment LIC Ahmedabad',
     kind: 'comparison',
@@ -471,6 +474,7 @@ export const GUIDES: Guide[] = [
         q: 'What tax benefits apply to LIC term and endowment plans?',
         a: 'Premiums generally qualify for deduction under Section 80C and payouts under Section 10(10D), subject to prevailing conditions. Confirm the current limits for your policy year before deciding.',
       },
+      { q: 'What is the difference between term insurance and endowment insurance?', a: 'Term insurance pays only if the life assured dies during the term, so it gives large cover for a low premium. Endowment insurance pays on death or at maturity, so it costs far more for the same cover and builds savings.' },
     ],
     related: [
       { label: 'Life insurance riders explained', to: '/blog/life-insurance-riders-explained' },
@@ -570,7 +574,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'Jeevan Labh pays one lump sum at maturity. Jeevan Tarun can pay yearly from age 20 to 24, then at 25. Compare both for your child. Free advice: +91 98240 25435.',
     date: '2024-09-13',
-    updated: '2026-12-28',
+    updated: '2026-12-31',
     readMinutes: 5,
     targetQuery: 'Jeevan Labh vs Jeevan Tarun',
     kind: 'comparison',
@@ -639,6 +643,8 @@ export const GUIDES: Guide[] = [
         q: 'Can the money be used for something other than college?',
         a: 'Yes. Jeevan Tarun passes into your child’s name after age 18, so the money is then theirs to use.',
       },
+      { q: 'Is Jeevan Labh a good policy, and what are its disadvantages?', a: 'It suits a dated goal, with premiums that stop before the policy ends. Its disadvantages are bonuses that are not guaranteed, much less cover than term insurance for the same money, and a loss in most cases if you surrender early.' },
+      { q: 'Which LIC child plan is best for 5, 10, 15 or 20 years?', a: 'Work back from the year the fees fall due. For 5 years, a life insurance savings plan is rarely the right tool. For 10 to 20 years, compare plans whose payout date matches the goal, and insure the earning parent first.' },
     ],
     whatsapp: {
       heading: 'Want both worked out for your child?',
@@ -661,7 +667,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'Jeevan Utsav vs Jeevan Umang — which is better? Utsav: fixed 10% income, no bonus. Umang: 8% + possible bonuses. Compare both. Free advice: +91 98240 25435.',
     date: '2026-10-11',
-    updated: '2026-12-28',
+    updated: '2026-12-31',
     readMinutes: 5,
     targetQuery: 'Jeevan Utsav vs Jeevan Umang',
     kind: 'comparison',
@@ -760,6 +766,8 @@ export const GUIDES: Guide[] = [
         q: 'Can I hold both Jeevan Utsav and Jeevan Umang?',
         a: 'Multiple LIC policies can be held together, but more savings policies also mean more annual premium. Check total premium against your income, keep term cover and an emergency fund in place, and run the illustration for each before deciding.',
       },
+      { q: 'Is Jeevan Utsav a good plan or investment?', a: 'It is good if you want a fixed yearly income for life with cover and no dependence on bonuses. It is not good for fast growth, large cover at low cost, or money you may need early.' },
+      { q: 'Is Jeevan Utsav good for a child?', a: 'It can start an income for life early, but it does not replace the parent’s own term cover or a fund timed to college fees. Sort those two out first.' },
     ],
     whatsapp: {
       heading: 'Which one pays you more? See your own numbers.',
@@ -980,7 +988,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'The exact documents LIC asks for on a death, maturity or survival claim, who signs each one, and what causes the delays. Free claim help: +91 98240 25435.',
     date: '2026-10-26',
-    updated: '2026-10-26',
+    updated: '2026-12-31',
     readMinutes: 7,
     targetQuery: 'LIC death claim documents',
     kind: 'checklist',
@@ -1047,7 +1055,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'Timelines, and what to do when it stalls',
         paras: [
-          'IRDAI’s protection of policyholders’ interests regulations require an insurer to settle a claim within 30 days of receiving the last document it needs, and to give written reasons if it needs more time. Where settlement is delayed beyond the stipulated period, interest can become payable.',
+          'IRDAI’s protection of policyholders’ interests regulations (2024 rules) set 15 days for a death claim that needs no investigation, counted from the day it is reported with the required documents, and 45 days where an investigation is needed. If the insurer is late, it owes interest at the bank rate plus 2%.',
           'In practice, a complete file on a policy older than three years is usually decided quickly. A claim within three years of issue or revival is treated as an early claim and is investigated more carefully — that is normal, not an accusation, and the branch will list any extra documents it wants.',
           'If the claim is rejected or sits unanswered, the escalation route is: the branch manager in writing, then LIC’s grievance redressal officer, then IRDAI’s Bima Bharosa portal. Keep every acknowledgement slip — a dated receipt for your documents is the single most useful piece of paper in a delayed claim.',
         ],
@@ -1067,7 +1075,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'How long does LIC take to settle a death claim?',
-        a: 'IRDAI regulations require settlement within 30 days of receiving the last necessary document, with written reasons if more time is needed. Claims on policies older than three years are usually decided quickly once the file is complete; a missing nominee or a lost policy document is what typically causes the delay.',
+        a: 'Under IRDAI’s 2024 rules, 15 days if no investigation is needed and 45 days if one is, counted from when the claim is reported with the required documents. A late insurer owes interest at the bank rate plus 2%. Claims on policies older than three years are usually decided quickly once the file is complete; a missing nominee or a lost policy document is what typically causes the delay.',
       },
       {
         q: 'Can an LIC claim be filed without the original policy document?',
@@ -1081,6 +1089,10 @@ export const GUIDES: Guide[] = [
         q: 'Does an agent charge for helping with a claim?',
         a: 'They should not. Claim forms are free and there is no legitimate percentage or success fee. Jigisha Kiran Shah helps families assemble the file and follow up with the branch at no charge, including for policies sold by another agent.',
       },
+      { q: 'How is the LIC death claim amount calculated?', a: 'It is the sum assured on death in the policy, plus vested bonuses where the plan has them, minus any unpaid loan and interest. A paid-up policy pays a reduced amount. LIC confirms the exact figure from the policy record.' },
+      { q: 'Can I apply for an LIC death claim online?', a: 'Report the death to the servicing branch first; it tells you which forms and originals it needs. Do not wait to collect every paper before informing LIC.' },
+      { q: 'What are the LIC death claim rules, terms and conditions?', a: 'Cover must be in force, or the death must fall within the grace period; a paid-up policy pays a reduced amount. LIC asks for Claim Form A, the death certificate, the policy document and proof of title if there is no nominee. Deaths within three years of issue or revival need extra papers.' },
+      { q: 'How do I write an LIC death claim application?', a: 'Write to the servicing branch with the policy number, the name of the person who died, the date and cause of death, your relationship, and your phone number. Ask for Claim Form A. Attach a copy of the death certificate and take a dated acknowledgement.' },
     ],
     related: [
       { label: 'Why claims get rejected, and the three-year rule', to: '/blog/why-life-insurance-claims-get-rejected' },
@@ -1326,7 +1338,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'AI may change your job; it cannot cancel your home loan. What life insurance does and does not cover when income is uncertain, and the three numbers to check.',
     date: '2026-12-20',
-    updated: '2026-12-20',
+    updated: '2026-12-31',
     readMinutes: 7,
     targetQuery: 'is life insurance necessary with AI layoffs',
     kind: 'checklist',
@@ -1398,7 +1410,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'Should I stop paying my LIC policy after a layoff?',
-        a: 'Check the options first. There is a grace period, and after two years of premiums a policy can usually continue paid-up at a reduced sum assured. A loan against the policy keeps full cover, and a lapsed policy can usually be revived later. Surrender ends the cover permanently.',
+        a: 'Check the options first. There is a grace period, and once enough premium is paid (one full year of premium on plans sold since October 2024, usually two or more on older policies) a policy can continue paid-up at a reduced sum assured. A loan against the policy keeps full cover, and a lapsed policy can usually be revived later. Surrender ends the cover permanently.',
       },
       {
         q: 'Will AI replace my job?',
@@ -1423,7 +1435,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'Lost your job and have an LIC policy? Check the grace period, then compare paid-up, policy loan, premium mode and revival before you surrender anything.',
     date: '2026-12-20',
-    updated: '2026-12-20',
+    updated: '2026-12-31',
     readMinutes: 6,
     targetQuery: 'what to do with LIC policy after job loss',
     kind: 'checklist',
@@ -1435,7 +1447,7 @@ export const GUIDES: Guide[] = [
       columns: ['Option', 'What you keep', 'What it costs'],
       rows: [
         { label: 'Keep paying (smaller mode)', first: 'Full cover, bonuses and the maturity date', second: 'The premium in instalments; the yearly total is a little higher' },
-        { label: 'Make it paid-up', first: 'Reduced cover to the original maturity date, plus bonuses already declared', second: 'The gap between full and reduced cover; needs at least two years of premiums' },
+        { label: 'Make it paid-up', first: 'Reduced cover to the original maturity date, plus bonuses already declared', second: 'The gap between full and reduced cover; needs one full year of premium on plans sold since October 2024, usually two or more on older policies' },
         { label: 'Policy loan', first: 'Full cover and bonuses', second: 'Interest; the loan is deducted at maturity or claim' },
         { label: 'Revive later', first: 'Everything, if revived within the window', second: 'Arrears plus interest, a health declaration, sometimes medicals' },
         { label: 'Surrender', first: 'A one-time payment', second: 'Cover and future bonuses end for good, usually for less than the premiums paid' },
@@ -1469,7 +1481,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'If the gap is longer: paid-up now, revive later',
         paras: [
-          'After two full years of premiums, a policy that stops paying usually becomes paid-up: a reduced sum assured, payable at the original maturity date, with the bonuses already declared. You keep some cover and owe nothing more.',
+          'Once enough premium has been paid (one full year of premium on plans sold since October 2024, usually two or more on older policies), a policy that stops paying becomes paid-up: a reduced sum assured, payable at the original maturity date, with the bonuses already declared. You keep some cover and owe nothing more.',
           'If you find work later, revival restores the full cover, the original date and the nominee, usually within five years of the first unpaid premium and before maturity. The cost is the arrears plus interest and a health declaration. Revival is generally cheaper than buying equivalent cover at your current age.',
         ],
       },
@@ -1489,11 +1501,11 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: 'Can I pause LIC premium payments?',
-        a: 'There is no formal pause. What exists: the grace period after each due date, a paid-up policy after two years of premiums (reduced cover, no further premiums), a policy loan, and revival if the policy lapses. Each has a different effect on cover, so compare before choosing.',
+        a: 'There is no formal pause. What exists: the grace period after each due date, a paid-up policy once enough premium is paid (reduced cover, no further premiums), a policy loan, and revival if the policy lapses. Each has a different effect on cover, so compare before choosing.',
       },
       {
         q: 'Will I lose my LIC policy if I stop paying?',
-        a: 'It lapses and the life cover stops. If at least two years of premiums were paid, it usually becomes paid-up with a reduced sum assured payable at maturity. A lapsed policy can usually be revived within the revival window by paying arrears with interest.',
+        a: 'It lapses and the life cover stops. If enough premium was paid (one full year of premium on plans sold since October 2024, usually two or more on older policies), it becomes paid-up with a reduced sum assured payable at maturity. A lapsed policy can usually be revived within the revival window by paying arrears with interest.',
       },
       {
         q: 'Can I get a policy loan if I am unemployed?',
@@ -1703,7 +1715,7 @@ export const GUIDES: Guide[] = [
     metaDescription:
       'What LIC pays when you surrender: guaranteed vs special surrender value, when a policy has none, how to get an exact quote, and why paid-up or a loan often beats surrendering.',
     date: '2026-12-22',
-    updated: '2026-12-22',
+    updated: '2026-12-31',
     readMinutes: 5,
     targetQuery: 'LIC surrender value',
     kind: 'comparison',
@@ -1715,7 +1727,7 @@ export const GUIDES: Guide[] = [
       columns: ['Option', 'What you keep', 'What it costs'],
       rows: [
         { label: 'Surrender', first: 'A one-time payout, the higher of GSV and SSV, minus any loan', second: 'The life cover, future bonuses and the maturity amount, permanently' },
-        { label: 'Make it paid-up', first: 'Reduced life cover until the original maturity date, plus bonuses already declared', second: 'Future bonuses and the gap between the full and reduced sum assured; needs two full years of premium' },
+        { label: 'Make it paid-up', first: 'Reduced life cover until the original maturity date, plus bonuses already declared', second: 'Future bonuses and the gap between the full and reduced sum assured; needs one full year of premium on plans sold since October 2024, usually two or more on older policies' },
         { label: 'Loan against the policy', first: 'The full cover, bonuses and maturity date', second: 'Interest at LIC’s rate; the loan and interest are deducted at maturity or claim if not repaid' },
       ],
     },
@@ -1728,11 +1740,24 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
+        heading: 'LIC surrender value after 2, 3, 5 and 10 years',
+        paras: [
+          'The guaranteed part follows a published table. These are the percentages of total premiums paid (excluding taxes, extra and rider premiums) in LIC’s New Endowment Plan 714 brochure for a 20-year policy. Other plans and terms have their own table, and vested bonuses add to the value.',
+        ],
+        items: [
+          'Surrender in policy year 2: 30% of premiums paid',
+          'Policy year 3: 35%',
+          'Policy years 4 to 7: 50%',
+          'Policy year 10: 57.5%',
+          'Example: ₹50,000 a year for 5 years is ₹2,50,000 paid, so the guaranteed value in year 5 is ₹1,25,000 before bonuses. LIC pays the special surrender value instead if that is higher.',
+        ],
+      },
+      {
         heading: 'When there is no surrender value at all',
         paras: [],
         items: [
           'Term plans: pure protection has no savings component, so there is nothing to surrender.',
-          'Policies with less than two full years of premium paid.',
+          'Plans sold since October 2024 with less than one full year of premium paid, and most older policies with less than two.',
           'A policy with an outstanding loan: the surrender value is reduced by the loan and its interest, and can be eaten up entirely.',
         ],
       },
@@ -1776,14 +1801,18 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'Can I surrender a policy in the first year?',
-        a: 'Usually not for a value: a policy normally needs at least two full years of premium before a surrender value exists. Before that, stopping payment simply lapses it, and it can be revived later within the revival period.',
+        a: 'Not during the first year. On plans sold since 1 October 2024, a special surrender value is payable once the first policy year is complete and one full year of premium has been paid. Most older policies need at least two full years. Before that, stopping payment simply lapses the policy, and it can be revived within the revival period.',
       },
       {
         q: 'Is surrender taxable?',
         a: 'It can be. The gain on surrender is income in LIC’s eyes for many policies and TDS may be deducted, and 80C deductions claimed on paid premiums can be reversed in the year you surrender. Maturity of a qualifying policy is different and usually tax-free. Ask LIC for the tax statement and see the tax guide.',
       },
+      { q: 'How do I check LIC surrender value online?', a: 'LIC’s customer portal shows basic policy details, but the exact surrender quote usually comes from the servicing branch or your agent. Online surrender value calculators only estimate, because they do not have LIC’s current special surrender value factors.' },
+      { q: 'Can I surrender a Jeevan Labh, Jeevan Umang or Jeevan Utsav policy?', a: 'Yes, once the policy has a surrender value. For plans sold since October 2024 that is after the first policy year with one full year of premium paid. Leaving early usually returns less than you paid, so compare a paid-up policy and a loan first.' },
+      { q: 'What are the LIC surrender value rules, and how is it calculated?', a: 'LIC pays the higher of two values. The guaranteed value is a percentage of premiums paid, set by policy year. The special value must be at least the present value of your paid-up benefits, under IRDAI’s 2024 circular. Any loan is deducted.' },
     ],
     sources: [
+      { label: 'LIC New Endowment Plan 714 brochure: surrender table, paid-up and loan terms', url: 'https://licindia.in/documents/20121/1248951/Lic%2BNEW%2BENDOWMENT%2BPLAN%2B2024%2B%2B4x9%2Binches%2Bwxh%2Bsingle%2Bpages.pdf%2B-7th%2Bcut%2B%2BFinal.pdf/7e689bdb-3165-a266-83de-46ca5055ac00' },
       { label: 'LIC India — policy conditions (surrender, paid-up, loans)', url: 'https://licindia.in/policy-conditions' },
       { label: 'LIC India — FAQs', url: 'https://licindia.in/faqs' },
     ],
@@ -1887,6 +1916,231 @@ export const GUIDES: Guide[] = [
       { label: 'Term vs endowment', to: '/guides/term-vs-endowment' },
       { label: 'LIC and income tax in 2026–27', to: '/guides/lic-tax-benefit-80c-section-123' },
       { label: 'Free protection check', to: '/protection-check' },
+    ],
+  },
+  {
+    slug: 'best-lic-policy-for-nri',
+    title: 'Best LIC policy for NRIs: how to choose, and what LIC allows',
+    seoTitle: 'Best LIC Policy for NRIs in India: How to Choose',
+    metaDescription:
+      'Which LIC policy suits an NRI depends on the goal: family cover, retirement in India or a child’s fund. LIC’s rules on buying, paying premiums and payouts, checked at source.',
+    date: '2026-12-31',
+    updated: '2026-12-31',
+    readMinutes: 5,
+    targetQuery: 'best LIC policy for NRI in India',
+    kind: 'comparison',
+    intro: [
+      'Short answer: there is no single best LIC policy for NRIs. Choose term insurance if your family depends on your income, a pension plan if you will retire in India, and a savings plan only for a dated rupee goal in India. LIC says all types of plans are allowed for NRIs, with limits on some riders, term cover and countries of residence.',
+      'One point decides more than the plan name: LIC policies for NRIs issued in India are in rupees. If your family will spend in dollars, dirhams or pounds, cover bought where you live may fit better, and it is worth comparing both.',
+    ],
+    comparison: {
+      columns: ['Your goal', 'LIC plan type to look at', 'Check first'],
+      rows: [
+        { label: 'Protect family who depend on your income', first: 'Term insurance', second: 'Limits on term cover for NRIs, your country of residence, and whether the family will spend in rupees' },
+        { label: 'Retire in India', first: 'Pension: New Jeevan Shanti (income later) or Smart Pension (income now)', second: 'Tax in your country of residence, and which account receives the pension' },
+        { label: 'Yearly rupee income for life, plus cover', first: 'Jeevan Umang or Jeevan Utsav', second: 'A long premium commitment that must survive a job or country change' },
+        { label: 'A child’s education in India', first: 'Child or endowment plan', second: 'If the child will study abroad, the cost will not be in rupees' },
+      ],
+    },
+    sections: [
+      {
+        heading: 'Can an NRI buy a new LIC policy?',
+        paras: ['Yes, in two ways according to LIC’s NRI Centre:'],
+        items: [
+          'During a visit to India, with all formalities completed here. LIC applies rules similar to those for residents.',
+          'From abroad, through what LIC calls Mail Order Business, with extra papers and conditions based on your country of residence.',
+          'Overseas Citizens of India can use the mail-order route only with a valid OCI card.',
+        ],
+      },
+      {
+        heading: 'Documents required for an NRI LIC policy',
+        paras: ['LIC may ask for more depending on age, cover and country. Expect these:'],
+        items: [
+          'The proposal form for the plan you choose',
+          'LIC’s NRI questionnaire',
+          'A valid passport, or the OCI card where it applies',
+          'A medical report, unless the proposal is under a non-medical scheme, and special reports if called for',
+          'A personal financial questionnaire for high cover or a mail-order proposal',
+        ],
+      },
+      {
+        heading: 'How you pay decides where the money can go',
+        paras: [
+          'This is the rule most NRI buyers miss. Under LIC’s NRI conditions, a payout can be made in foreign currency only in the proportion that premiums were paid in foreign currency. That share may be credited to an NRE or FCNR account. Where premiums came from non-repatriable rupees, the payout is in rupees to an NRO account.',
+          'So if you may want the money abroad later, decide the premium account before the first premium, and keep proof of every payment.',
+        ],
+      },
+      {
+        heading: 'LIC policy for an NRI child',
+        paras: [
+          'Start with where the child will study and spend. A rupee plan suits education or a wedding in India. A child who is a foreign citizen falls under LIC’s separate rules for people of Indian origin, so confirm eligibility with LIC before comparing plans.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Which LIC policy is best for an NRI?', a: 'It depends on the goal. Term insurance fits a family that relies on your income, a pension plan fits retirement in India, and a savings plan fits a dated rupee goal. Policies issued in India are in rupees, so compare with cover in your country of residence.' },
+      { q: 'Can an NRI buy LIC policy without coming to India?', a: 'LIC does accept proposals from abroad through its Mail Order Business, subject to country of residence, medical and document conditions. OCI card holders need a valid card. Buying during a visit to India is usually simpler.' },
+      { q: 'Can an NRI take the LIC maturity amount abroad?', a: 'In the proportion that premiums were paid in foreign currency, it can be credited to an NRE or FCNR account. The part funded by non-repatriable rupees is paid in rupees to an NRO account. Your bank handles any onward transfer.' },
+      { q: 'Which is the best life insurance policy for an NRI: term, pension or savings?', a: 'Term insurance for NRI families who depend on one income, a pension plan for an NRI who will retire in India, and savings plans such as Jeevan Labh, Jeevan Umang or Jeevan Utsav only for a rupee goal. LIC limits term cover for some countries of residence.' },
+    ],
+    sources: [
+      { label: 'LIC India — NRI Centre', url: 'https://licindia.in/nri-centre' },
+      { label: 'LIC India — Annexure III: conditions for proposals on NRI lives', url: 'https://licindia.in/documents/d/guest/annexure-iii-' },
+    ],
+    whatsapp: {
+      heading: 'Not sure which plan fits from abroad?',
+      body: 'Send your country, age and goal. Jigisha will tell you what LIC allows and what to compare it with.',
+      button: 'Ask about NRI options',
+      message: 'Hi Jigisha ben, I live abroad and want to compare LIC options.\nCountry: \nAge: \nGoal: ',
+    },
+    related: [
+      { label: 'NRI LIC services: premiums, claims and paperwork', to: '/services/nri-lic-services' },
+      { label: 'Is LIC New Jeevan Shanti a good plan?', to: '/guides/is-jeevan-shanti-good' },
+      { label: 'Term vs endowment', to: '/guides/term-vs-endowment' },
+    ],
+  },
+  {
+    slug: 'jeevan-umang-advantages-disadvantages',
+    title: 'LIC Jeevan Umang: advantages and disadvantages, honestly',
+    seoTitle: 'LIC Jeevan Umang Advantages and Disadvantages (Plan 745)',
+    metaDescription:
+      'Is Jeevan Umang a good policy? The real advantages and disadvantages of LIC Plan 745: 8% yearly income, long premiums, bonuses and early exit, with a worked example.',
+    date: '2026-12-31',
+    updated: '2026-12-31',
+    readMinutes: 5,
+    targetQuery: 'LIC Jeevan Umang advantages and disadvantages',
+    kind: 'comparison',
+    intro: [
+      'Short answer: Jeevan Umang is a good policy if you want lifelong yearly income with life cover and can pay premiums for 15 to 30 years without a break. It is a poor fit if you need large cover at low cost, may need the money early, or want the highest growth.',
+      'I sell this plan, so read the disadvantages first. They are where people regret buying it.',
+    ],
+    comparison: {
+      columns: ['Point', 'Advantage', 'Disadvantage'],
+      rows: [
+        { label: 'Income', first: '8% of Basic Sum Assured every year after premiums end, up to the year before age 100', second: 'The amount is fixed, so rising prices reduce what it buys' },
+        { label: '“8%”', first: 'Easy to calculate in advance', second: 'It is 8% of the sum assured, not an 8% return on the premiums you pay' },
+        { label: 'Premiums', first: 'They stop after 15, 20, 25 or 30 years while cover continues', second: 'A long commitment; stopping midway reduces the benefits' },
+        { label: 'Bonuses', first: 'Shares in LIC’s profits through bonuses', second: 'Future bonuses are not guaranteed' },
+        { label: 'Life cover', first: 'Cover for the whole of life, to age 100', second: 'Far less cover per rupee than term insurance' },
+        { label: 'Getting out', first: 'Loan and surrender become possible after the first policy year with one full year’s premium', second: 'Leaving early usually returns less than you paid' },
+      ],
+    },
+    sections: [
+      {
+        heading: 'A worked example',
+        paras: [
+          'Take a Basic Sum Assured of ₹10 lakh with a 20-year premium term, bought at 35. If every premium is paid, the plan pays ₹80,000 a year starting at the end of the premium term, around age 55, and continuing while the life assured survives, up to the year before maturity at 100.',
+          'At 6% inflation, ₹80,000 received 20 years from now buys about what ₹25,000 buys today. Judge the plan on that figure, and ask LIC for the premium at your age before deciding.',
+        ],
+      },
+      {
+        heading: 'Who should consider it, and who should not',
+        paras: [],
+        items: [
+          'Consider it if you already have enough term cover and want a second income that does not depend on markets.',
+          'Consider it for a child or young adult if the family can commit to the full premium term.',
+          'Avoid it if your family has no term insurance yet. Fix that first.',
+          'Avoid it if your income is irregular, or you may need the money within ten years.',
+        ],
+      },
+      {
+        heading: 'Jeevan Umang vs mutual funds',
+        paras: [
+          'They do different jobs. Mutual funds have no life cover and no guarantee, but can grow more over long periods and are easier to exit. Umang gives cover and a known yearly payment, with lower growth potential. If growth is the goal, term insurance plus separate investments is the comparison to ask for, from someone qualified to advise on investments.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is Jeevan Umang a good policy?', a: 'It is good for someone with enough term cover who wants yearly income for life and can pay for 15 to 30 years. It is not good for buying large cover cheaply, for short goals or for maximum growth.' },
+      { q: 'What are the disadvantages of LIC Jeevan Umang?', a: 'A long premium commitment, income that does not rise with prices, bonuses that are not guaranteed, much less cover than a term plan for the same money, and a loss in most cases if you surrender early.' },
+      { q: 'Does Jeevan Umang give 8% return?', a: 'No. It pays 8% of the Basic Sum Assured each year after the premium term. The return on the premiums you pay is a different and lower number, so ask for the benefit illustration.' },
+      { q: 'What is the age limit for Jeevan Umang?', a: 'The maximum entry age is 55 for a 15-year premium term, 50 for 20 years, 45 for 25 years and 40 for 30 years. The minimum is 3 years for the 15-year term and 30 days for the others. The minimum Basic Sum Assured is ₹2 lakh.' },
+      { q: 'What is sum assured in Jeevan Umang and Jeevan Labh?', a: 'Basic Sum Assured is the amount you choose when you buy. In Jeevan Umang the yearly income is 8% of it, and it is also the base for the maturity benefit. It is not the total you receive, because bonuses may be added, and it is not the premium you pay.' },
+    ],
+    sources: [{ label: 'LIC Jeevan Umang Plan 745 brochure (UIN 512N312V03)', url: 'https://licindia.in/documents/20121/1248984/LIC_Jeevan+Umang_Sales+Brochure_Eng_Single_26112026.pdf/fcfb20d0-a66b-0be9-abc9-7597b2b2a73c?t=1795684681021' }],
+    whatsapp: {
+      heading: 'See Umang with your own numbers',
+      body: 'Send your age and yearly budget. Jigisha will send LIC’s illustration and tell you if term cover should come first.',
+      button: 'Get my Umang illustration',
+      message: 'Hi Jigisha ben, please send me the Jeevan Umang illustration and tell me if it suits me.\nMy age: \nYearly budget (₹): ',
+    },
+    related: [
+      { label: 'Jeevan Utsav vs Jeevan Umang', to: '/guides/jeevan-utsav-vs-jeevan-umang' },
+      { label: 'Immediate pension vs Jeevan Umang', to: '/guides/jeevan-akshay-vs-jeevan-umang' },
+      { label: 'Term vs endowment', to: '/guides/term-vs-endowment' },
+    ],
+  },
+  {
+    slug: 'is-jeevan-shanti-good',
+    title: 'Is LIC New Jeevan Shanti a good plan?',
+    seoTitle: 'Is LIC Jeevan Shanti a Good Plan? Pros, Cons, Example',
+    metaDescription:
+      'Is LIC New Jeevan Shanti (Plan 758) good? Who it suits, who should avoid it, and LIC’s own example: ₹10 lakh at 45 pays ₹94,300 a year after a 5-year wait.',
+    date: '2026-12-31',
+    updated: '2026-12-31',
+    readMinutes: 4,
+    targetQuery: 'is LIC Jeevan Shanti a good plan',
+    kind: 'comparison',
+    intro: [
+      'Short answer: New Jeevan Shanti is a good plan if you have a lump sum now, will not need income for at least a year, and want a pension fixed for life. It is not good if you need income immediately, expect it to grow with prices, or may need the full amount back soon.',
+      'Plan 758 is on sale. LIC withdrew an earlier version (UIN 512N338V08) and now lists UIN 512N338V09, which is why some websites call it withdrawn.',
+    ],
+    comparison: {
+      columns: ['Point', 'What is good', 'What to watch'],
+      rows: [
+        { label: 'Pension rate', first: 'Guaranteed when you buy, for life', second: 'It never rises, so inflation reduces its value' },
+        { label: 'Waiting period', first: 'You choose it, from 1 year; the pension must start by age 80', second: 'Nothing is paid while you wait' },
+        { label: 'Payment', first: 'One payment, no future premiums to miss', second: 'Minimum ₹1.5 lakh, tied up for the long term' },
+        { label: 'Family', first: 'A death benefit goes to the nominee; a joint-life option continues the pension', second: 'Joint life pays a little less, and the option cannot be changed later' },
+        { label: 'Emergency', first: 'Loan and surrender are both allowed', second: 'Guaranteed surrender value is 75% of the price in years 1 to 3 and 90% after, minus pension already paid' },
+      ],
+    },
+    sections: [
+      {
+        heading: 'LIC’s own example',
+        paras: [
+          'LIC’s 2026 brochure shows a person aged 45 paying ₹10 lakh (before taxes) and waiting 5 years:',
+        ],
+        items: [
+          'Single life: ₹94,300 a year, or ₹7,544 a month',
+          'Joint life with a partner aged 35: ₹91,000 a year, or ₹7,280 a month',
+          '₹94,300 on ₹10 lakh looks like 9.43%, but it is not a 9.43% return, because the money earned no income during the 5-year wait.',
+        ],
+      },
+      {
+        heading: 'Who it suits',
+        paras: [],
+        items: [
+          'Someone 5 to 10 years from retirement with a bonus, a matured policy or sale proceeds',
+          'A couple who want the pension to continue for the surviving partner',
+          'Someone who already has an emergency fund and health cover outside this money',
+        ],
+      },
+      {
+        heading: 'Who should look elsewhere',
+        paras: [
+          'If you have already retired and need income now, compare an immediate pension such as LIC Smart Pension. If this is most of your savings, do not lock all of it away. And if you are under 30, you are below the entry age.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is LIC Jeevan Shanti a good policy?', a: 'It is good for a lump sum you will not need for years, when you want a pension fixed for life. It is a poor choice if you need income now, want payments that rise with prices, or may need the money back soon.' },
+      { q: 'What is the minimum investment in Jeevan Shanti?', a: 'The minimum purchase price is ₹1.5 lakh, subject to LIC’s minimum pension amount. There is no fixed maximum. Entry age is 30 to 79.' },
+      { q: 'Can I surrender Jeevan Shanti?', a: 'Yes, at any time. LIC pays the higher of the guaranteed and special surrender value. The guaranteed value is 75% of the purchase price in the first three years and 90% after that, minus any pension already paid.' },
+      { q: 'Is Jeevan Shanti pension taxable?', a: 'Pension from an annuity is generally added to your income and taxed at your slab rate. Rules change, so confirm with your chartered accountant.' },
+      { q: 'Can I get an LIC pension plan for 5 years, and what is the interest rate?', a: 'You can wait 5 years before the pension starts, but the pension itself is for life, not 5 years. It has no interest rate like a deposit: LIC fixes an annuity rate from your age, the option and the waiting period.' },
+    ],
+    sources: [{ label: 'LIC New Jeevan Shanti Plan 758 brochure, 2026', url: 'https://licindia.in/documents/20121/1925417/LIC+New+Jeevan+Shanti_Sales+Brochure_2026.pdf/58dc0a3e-34a2-29ca-8865-cf140ac010b5?t=1798711974310' }],
+    whatsapp: {
+      heading: 'Check the pension for your age',
+      body: 'Send your age, the amount and when you want income to start. Jigisha will send LIC’s figure for you.',
+      button: 'Get my pension figure',
+      message: 'Hi Jigisha ben, please send me the New Jeevan Shanti pension figure.\nMy age: \nAmount (₹): \nPension to start after (years): ',
+    },
+    related: [
+      { label: 'Immediate pension vs Jeevan Umang', to: '/guides/jeevan-akshay-vs-jeevan-umang' },
+      { label: 'LIC plans for senior citizens', to: '/guides/lic-plans-senior-citizens' },
+      { label: 'Retirement and pension planning', to: '/services/retirement' },
     ],
   },
 ];
@@ -2005,7 +2259,7 @@ export const GU_GUIDES: Guide[] = [
     metaDescription:
       'LIC સરેન્ડર કરો ત્યારે શું મળે: ગેરંટીડ અને સ્પેશિયલ સરેન્ડર વેલ્યુ, ક્યારે કંઈ મળતું નથી, ચોક્કસ આંકડો કેવી રીતે મેળવવો અને પેઇડ-અપ કે લોન કેમ ઘણી વાર સારી છે.',
     date: '2026-12-22',
-    updated: '2026-12-22',
+    updated: '2026-12-31',
     readMinutes: 6,
     targetQuery: 'LIC સરેન્ડર વેલ્યુ',
     kind: 'comparison',
@@ -2017,7 +2271,7 @@ export const GU_GUIDES: Guide[] = [
       columns: ['વિકલ્પ', 'શું ટકે છે', 'શું ગુમાવવું પડે'],
       rows: [
         { label: 'સરેન્ડર', first: 'એક વખતની રકમ, GSV અને SSVમાંથી વધુ, લોન બાદ કરીને', second: 'જીવન કવર, ભાવિ બોનસ અને મેચ્યોરિટી રકમ, કાયમ માટે' },
-        { label: 'પેઇડ-અપ કરવી', first: 'ઘટેલા સમ એશ્યોર્ડ સાથે મેચ્યોરિટી સુધી કવર, અને પહેલેથી જાહેર થયેલા બોનસ', second: 'ભાવિ બોનસ અને પૂરી રકમ વચ્ચેનો ફરક; બે વર્ષનું પ્રીમિયમ જરૂરી' },
+        { label: 'પેઇડ-અપ કરવી', first: 'ઘટેલા સમ એશ્યોર્ડ સાથે મેચ્યોરિટી સુધી કવર, અને પહેલેથી જાહેર થયેલા બોનસ', second: 'ભાવિ બોનસ અને પૂરી રકમ વચ્ચેનો ફરક; ઑક્ટોબર 2024 પછીના પ્લાનમાં એક પૂરા વર્ષનું, જૂની પોલિસીમાં સામાન્ય રીતે બે વર્ષનું પ્રીમિયમ જરૂરી' },
         { label: 'પોલિસી પર લોન', first: 'પૂરું કવર, બોનસ અને મેચ્યોરિટીની તારીખ', second: 'LICના દરે વ્યાજ; ન ચૂકવો તો મેચ્યોરિટી કે ક્લેમમાંથી કપાય' },
       ],
     },
@@ -2034,7 +2288,7 @@ export const GU_GUIDES: Guide[] = [
         paras: [],
         items: [
           'ટર્મ પ્લાન: માત્ર સંરક્ષણમાં બચતનો ભાગ નથી, એટલે સરેન્ડર કરવા જેવું કંઈ નથી.',
-          'બે પૂરાં વર્ષનું પ્રીમિયમ ન ભરાયું હોય તેવી પોલિસી.',
+          'ઑક્ટોબર 2024 પછીના પ્લાનમાં એક પૂરા વર્ષનું, અને મોટા ભાગની જૂની પોલિસીમાં બે પૂરાં વર્ષનું પ્રીમિયમ ન ભરાયું હોય તેવી પોલિસી.',
           'લોન બાકી હોય તેવી પોલિસી: લોન અને વ્યાજ બાદ કરાય, અને સરેન્ડર વેલ્યુ પૂરી ખતમ થઈ શકે.',
         ],
       },
@@ -2078,7 +2332,7 @@ export const GU_GUIDES: Guide[] = [
       },
       {
         q: 'પહેલા વર્ષમાં પોલિસી સરેન્ડર કરી શકાય?',
-        a: 'સામાન્ય રીતે વેલ્યુ મળે નહીં: સરેન્ડર વેલ્યુ માટે સામાન્ય રીતે બે પૂરાં વર્ષનું પ્રીમિયમ જરૂરી છે. ત્યાં સુધી પ્રીમિયમ બંધ કરવા એ પોલિસી લેપ્સ કરવા સમાન છે, અને રિવાઇવલ સમયગાળામાં પાછળથી ફરી ચાલુ કરી શકાય છે.',
+        a: 'પહેલા વર્ષ દરમિયાન વેલ્યુ મળે નહીં. 1 ઑક્ટોબર 2024 પછીના પ્લાનમાં પહેલું પોલિસી વર્ષ પૂરું થાય અને એક પૂરા વર્ષનું પ્રીમિયમ ભરાયું હોય તો સ્પેશિયલ સરેન્ડર વેલ્યુ મળે છે. મોટા ભાગની જૂની પોલિસીમાં બે પૂરાં વર્ષનું પ્રીમિયમ જરૂરી છે. ત્યાં સુધી પ્રીમિયમ બંધ કરવા એ પોલિસી લેપ્સ કરવા સમાન છે, અને રિવાઇવલ સમયગાળામાં પાછળથી ફરી ચાલુ કરી શકાય છે.',
       },
       {
         q: 'સરેન્ડર પર ટેક્સ લાગે?',

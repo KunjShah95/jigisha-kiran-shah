@@ -248,7 +248,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'It pays only if you die during the term. That is why it costs far less than a policy that also saves money for you.',
       'The hard part is the amount. Jigisha adds up your income, loans and existing policies, then shows you the plan that fits.',
     ],
-    updated: '2026-12-20',
+    updated: '2026-12-31',
     faqs: [
       {
         q: 'How much term insurance cover do I need in Ahmedabad?',
@@ -258,6 +258,8 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         q: 'What delays LIC term insurance claims the most?',
         a: 'Missing nominee registration. Claims with a registered nominee typically settle in weeks; without one, families face succession paperwork stretching to months. Every policy placed here leaves with nominee verification done.',
       },
+      { q: 'Is LIC good for term insurance, or is another insurer better?', a: 'LIC term plans suit families who value LIC’s name and branch network; another insurer may cost less for the same cover. Compare premium, cover length and claim support. I am an LIC agent, so check at least one other quote.' },
+      { q: 'Which is the best LIC term insurance plan for 1 crore?', a: 'The best term plan is the one whose cover lasts until your loans end and your children earn. For ₹1 crore, compare LIC’s current online and agent-sold term plans on premium for your age, cover length and smoking status. Ask for both quotes in writing.' },
     ],
     relatedPost: { label: 'Nominee mistakes that delay claims', to: '/blog/the-policy-he-bought-after-the-funeral' },
   },
@@ -275,7 +277,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'A pension takes a lump sum and pays you back every month for life. You choose when it starts and whether your husband or wife continues to receive it after you.',
       'Those choices change the amount you get. Jigisha works them out with you before you commit any money.',
     ],
-    updated: '2026-12-20',
+    updated: '2026-12-31',
     faqs: [
       {
         q: 'How much corpus do I need to retire in Ahmedabad?',
@@ -285,6 +287,8 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         q: 'What are joint-life and return-of-premium options?',
         a: 'Joint life continues the pension to your spouse after you. Return of purchase price gives the original money to your nominee at the end. Both lower your pension, and the cut can be large. In LIC’s own brochure example for a 60-year-old, full joint life pays about 14% less than a single-life pension, and return of purchase price about 26% less. Ask to see the options side by side.',
       },
+      { q: 'Is an LIC pension plan taxable or not?', a: 'Pension from an annuity is generally added to your income and taxed at your slab rate. A lump-sum part may be treated differently. Rules change, so confirm with your chartered accountant.' },
+      { q: 'Is an LIC pension plan good or bad?', a: 'It is good for a fixed income you cannot outlive. It is bad if you need the money back soon or expect the pension to rise with prices. Most families need both a pension and accessible savings.' },
     ],
     relatedPost: { label: 'The 5-number retirement checklist', to: '/blog/retirement-planning-ahmedabad-50s-checklist' },
   },
@@ -816,7 +820,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'LIC policy revival Ahmedabad, revive lapsed LIC policy, lapsed policy revival, LIC policy lapse, LIC policy arrears interest, LIC revival period, lapsed policy paid up value, LIC agent revival help',
     targetQuery: 'LIC policy revival Ahmedabad',
     h1: 'LIC Policy Revival in Ahmedabad',
-    updated: '2026-12-20',
+    updated: '2026-12-31',
     answer:
       'Most lapsed LIC policies can be revived, usually within five years of the first unpaid premium and before maturity, by paying the arrears with interest and confirming good health. Check the exact arrears and the plan’s rules before paying.',
     intro: [
@@ -830,7 +834,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         items: [
           'The life cover stops. If the life assured dies while lapsed, the nominee receives nothing beyond the paid-up value, if any.',
           'The policy stops earning bonuses from that point, which reduces the final maturity amount.',
-          'If at least two full years of premiums were paid, the policy usually acquires a paid-up value — a reduced sum assured payable at maturity, with no further premiums due.',
+          'If enough premium was paid (one full year of premium on plans sold since October 2024, usually two or more on older policies), the policy acquires a paid-up value — a reduced sum assured payable at maturity, with no further premiums due.',
         ],
       },
       {
@@ -886,6 +890,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         q: 'Can a lapsed policy be revived after the policyholder has died?',
         a: 'No. Revival is a contract with the life assured and cannot be completed after death. In that situation the family should claim the paid-up value or surrender value that had accrued, and this is handled as a death claim with the branch.',
       },
+      { q: 'What are the LIC policy revival rules and documents required?', a: 'Revival is usually possible within five years of the first unpaid premium and before maturity. You pay the arrears with interest and give a health declaration; a medical report may be needed. Carry the policy number, KYC and the revival form.' },
     ],
     relatedPost: { label: 'A Satellite family revived a 2016 policy after four years', to: '/blog/the-lapsed-policy-a-satellite-family-revived' },
   },
@@ -903,7 +908,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'LIC nominee change, change nominee in LIC policy, LIC nomination form, update nominee LIC, nominee not legal heir, LIC claim nominee missing, nomination section 39',
     targetQuery: 'LIC nominee change',
     h1: 'LIC Nominee Change & Update in Ahmedabad',
-    updated: '2026-10-26',
+    updated: '2026-12-31',
     answer:
       'You change the nominee on an LIC policy by submitting a change-of-nomination request at the servicing branch. Without a valid nominee, a claim needs legal-heir documents and can take months.',
     intro: [
@@ -968,6 +973,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         q: 'Can the nominee be changed on a policy sold by another agent?',
         a: 'Yes. Nomination and servicing belong to the policyholder, not the agent. Jigisha Kiran Shah handles nominee updates for LIC policies regardless of who sold them, and there is no charge for the help.',
       },
+      { q: 'Can an LIC nominee be changed online, and what is the process?', a: 'Ask the servicing branch what is open online for your policy. The usual process is the nomination change form with the policy number, the new nominee’s name, relationship and date of birth, submitted at the servicing branch. Get written confirmation that it is registered.' },
     ],
     relatedPost: { label: 'The policy he bought after the funeral', to: '/blog/the-policy-he-bought-after-the-funeral' },
   },
@@ -1059,7 +1065,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'NRI LIC policy, NRI LIC premium payment, NRI LIC claim, LIC policy for NRI, term insurance for NRI, insurance for NRI, NRE NRO LIC premium, NRI nominee change LIC, LIC maturity claim NRI',
     targetQuery: 'NRI LIC policy',
     h1: 'NRI LIC Policy Servicing',
-    updated: '2026-12-20',
+    updated: '2026-12-31',
     answer:
       'NRIs can keep LIC policies in force from abroad, paying premiums from NRE or NRO accounts and handling nominee updates, revival and claims without travelling to India. Keep your overseas mobile and email registered with the branch.',
     intro: [
@@ -1089,7 +1095,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       {
         heading: 'Claims and maturity payouts',
         items: [
-          'Maturity and survival-benefit payouts are made in India, in rupees, to the policyholder’s NRO account. Repatriation abroad is a separate step governed by FEMA and RBI limits, handled by your bank.',
+          'Where premiums came from non-repatriable rupees, payouts are in rupees to your NRO account. The share of premiums paid in foreign currency can be paid out to an NRE or FCNR account instead. Any onward transfer is handled by your bank under FEMA and RBI rules.',
           'A death claim is paid in India to the nominee’s account, and the nominee does not need to be an NRI for this.',
           'Tax deducted at source can apply to NRI maturity proceeds, and relief under a double-taxation agreement may be available. This is a question for your chartered accountant, with the LIC certificate in hand.',
           'Documents signed abroad usually need notarisation or apostilling before the branch accepts them, so it is worth confirming the exact requirement before couriering anything.',
@@ -1118,7 +1124,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       },
       {
         q: 'Can an NRI claim LIC maturity proceeds abroad?',
-        a: 'LIC pays maturity proceeds in India, in rupees, to the policyholder’s account. Moving the money abroad afterwards is a separate remittance step under FEMA and RBI rules, handled by your bank, and tax deducted at source may apply in India.',
+        a: 'In the proportion that premiums were paid in foreign currency, proceeds can go to an NRE or FCNR account. The part funded by non-repatriable rupees is paid in rupees to an NRO account, and your bank handles any onward transfer. Tax deducted at source may apply in India.',
       },
       {
         q: 'Do NRI documents need to be notarised or apostilled?',
@@ -1137,9 +1143,9 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'loan against LIC policy, LIC policy loan, LIC loan, LIC policy loan interest rate, LIC policy loan eligibility, LIC loan eligibility, surrender vs loan LIC, LIC loan documents',
     targetQuery: 'loan against LIC policy',
     h1: 'Loan Against Your LIC Policy',
-    updated: '2026-12-20',
+    updated: '2026-12-31',
     answer:
-      'You can borrow against an LIC endowment, money-back or whole-life policy once it has a surrender value, usually after two full years of premiums, and the cover continues. Term plans do not qualify, because they have no surrender value.',
+      'You can borrow against an LIC endowment, money-back or whole-life policy once it has a surrender value, after one full year of premium on plans sold since October 2024, usually two or more on older policies, and the cover continues. Term plans do not qualify, because they have no surrender value.',
     intro: [
       'A loan against an LIC policy lets you reach your own money without ending the policy. The cover continues, bonuses continue to accrue, and the loan plus interest is simply deducted when the policy matures or a claim is paid.',
       'It is the better option whenever the need is temporary. Surrendering a policy to meet a short-term cash requirement permanently gives up cover, bonuses and the maturity date — usually for a fraction of what the policy would have paid.',
@@ -1148,7 +1154,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       {
         heading: 'Which policies qualify',
         items: [
-          'Participating endowment, money-back and whole-life plans qualify once the policy has acquired a surrender value — typically after two full years of premiums.',
+          'Participating endowment, money-back and whole-life plans qualify once the policy has acquired a surrender value — that takes one full year of premium on plans sold since October 2024, usually two or more on older policies.',
           'Pure term plans do not qualify. They carry no surrender value, so there is nothing to borrow against.',
           'ULIP policies are generally not eligible for a policy loan; partial withdrawal rules apply instead.',
           'The policy must be in force. A lapsed policy has to be revived before a loan can be considered.',
@@ -1186,8 +1192,12 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
     ],
     faqs: [
       {
+        q: 'What is the LIC policy loan interest rate?',
+        a: 'LIC resets it every year from 1 May to 30 April, and the rate on the day the loan is sanctioned applies for the whole loan. For New Endowment Plan 714, LIC’s brochure gives 9.5% a year, compounded half-yearly, for loans sanctioned from May 2024 to April 2025. Rates differ by plan and year, so ask LIC for today’s rate on your policy before you sign.',
+      },
+      {
         q: 'How much loan can I get against my LIC policy?',
-        a: 'It is a percentage of the surrender value, not the sum assured, and the exact proportion depends on the plan. Because surrender value grows with each premium and with bonuses, the eligible amount increases the longer the policy has run.',
+        a: 'It is a percentage of the surrender value, not the sum assured, and it depends on the plan. In New Endowment Plan 714 the limit is 75% of surrender value on an in-force policy and 65% on a paid-up one after two full years of premium; before that it is 50% and 40%. Because surrender value grows with each premium and with bonuses, the eligible amount increases the longer the policy has run.',
       },
       {
         q: 'Does the life cover continue during a policy loan?',
@@ -1201,6 +1211,8 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         q: 'Is a loan against an LIC policy taxable?',
         a: 'A policy loan is borrowing against your own asset, not income, so it is not treated as taxable income when received. The tax position on any eventual surrender or maturity payout is a separate question, best confirmed with your chartered accountant.',
       },
+      { q: 'How does an LIC policy loan work, and how do I apply?', a: 'LIC lends a share of the surrender value and holds the policy as security. Ask the servicing branch or your agent for the eligible amount and today’s rate, then submit the loan form, the policy bond, KYC and bank details. LIC’s portal shows whether an online request is open for your policy.' },
+      { q: 'Is a loan available on every LIC policy?', a: 'No. A loan against a life insurance policy needs a surrender value, so term insurance does not qualify. Endowment, money-back and whole-life policies usually do once enough premium is paid.' },
     ],
   },
 
@@ -1295,7 +1307,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       'LIC policy surrender, LIC surrender value, LIC policy surrender value calculator, surrender value calculator LIC, LIC policy surrender process, LIC policy cancellation, LIC surrender, paid up policy LIC, surrender vs paid up LIC, LIC surrender value taxable, LIC policy surrender Ahmedabad',
     targetQuery: 'LIC policy surrender',
     h1: 'Surrendering an LIC Policy',
-    updated: '2026-12-23',
+    updated: '2026-12-31',
     answer:
       'Surrendering ends the policy and pays the higher of its guaranteed or special surrender value, which is usually less than the premiums paid. Before surrendering, check whether a paid-up policy, a loan or revival keeps more of what you have paid for.',
     intro: [
@@ -1306,7 +1318,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
       {
         heading: 'When you are allowed to surrender',
         items: [
-          'A non-linked policy acquires a surrender value only after enough premiums have been paid. Under IRDAI rules, that is after two full years of premiums for a policy with a premium-paying term of ten years or more, and after one year where the premium-paying term is shorter.',
+          'A non-linked policy acquires a surrender value only after enough premiums have been paid. On plans sold since 1 October 2024, a special surrender value is payable after the first policy year once one full year of premium is paid; the guaranteed value starts after two. Older policies follow their own bond, usually two full years or more.',
           'Before that point there is no surrender value at all. Stopping premiums simply lapses the policy — and a lapsed policy pays nothing unless it is revived or converted to paid-up.',
           'ULIP policies follow separate rules and refund the fund value rather than a traditional surrender value, subject to a lock-in period.',
           'If the policy is assigned, or held under the MWP Act, the surrender needs the assignee’s or trustee’s consent. This is the step that most often stops a surrender midway.',
@@ -1329,7 +1341,7 @@ export const SERVICE_PAGES: ServicePageMeta[] = [
         intro:
           'Work through these in order before you sign a surrender form. For most people, one of them fits — and each one preserves something the surrender destroys.',
         items: [
-          'Make it paid-up. If at least two years’ premiums are paid, you can stop paying and leave the policy in force at a reduced sum assured, payable at the original maturity date. You keep life cover and you keep every bonus already declared. This is the single most under-used option in LIC servicing.',
+          'Make it paid-up. If enough premium is paid (one full year of premium on plans sold since October 2024, usually two or more on older policies), you can stop paying and leave the policy in force at a reduced sum assured, payable at the original maturity date. You keep life cover and you keep every bonus already declared. This is the single most under-used option in LIC servicing.',
           'Take a loan against the policy instead. If the need is temporary — school fees, a medical bill, a business gap — a policy loan keeps the cover and the maturity date intact, and costs less than a personal loan. See the policy loan page for the mechanics.',
           'Revive it, if it has already lapsed. A lapsed policy can usually be revived within the revival period by paying arrears with interest, sometimes with a health declaration. Reviving is almost always cheaper than buying equivalent cover today at an older age.',
           'Keep it and re-plan around it. Sometimes the policy is fine and the premium is simply mis-sized against the current income. A review can rebalance the family’s cover rather than destroy one leg of it.',
